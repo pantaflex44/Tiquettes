@@ -24,6 +24,7 @@ import numberManIcon from "../assets/numbers_man.svg";
 import switchboardIcon from "../assets/project.svg";
 import schemaIcon from "../assets/schema.svg";
 import { VITE_DEFAULT_ID } from "../libs/config.js";
+import * as modules from "../libs/modules.js";
 //import useKeyPress from "../hooks/useKeyPress.jsx";
 import { polesCounter } from "../others/functions.js";
 import schemaFunctions from "../schema_functions.json";
@@ -54,9 +55,6 @@ export default function Editor({
 	switchboard,
 	stepSize,
 
-	getFilteredModulesBySchemaFuncs,
-	getModuleById,
-
 	editor,
 	onSetEditor,
 
@@ -71,10 +69,6 @@ export default function Editor({
 	const [noEnterKeyPressAllowed, setNoEnterKeyPressAllowed] = useState(false);
 
 	const [editorTab, setEditorTab] = useState(ed?.tabPage ?? "main");
-	/*const prevModule = useMemo(
-		() => getModuleById(ed?.prevModule?.id),
-		[ed?.prevModule?.id],
-	);*/
 
 	const moduleIsTri = useMemo(
 		() =>
@@ -162,7 +156,7 @@ export default function Editor({
 	};
 
 	const getParentById = (parentId) => {
-		const parent = Object.entries(getFilteredModulesBySchemaFuncs())
+		const parent = Object.entries(modules.listGroupBySchemaFuncs(switchboard))
 			.map(([_k, l]) => {
 				const res = l
 					.map((module) => (parentId === module.id ? module : null))
@@ -180,7 +174,7 @@ export default function Editor({
 	};
 
 	const _getChildsOfParent = (parentId) => {
-		const childs = Object.entries(getFilteredModulesBySchemaFuncs())
+		const childs = Object.entries(modules.listGroupBySchemaFuncs(switchboard))
 			.map(([_k, l]) => {
 				return l
 					.map((module) => (parentId === module.parentId ? module : null))
@@ -774,8 +768,7 @@ export default function Editor({
 												id={`editor_schparent_${ed.currentModule.id.trim()}`}
 												currentModuleId={ed.currentModule.id}
 												currentPole={ed.currentModule.pole}
-												filteredModulesListBySchemaFuncs={getFilteredModulesBySchemaFuncs()}
-												getModuleById={getModuleById}
+												switchboard={switchboard}
 												sources={switchboard.sources ?? []}
 												onParentChange={(value) => {
 													onUpdateModuleEditor({ parentId: value });
@@ -857,10 +850,10 @@ export default function Editor({
 											style={{ gridTemplateColumns: "1fr 67px" }}
 										>
 											<EditorMultiContactSelector
+												switchboard={switchboard}
 												id={`editor_multi_contacts_${ed.currentModule.id.trim()}`}
 												value={ed.currentModule.kcId}
 												currentModuleId={ed.currentModule.id}
-												filteredModulesListBySchemaFuncs={getFilteredModulesBySchemaFuncs()}
 												onChange={(value) => {
 													onUpdateModuleEditor({ kcId: value });
 													if (value.length === 0)
@@ -890,11 +883,10 @@ export default function Editor({
 										Accouplé à
 									</label>
 									<EditorAssociateAccessories
+										switchboard={switchboard}
 										id={`editor_associate_${ed.currentModule.id.trim()}`}
 										currentModuleId={ed.currentModule.id}
 										currentModuleFunc={ed.currentModule.func}
-										filteredModulesListBySchemaFuncs={getFilteredModulesBySchemaFuncs()}
-										getModuleById={getModuleById}
 										onChange={(value) =>
 											onUpdateModuleEditor({ associateId: value })
 										}
@@ -1090,7 +1082,10 @@ export default function Editor({
 											overflowY: "hidden",
 										}}
 									>
-										<SchemaSymbol module={ed.currentModule} />
+										<SchemaSymbol
+											switchboard={switchboard}
+											module={ed.currentModule}
+										/>
 									</div>
 								</div>
 							)}

@@ -17,21 +17,20 @@
  */
 
 import { Fragment, useState } from "react";
+import * as modules from "../libs/modules.js";
 import { polesCounter } from "../others/functions.js";
-
 import schemaFunctions from "../schema_functions.json" with { type: "json" };
 
 export default function EditorParentSelector({
+	switchboard,
 	id,
 	currentModuleId,
 	currentPole,
-	filteredModulesListBySchemaFuncs,
-	getModuleById,
 	sources,
 	onParentChange = null,
 	onSourceChange = null,
 }) {
-	const currentModule = getModuleById(currentModuleId);
+	const currentModule = modules.getById(switchboard, currentModuleId);
 
 	const getCurrentParent = () => {
 		if (!currentModule) return "";
@@ -41,7 +40,8 @@ export default function EditorParentSelector({
 			v = JSON.stringify({
 				type: "module",
 				id: currentModule.parentId,
-				pole: getModuleById(currentModule.parentId)?.pole ?? "2P",
+				pole:
+					modules.getById(switchboard, currentModule.parentId)?.pole ?? "2P",
 			});
 		} else if (currentModule.srcId !== "") {
 			v = JSON.stringify({
@@ -119,31 +119,33 @@ export default function EditorParentSelector({
 			})}
 
 			{/* Modules */}
-			{Object.entries(filteredModulesListBySchemaFuncs).map(([k, l]) => {
-				return (
-					<Fragment key={k}>
-						<option value={""} disabled={true}>
-							{schemaFunctions[k].name}
-						</option>
-						{l
-							.map((module, _i) =>
-								currentModuleId !== module.id ? (
-									<option
-										key={`${module.id}-${_i}`}
-										value={JSON.stringify({
-											type: "module",
-											id: module.id,
-											pole: module.pole,
-										})}
-									>
-										{`${module.id} ${module.text ? `- ${module.text}` : ""}`.trim()}
-									</option>
-								) : null,
-							)
-							.filter((f) => f !== null)}
-					</Fragment>
-				);
-			})}
+			{Object.entries(modules.listGroupBySchemaFuncs(switchboard)).map(
+				([k, l]) => {
+					return (
+						<Fragment key={k}>
+							<option value={""} disabled={true}>
+								{schemaFunctions[k].name}
+							</option>
+							{l
+								.map((module, _i) =>
+									currentModuleId !== module.id ? (
+										<option
+											key={`${module.id}-${_i}`}
+											value={JSON.stringify({
+												type: "module",
+												id: module.id,
+												pole: module.pole,
+											})}
+										>
+											{`${module.id} ${module.text ? `- ${module.text}` : ""}`.trim()}
+										</option>
+									) : null,
+								)
+								.filter((f) => f !== null)}
+						</Fragment>
+					);
+				},
+			)}
 		</select>
 	);
 }

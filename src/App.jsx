@@ -24,7 +24,6 @@ import {
 	useRef,
 	useState,
 } from "react";
-import sanitizeFilename from "sanitize-filename";
 
 import "./css/app.css";
 
@@ -81,28 +80,13 @@ import {
 	VITE_ROWS_MAX,
 	VITE_VREF_230V,
 } from "./libs/config.js";
-import { getUrlParam } from "./libs/others.js";
-import {
-	autoCorrectModuleIDs,
-	autoReassignAllModules,
-	autoUpdateProjectProperties,
-	createNewRows,
-	defaultFirstpageOptions,
-	defaultModule,
-	defaultPrintOptions,
-	defaultProject,
-	defaultTheme,
-	exportProject,
-	getLastFreeID,
-	getNextId,
-	importProject,
-	isEmptySwitchboard,
-	newProject,
-	printProject,
-	replaceAllModulesID,
-	verifyVersion,
-} from "./libs/project.js";
-import { sendChoice } from "./libs/stats.js";
+import * as modules from "./libs/modules.js";
+import * as others from "./libs/others.js";
+import * as projects from "./libs/projects.js";
+import * as rows from "./libs/rows.js";
+import * as sources from "./libs/sources.js";
+import * as stats from "./libs/stats.js";
+import * as themes from "./libs/themes.js";
 import schemaFunctions from "./schema_functions.json" with { type: "json" };
 import themesList from "./themes.json" with { type: "json" };
 
@@ -137,7 +121,6 @@ function App() {
 	const [themeEditor, setThemeEditor] = useState(false);
 	const [freeSpaceMessage, setFreeSpaceMessage] = useState("");
 	const [clipboard, setClipboard] = useState(null);
-	const [clipboardMode, setClipboardMode] = useState(null);
 	const [subMenus, setSubMenus] = useState({
 		printLabelsOpened: false,
 		printSchemaOpened: false,
@@ -202,10 +185,10 @@ function App() {
 		}
 
 		if (data) {
-			return merge(defaultPrintOptions, JSON.parse(data));
+			return merge(projects.defaultPrintOptions, JSON.parse(data));
 		}
 
-		return { ...defaultPrintOptions };
+		return { ...projects.defaultPrintOptions };
 	};
 	const [printOptions, setPrintOptions] = useState(getSavedPrintOptions());
 
@@ -213,11 +196,11 @@ function App() {
 		try {
 			if (typeof po !== "object") throw new Error();
 
-			setPrintOptions({ ...defaultPrintOptions, ...po });
+			setPrintOptions({ ...projects.defaultPrintOptions, ...po });
 
 			console.log("Imported project print options loaded.");
 		} catch (_error) {
-			setPrintOptions({ ...defaultPrintOptions });
+			setPrintOptions({ ...projects.defaultPrintOptions });
 
 			console.log("No project print options to load or corrupted.");
 		}
@@ -242,8 +225,8 @@ function App() {
 	const [autoSpaceSize, setAutoSpaceSize] = useState(getSavedAutoResize());
 
 	const createRow = useCallback(
-		(steps, rowsCount) => createNewRows(steps, rowsCount),
-		[defaultModule],
+		(steps, rowsCount) => projects.createNewRows(steps, rowsCount),
+		[projects.defaultModule],
 	);
 
 	const setDocumentTitle = (title) => {
@@ -261,7 +244,7 @@ function App() {
 	};
 
 	const reassignAllModules = (originalId, newId) => {
-		setSwitchboard((old) => replaceAllModulesID(old, originalId, newId));
+		setSwitchboard((old) => modules.replaceAllIDs(old, originalId, newId));
 	};
 
 	const reassignModules = () => {
@@ -271,7 +254,7 @@ function App() {
 				"Êtes-vous certain de vouloir ré-assigner automatiquement les identifiants de l'ensemble des modules définis? Cette action est irreversible.",
 			)
 		) {
-			setSwitchboard((old) => autoReassignAllModules(old));
+			setSwitchboard((old) => modules.autoReassign(old));
 		}
 	};
 
@@ -286,26 +269,26 @@ function App() {
 
 		if (saved) {
 			let swb = {
-				...defaultProject,
+				...projects.defaultProject,
 				...JSON.parse(saved),
 			};
-			swb = autoUpdateProjectProperties(swb);
+			swb = projects.autoUpdateProperties(swb);
 
-			return autoCorrectModuleIDs({ ...swb });
+			return modules.autoCorrect({ ...swb });
 		}
 
-		return { ...defaultProject };
+		return { ...projects.defaultProject };
 	};
 	const [switchboard, setSwitchboard] = useState(getSavedSwitchboard());
-	const [theme, setTheme] = useState(switchboard?.theme ?? defaultTheme);
+	const [theme, setTheme] = useState(switchboard?.theme ?? themes.defaultTheme);
 
 	const switchboardIsEmpty = useMemo(
-		() => isEmptySwitchboard(switchboard),
+		() => projects.isEmptySwitchboard(switchboard),
 		[switchboard.rows],
 	);
 
 	const lastFreeId = useMemo(
-		() => getLastFreeID(switchboard),
+		() => projects.getLastFreeID(switchboard),
 		[switchboard.rows],
 	);
 
@@ -322,7 +305,6 @@ function App() {
 		importRef.current.value = "";
 
 		setClipboard(null);
-		setClipboardMode(null);
 		setUniqueChoices([]);
 
 		setDocumentTitle(name);
@@ -334,7 +316,7 @@ function App() {
 			printSummaryOpened: false,
 		}));
 
-		const newSwitchboard = newProject(
+		const newSwitchboard = projects.create(
 			name,
 			stepsPerRows,
 			rowsCount,
@@ -354,17 +336,17 @@ function App() {
 	const resetProject = () => {
 		importRef.current.value = "";
 
-		setClipboardMode(null);
 		setUniqueChoices([]);
 		setDocumentTitle(VITE_DEFAULT_PROJECT_NAME);
-		setPrintOptions({ ...defaultPrintOptions });
-		setTheme(defaultTheme);
+		setPrintOptions({ ...projects.defaultPrintOptions });
+		setTheme(themes.defaultTheme);
 		setSubMenus((old) => ({
 			...old,
 			printLabelsOpened: false,
 			printSchemaOpened: false,
 			printSummaryOpened: false,
 		}));
+		setFreeSpaceMessage("");
 
 		localStorage.removeItem(pkg.name);
 		localStorage.removeItem(`${pkg.name}_printOptions`);
@@ -382,13 +364,12 @@ function App() {
 
 	const _importProject = (data) => {
 		try {
-			const swb = importProject(data);
+			const swb = projects.load(data);
 
 			setTheme(swb.theme);
 			setSwitchboard(() => ({ ...swb }));
 
 			setClipboard(null);
-			setClipboardMode(null);
 			setUniqueChoices([]);
 
 			// since 2.2.8 : add print options import from project if exists, default properties if not
@@ -419,7 +400,7 @@ function App() {
 	};
 
 	const importFromOutside = () => {
-		let data = getUrlParam("data", "string", null);
+		let data = others.getUrlParam("data", "string", null);
 		if (data !== null) {
 			data = atob(data);
 			_importProject(data);
@@ -440,15 +421,15 @@ function App() {
 	};
 
 	const projectExportMethod = () => {
-		const project = exportProject(switchboard);
+		const prj = projects.save(switchboard);
 
-		const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(project.data)}`;
+		const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(prj.data)}`;
 		const link = document.createElement("a");
 		link.href = jsonString;
-		link.download = project.filename;
+		link.download = prj.filename;
 		link.click();
 
-		setSwitchboard(project.switchboard);
+		setSwitchboard(prj.switchboard);
 
 		statsPush("action", "export");
 	};
@@ -560,7 +541,7 @@ function App() {
 					"ATTENTION: Veuillez imprimer en 'Taille réelle' ou 'Echelle 100%'. Ne pas 'ajuster à la page' dans les paramètres d'impression sous peine de déformer vos étiquettes.",
 				))
 		) {
-			const printData = printProject(switchboard, printOptionsEx);
+			const printData = projects.print(switchboard, printOptionsEx);
 
 			let form = document.createElement("form");
 			document.body.appendChild(form);
@@ -591,7 +572,7 @@ function App() {
 			form = null;
 
 			statsPush("action", "print");
-			sendChoice(
+			stats.sendChoice(
 				"theme",
 				[`${switchboard.theme.group} - ${switchboard.theme.title}`],
 				true,
@@ -605,7 +586,7 @@ function App() {
 			if (po.summary) sc.push("Nomenclature");
 			if (po.schema) sc.push("Schéma unifilaire");
 			if (po.modulelist) sc.push("Liste des modules");
-			sendChoice("print", sc, false, uniqueChoices, setUniqueChoices);
+			stats.sendChoice("print", sc, false, uniqueChoices, setUniqueChoices);
 
 			const sf = [];
 			if (po.labels) sf.push(`Etiquettes : ${po.pdfOptions.labelsPrintFormat}`);
@@ -613,23 +594,29 @@ function App() {
 				sf.push(`Nomenclature : ${po.pdfOptions.summaryPrintFormat}`);
 			if (po.schema)
 				sf.push(`Schema unifilaire : ${po.pdfOptions.schemaPrintFormat}`);
-			sendChoice("print_format", sf, false, uniqueChoices, setUniqueChoices);
+			stats.sendChoice(
+				"print_format",
+				sf,
+				false,
+				uniqueChoices,
+				setUniqueChoices,
+			);
 
-			sendChoice(
+			stats.sendChoice(
 				"labels_module_height_mm",
 				[switchboard.height],
 				false,
 				uniqueChoices,
 				setUniqueChoices,
 			);
-			sendChoice(
+			stats.sendChoice(
 				"labels_module_width_mm",
 				[switchboard.stepSize],
 				false,
 				uniqueChoices,
 				setUniqueChoices,
 			);
-			sendChoice(
+			stats.sendChoice(
 				"labels_rows_length",
 				[switchboard.stepsPerRows],
 				false,
@@ -640,69 +627,91 @@ function App() {
 	};
 
 	const printProjectFromOutside = () => {
-		let data = getUrlParam("data", "string", null);
+		let data = others.getUrlParam("data", "string", null);
 		if (data !== null) {
 			data = atob(data);
 			_importProject(data);
 
-			const lang = getUrlParam("lng", "string", defaultPrintOptions.lang);
-			const firstPage = getUrlParam(
+			const lang = others.getUrlParam(
+				"lng",
+				"string",
+				projects.defaultPrintOptions.lang,
+			);
+			const firstPage = others.getUrlParam(
 				"fp",
 				"boolean",
-				defaultPrintOptions.firstPage,
+				projects.defaultPrintOptions.firstPage,
 			);
-			const freeModules = getUrlParam(
+			const freeModules = others.getUrlParam(
 				"fm",
 				"boolean",
-				defaultPrintOptions.freeModules,
+				projects.defaultPrintOptions.freeModules,
 			);
-			const labels = getUrlParam("vl", "boolean", defaultPrintOptions.labels);
-			const schema = getUrlParam("vh", "boolean", defaultPrintOptions.schema);
-			const summary = getUrlParam("vs", "boolean", defaultPrintOptions.summary);
-			const modulelist = getUrlParam(
+			const labels = others.getUrlParam(
+				"vl",
+				"boolean",
+				projects.defaultPrintOptions.labels,
+			);
+			const schema = others.getUrlParam(
+				"vh",
+				"boolean",
+				projects.defaultPrintOptions.schema,
+			);
+			const summary = others.getUrlParam(
+				"vs",
+				"boolean",
+				projects.defaultPrintOptions.summary,
+			);
+			const modulelist = others.getUrlParam(
 				"ml",
 				"boolean",
-				defaultPrintOptions.modulelist,
+				projects.defaultPrintOptions.modulelist,
 			);
-			const autoPrint = getUrlParam(
+			const autoPrint = others.getUrlParam(
 				"ap",
 				"boolean",
-				defaultPrintOptions.pdfOptions.autoPrint,
+				projects.defaultPrintOptions.pdfOptions.autoPrint,
 			);
-			const labelsCutLines = getUrlParam(
+			const labelsCutLines = others.getUrlParam(
 				"lcl",
 				"boolean",
-				defaultPrintOptions.pdfOptions.labelsCutLines,
+				projects.defaultPrintOptions.pdfOptions.labelsCutLines,
 			);
-			const printCurrents = getUrlParam(
+			const printCurrents = others.getUrlParam(
 				"pc",
 				"boolean",
-				defaultPrintOptions.pdfOptions.printCurrents,
+				projects.defaultPrintOptions.pdfOptions.printCurrents,
 			);
-			let labelsPrintFormat = getUrlParam(
-				"lpf",
-				"string",
-				defaultPrintOptions.pdfOptions.labelsPrintFormat,
-			).toUpperCase();
+			let labelsPrintFormat = others
+				.getUrlParam(
+					"lpf",
+					"string",
+					projects.defaultPrintOptions.pdfOptions.labelsPrintFormat,
+				)
+				.toUpperCase();
 			if (labelsPrintFormat !== "A4" && labelsPrintFormat !== "A3")
 				labelsPrintFormat = "A4";
-			let schemaPrintFormat = getUrlParam(
-				"hpf",
-				"string",
-				defaultPrintOptions.pdfOptions.schemaPrintFormat,
-			).toUpperCase();
+			let schemaPrintFormat = others
+				.getUrlParam(
+					"hpf",
+					"string",
+					projects.defaultPrintOptions.pdfOptions.schemaPrintFormat,
+				)
+				.toUpperCase();
 			if (schemaPrintFormat !== "A4" && schemaPrintFormat !== "A3")
 				schemaPrintFormat = "A4";
-			let summaryPrintFormat = getUrlParam(
-				"spf",
-				"string",
-				defaultPrintOptions.pdfOptions.summaryPrintFormat,
-			).toUpperCase();
+			let summaryPrintFormat = others
+				.getUrlParam(
+					"spf",
+					"string",
+					projects.defaultPrintOptions.pdfOptions.summaryPrintFormat,
+				)
+				.toUpperCase();
 			if (summaryPrintFormat !== "A4" && summaryPrintFormat !== "A3")
 				summaryPrintFormat = "A4";
 
 			toPdf(false, {
-				...defaultPrintOptions,
+				...projects.defaultPrintOptions,
 				lang,
 				firstPage,
 				freeModules,
@@ -711,7 +720,7 @@ function App() {
 				summary,
 				modulelist,
 				pdfOptions: {
-					...defaultPrintOptions.pdfOptions,
+					...projects.defaultPrintOptions.pdfOptions,
 					autoPrint,
 					labelsCutLines,
 					labelsPrintFormat,
@@ -726,32 +735,32 @@ function App() {
 		}
 	};
 
-	const getModulePositionById = (id) => {
-		let modulePosition = switchboard.rows
-			.map((row, y) => {
-				let s = 0;
-				const r = row
-					.map((module, x) => {
-						if (module.id === id) {
-							return {
-								rowIndex: y,
-								moduleIndex: x,
-								span: module.span ?? 1,
-								position: s,
-							};
-						}
-						s += module.span ?? 1;
-						return null;
-					})
-					.filter((r) => r !== null);
-				return r.length > 0 ? r[0] : null;
-			})
-			.filter((r) => r !== null);
-		if (Array.isArray(modulePosition) && modulePosition.length > 0) {
-			modulePosition = modulePosition[0];
+	const moduleFocus = (rowPosition, modulePosition) => {
+		const m = document.querySelector(
+			`[data-id="${rowPosition}-${modulePosition}"]`,
+		);
+		if (m) {
+			m.scrollIntoView({
+				behavior: "smooth",
+				block: "nearest",
+				inline: "nearest",
+			});
+			m.focus();
 		}
+	};
 
-		return modulePosition;
+	const replaceUrlHistory = () => {
+		const newCurrentUrl = `${location.protocol}//${location.host}${location.pathname}`;
+		window.history.replaceState({}, document.title, newCurrentUrl);
+	};
+
+	const updateTheme = (name) => {
+		const selected = themes.findThemeByName(name);
+		if (selected) {
+			setTheme(selected);
+			setSwitchboard((old) => modules.autoCorrect({ ...old, theme: selected }));
+			setTab(1);
+		}
 	};
 
 	const editModule = (
@@ -788,6 +797,7 @@ function App() {
 		if (!currentModule.parentId) {
 			currentModule = { ...currentModule, parentId: prevModule?.parentId };
 		}
+
 		// edition du module
 		setEditor({
 			rowIndex,
@@ -800,8 +810,11 @@ function App() {
 			focusedInputName,
 			errors: [],
 			hasBlankId,
-			modulePosition: getModulePositionById(currentModule.id),
-			parentModulePosition: getModulePositionById(currentModule.parentId),
+			modulePosition: modules.getPositionById(switchboard, currentModule.id),
+			parentModulePosition: modules.getPositionById(
+				switchboard,
+				currentModule.parentId,
+			),
 		});
 	};
 
@@ -932,7 +945,7 @@ function App() {
 				});
 			});
 
-			return autoCorrectModuleIDs({ ...old, rows });
+			return modules.autoCorrect({ ...old, rows });
 		});
 
 		// ré-assigne automatiquement tous les identifiants parents et contacts concernés par la modification de l'identifiant du module en cours d'édition
@@ -943,141 +956,6 @@ function App() {
 		}
 
 		setEditor(null);
-	};
-
-	const sourcesDelete = (sourcesId) => {
-		if (!Array.isArray(sourcesId)) return;
-
-		setSwitchboard((old) => {
-			const rows = old.rows.map((row) => {
-				const r = row.map((module) => {
-					let mm = { ...module };
-
-					if (sourcesId.includes(mm.srcId ?? "")) {
-						mm = { ...mm, srcId: null };
-					}
-
-					return mm;
-				});
-
-				return r;
-			});
-
-			return autoCorrectModuleIDs({ ...old, rows });
-		});
-	};
-
-	const moduleGrow = (rowIndex, moduleIndex) => {
-		const nextModuleIndex = moduleIndex + 1;
-
-		setSwitchboard((old) => {
-			const rows = old.rows.map((row, i) => {
-				if (i !== rowIndex) return row;
-
-				let deleted = false;
-				const r = row.map((module, j) => {
-					if (j !== moduleIndex) {
-						if (j === nextModuleIndex && !deleted) {
-							deleted = true;
-							return null;
-						}
-						return module;
-					}
-					return { ...module, span: module.span + 1 };
-				});
-
-				return r.filter((rr) => rr !== null);
-			});
-
-			return autoCorrectModuleIDs({ ...old, rows });
-		});
-	};
-
-	const moduleShrink = (rowIndex, moduleIndex) => {
-		const currentModule = switchboard.rows[rowIndex][moduleIndex];
-
-		if (currentModule.span > 1) {
-			setSwitchboard((old) => {
-				const rows = old.rows.map((row, i) => {
-					if (i !== rowIndex) return row;
-
-					const r = row.map((module, j) => {
-						if (j !== moduleIndex) return module;
-
-						const s = module.span - 1;
-						const h = s <= 1 ? "none" : module.half;
-						return { ...module, span: s, half: h };
-					});
-
-					r.splice(moduleIndex + 1, 0, { ...defaultModule });
-
-					return r;
-				});
-
-				return autoCorrectModuleIDs({ ...old, rows });
-			});
-		}
-	};
-
-	const moduleClear = (rowIndex, moduleIndex) => {
-		const currentModule = switchboard.rows[rowIndex][moduleIndex];
-
-		if (!currentModule.free) {
-			setSwitchboard((old) => {
-				const rows = old.rows.map((row, i) => {
-					if (i !== rowIndex) return row;
-
-					const r = row.map((module, j) => {
-						if (j !== moduleIndex) return module;
-
-						return { ...defaultModule, span: 1 };
-					});
-
-					for (let o = 0; o < currentModule.span - 1; o++) {
-						r.splice(moduleIndex + 1, 0, { ...defaultModule });
-					}
-
-					return r;
-				});
-
-				return autoCorrectModuleIDs({ ...old, rows });
-			});
-		}
-	};
-
-	const moduleFocus = (rowPosition, modulePosition) => {
-		const m = document.querySelector(
-			`[data-id="${rowPosition}-${modulePosition}"]`,
-		);
-		if (m) {
-			m.scrollIntoView({
-				behavior: "smooth",
-				block: "nearest",
-				inline: "nearest",
-			});
-			m.focus();
-		}
-	};
-
-	const findThemeByName = (name, all = false) => {
-		const found = themesList.filter((t) => t.name === name);
-		return all ? found : found.length > 0 ? found[0] : null;
-	};
-
-	const updateTheme = (name) => {
-		const selected = findThemeByName(name);
-		if (selected) {
-			setTheme(selected);
-			setSwitchboard((old) =>
-				autoCorrectModuleIDs({ ...old, theme: selected }),
-			);
-			setTab(1);
-		}
-	};
-
-	const replaceUrlHistory = () => {
-		const newCurrentUrl = `${location.protocol}//${location.host}${location.pathname}`;
-		window.history.replaceState({}, document.title, newCurrentUrl);
 	};
 
 	const openWelcome = () => {
@@ -1106,33 +984,13 @@ function App() {
 	};
 
 	const handleModuleGrow = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
-
-		if (nextModule?.free === true && nextModule?.span === 1) {
-			moduleGrow(rowIndex, moduleIndex);
-			moduleFocus(rowIndex + 1, moduleIndex + 1);
-		}
+		setSwitchboard((old) => modules.grow(old, rowIndex, moduleIndex));
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
 	};
 
 	const handleModuleShrink = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-
-		if (currentModule.span > 1) {
-			moduleShrink(rowIndex, moduleIndex);
-			moduleFocus(rowIndex + 1, moduleIndex + 1);
-		}
+		setSwitchboard((old) => modules.shrink(old, rowIndex, moduleIndex));
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
 	};
 
 	const handleModuleClear = (rowIndex, moduleIndex, noConfirm = false) => {
@@ -1140,13 +998,8 @@ function App() {
 			noConfirm === true ||
 			confirm("Êtes-vous certain de vouloir libérer ce module?")
 		) {
-			const row = switchboard.rows[rowIndex];
-			const currentModule = row[moduleIndex];
-
-			if (!currentModule.free) {
-				moduleClear(rowIndex, moduleIndex);
-				moduleFocus(rowIndex + 1, moduleIndex + 1);
-			}
+			setSwitchboard((old) => modules.clear(old, rowIndex, moduleIndex));
+			moduleFocus(rowIndex + 1, moduleIndex + 1);
 
 			return true;
 		}
@@ -1160,55 +1013,13 @@ function App() {
 	};
 
 	const handleModuleMoveLeft = (rowIndex, moduleIndex) => {
-		const rows = switchboard.rows;
-		const row = rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		const prevModule = moduleIndex - 1 >= 0 ? row[moduleIndex - 1] : null;
-
-		if (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
-		) {
-			row[moduleIndex - 1] = currentModule;
-			row[moduleIndex] = prevModule;
-			rows[rowIndex] = row;
-			setSwitchboard((old) => {
-				moduleFocus(rowIndex + 1, moduleIndex);
-				return autoCorrectModuleIDs({ ...old, rows });
-			});
-		}
+		setSwitchboard((old) => modules.moveOnLeft(old, rowIndex, moduleIndex));
+		moduleFocus(rowIndex + 1, moduleIndex);
 	};
 
 	const handleModuleMoveRight = (rowIndex, moduleIndex) => {
-		const rows = switchboard.rows;
-		const row = rows[rowIndex];
-		const currentModule = row[moduleIndex];
-
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
-
-		if (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
-		) {
-			row[moduleIndex + 1] = currentModule;
-			row[moduleIndex] = nextModule;
-			rows[rowIndex] = row;
-			setSwitchboard((old) => {
-				moduleFocus(rowIndex + 1, moduleIndex + 2);
-				return autoCorrectModuleIDs({ ...old, rows });
-			});
-		}
+		setSwitchboard((old) => modules.moveOnRight(old, rowIndex, moduleIndex));
+		moduleFocus(rowIndex + 1, moduleIndex + 2);
 	};
 
 	const handleModuleCopyCut = (rowIndex, moduleIndex, mode) => {
@@ -1216,8 +1027,7 @@ function App() {
 		const currentModule = row[moduleIndex];
 
 		if (!currentModule.free) {
-			setClipboard(currentModule);
-			setClipboardMode({ rowIndex, moduleIndex, mode });
+			setClipboard({ module: currentModule, mode });
 		}
 	};
 
@@ -1230,304 +1040,104 @@ function App() {
 	};
 
 	const handleModulePaste = (rowIndex, moduleIndex) => {
-		if (!modulePasteAllowed(rowIndex, moduleIndex)) return;
-		if (clipboardMode?.mode !== "cut" && clipboardMode?.mode !== "copy") return;
+		if (!clipboard || (clipboard?.mode !== "cut" && clipboard?.mode !== "copy"))
+			return;
 
 		setSwitchboard((old) => {
-			let deleteLength = 0;
-			let addLength = 0;
-
-			const rows = old.rows.map((row, i) => {
-				let r = row.map((module, j) => {
-					if (
-						clipboardMode.mode === "cut" &&
-						i === clipboardMode.rowIndex &&
-						j === clipboardMode.moduleIndex
-					) {
-						return { ...defaultModule, span: module.span };
-					}
-
-					if (i !== rowIndex) return module;
-
-					if (j === moduleIndex) {
-						deleteLength = clipboard.span - module.span;
-						addLength += module.span - clipboard.span;
-					}
-
-					// si le module qui va réceptionner le presse-papier est trop petit, on supprime les modules libres nécessaires pour libérer la place avant collage.
-					if (j > moduleIndex && deleteLength > 0 && module.free) {
-						deleteLength--;
-						return null;
-					}
-
-					if (j !== moduleIndex) return module;
-
-					return {
-						...module,
-						id:
-							clipboardMode.mode !== "cut"
-								? getNextId(switchboard, clipboard.id)
-								: clipboard.id,
-						free: clipboard.free,
-						span: clipboard.span,
-						icon: clipboard.icon,
-						text: clipboard.text,
-						desc: clipboard.desc,
-						parentId: clipboard.parentId,
-						srcId: clipboard.srcId,
-						kcId: clipboard.kcId,
-						kcType: clipboard.kcType,
-						kcOrder: clipboard.kcOrder,
-						partialKc: clipboard.partialKc,
-						onlyChilds: clipboard.onlyChilds,
-						noAutoId: clipboard.noAutoId,
-						func: clipboard.func,
-						crb: clipboard.crb,
-						modtype: clipboard.modtype,
-						type: clipboard.type,
-						current: clipboard.current,
-						sensibility: clipboard.sensibility,
-						coef: clipboard.coef,
-						pole: clipboard.pole,
-						vref: clipboard.vref,
-						wire: clipboard.wire,
-						line: clipboard.line,
-						grp: clipboard.grp,
-						associateId: clipboard.associateId,
-					};
-				});
-
-				r = r.filter((rr) => rr !== null);
-
-				// si le module qui a réceptionné le presse-papier est désormais plus petit, alors on compense en ajoutant des modules libres
-				if (addLength > 0) {
-					for (let al = 0; al < addLength; al++) {
-						r.splice(moduleIndex + 1, 0, { ...defaultModule });
-					}
-					addLength = 0;
-				}
-
-				return r;
-			});
-
-			/*rows = old.rows.map((row, i) => {
-				let r = row.map((module, j) => {
-					let mm = { ...module };
-					if (module.parentId === oldModuleId) {
-						mm = { ...mm, parentId: newModuleId };
-					}
-					if (module.kcId === oldModuleId) {
-						mm = { ...mm, kcId: newModuleId };
-					}
-					return mm;
-				});
-				return r;
-			});*/
-
-			return autoCorrectModuleIDs({ ...old, rows });
+			const result = modules.copyTo(
+				old,
+				clipboard.module,
+				rowIndex,
+				moduleIndex,
+				clipboard.mode === "cut",
+			);
+			if (result === false) return old;
+			return result;
 		});
 
 		setClipboard(null);
-		setClipboardMode(null);
 	};
 
 	const modulePasteAllowed = (rowIndex, moduleIndex) => {
-		if (
-			!clipboard ||
-			(clipboardMode.mode !== "cut" && clipboardMode.mode !== "copy")
-		)
+		if (!clipboard || (clipboard?.mode !== "cut" && clipboard?.mode !== "copy"))
 			return false;
 
-		const row = switchboard.rows[rowIndex];
-
-		const currentModule = row[moduleIndex];
-		if (currentModule.span >= clipboard.span) return true;
-
-		let count = moduleIndex - 1 + currentModule.span;
-		for (let i = 1; i < clipboard.span; i++) {
-			const nextModuleIndex = moduleIndex + i;
-			const nextModule = row[nextModuleIndex];
-			if (!nextModule) return false;
-
-			count += nextModule.span;
-			if (count > switchboard.stepsPerRows) return false;
-
-			if (nextModule.span !== 1) return false;
-		}
-
-		return true;
+		return modules.pasteAllowed(
+			switchboard,
+			clipboard.module,
+			rowIndex,
+			moduleIndex,
+		);
 	};
 
 	const handleCancelPaste = () => {
 		setClipboard(null);
-		setClipboardMode(null);
 	};
 
-	const handleModuleInterCopy = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-
-		if (!currentModule.free) {
-			setClipboard(currentModule);
-			setClipboardMode({ rowIndex, moduleIndex, mode: "inter" });
-		}
+	const handleModuleSwitch = (rowIndex, moduleIndex) => {
+		handleModuleCopyCut(rowIndex, moduleIndex, "switch");
 	};
 
-	const handleModuleInter = (rowIndex, moduleIndex) => {
-		if (!moduleInterAllowed(rowIndex, moduleIndex)) return;
-		if (clipboardMode?.mode !== "inter") return;
-
-		let prems = null;
-		let snds = null;
-		switchboard.rows.forEach((row, i) => {
-			row.forEach((module, j) => {
-				if (i === clipboardMode.rowIndex && j === clipboardMode.moduleIndex) {
-					prems = module;
-				}
-				if (i === rowIndex && j === moduleIndex) {
-					snds = module;
-				}
-			});
-		});
-		if (prems === null || snds === null) {
-			alert("Impossible de procéder à l'échange de ces 2 modules.");
-			setClipboard(null);
-			setClipboardMode(null);
-			return;
-		}
+	const handleModuleSwitchAction = (rowIndex, moduleIndex) => {
+		if (clipboard?.mode !== "switch") return;
 
 		setSwitchboard((old) => {
-			const rows = old.rows.map((row, i) => {
-				let r = row.map((module, j) => {
-					if (i === rowIndex && j === moduleIndex) {
-						return prems;
-					}
-
-					if (i === clipboardMode.rowIndex && j === clipboardMode.moduleIndex) {
-						return snds;
-					}
-
-					return module;
-				});
-
-				r = r.filter((rr) => rr !== null);
-
-				return r;
-			});
-
-			return autoCorrectModuleIDs({ ...old, rows });
+			const result = modules.switchAction(
+				old,
+				clipboard.module,
+				rowIndex,
+				moduleIndex,
+			);
+			if (result === false) return old;
+			return result;
 		});
 
 		setClipboard(null);
-		setClipboardMode(null);
 	};
 
-	const moduleInterAllowed = (rowIndex, moduleIndex) => {
-		if (!clipboard || clipboardMode.mode !== "inter") return false;
+	const moduleSwitchAllowed = (rowIndex, moduleIndex) => {
+		if (clipboard?.mode !== "switch") return false;
 
-		const row = switchboard.rows[rowIndex];
-
-		const currentModule = row[moduleIndex];
-		if (
-			currentModule.span === clipboard.span &&
-			currentModule.id !== clipboard.id
-		)
-			return true;
-
-		return false;
+		return modules.switchAllowed(
+			switchboard,
+			clipboard.module,
+			rowIndex,
+			moduleIndex,
+		);
 	};
 
 	const handleModuleHalf = (rowIndex, moduleIndex, _item, mode) => {
-		const rows = switchboard.rows;
-		const row = rows[rowIndex];
-		const currentModule = row[moduleIndex];
-
-		if (
-			!currentModule.free &&
-			(mode === "none" || mode === "left" || mode === "right")
-		) {
-			row[moduleIndex] = {
-				...currentModule,
-				half: mode,
-			};
-			rows[rowIndex] = row;
-			setSwitchboard((old) => {
-				moduleFocus(rowIndex + 1, moduleIndex + 2);
-				return autoCorrectModuleIDs({ ...old, rows });
-			});
-		}
+		setSwitchboard((old) => modules.halve(old, rowIndex, moduleIndex, mode));
+		moduleFocus(rowIndex + 1, moduleIndex + 2);
 	};
 
 	const moduleShrinkAllowed = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-
-		return currentModule.span > 1;
+		return modules.shrinkAllowed(switchboard, rowIndex, moduleIndex);
 	};
 
 	const moduleGrowAllowed = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
-
-		return nextModule?.free === true && nextModule?.span === 1;
+		return modules.growAllowed(switchboard, rowIndex, moduleIndex);
 	};
 
 	const moduleMoveLeftAllowed = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		const prevModule = moduleIndex - 1 >= 0 ? row[moduleIndex - 1] : null;
-
-		return (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
-		);
+		return modules.moveLeftAllowed(switchboard, rowIndex, moduleIndex);
 	};
 
 	const moduleMoveRightAllowed = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
-
-		return (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
-		);
+		return modules.moveRightAllowed(switchboard, rowIndex, moduleIndex);
 	};
 
 	const handleRowAdd = (rowIndex) => {
-		const rows = switchboard.rows;
-		if (rows.length >= VITE_ROWS_MAX) {
-			alert(
-				`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
-			);
-			return;
-		}
-
-		const newRow = createRow(switchboard.stepsPerRows, 1);
-		rows.splice(rowIndex, 0, ...newRow);
-
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => {
+			const result = rows.add(switchboard, rowIndex);
+			if (result === false) {
+				alert(
+					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
+				);
+				return old;
+			}
+			return result;
+		});
 	};
 
 	const handleRowAddBefore = (rowIndex) => {
@@ -1539,19 +1149,11 @@ function App() {
 	};
 
 	const handleRowDelete = (rowIndex) => {
-		const rows = switchboard.rows;
-		rows.splice(rowIndex, 1);
-
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => rows.remove(old, rowIndex));
 	};
 
 	const handleRowMove = (rowIndex, toRowIndex) => {
-		const rows = switchboard.rows;
-		const r = rows[rowIndex];
-		rows[rowIndex] = rows[toRowIndex];
-		rows[toRowIndex] = r;
-
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => rows.switchAction(old, rowIndex, toRowIndex));
 
 		const e = document.getElementById(`row_${toRowIndex}`);
 		if (e) {
@@ -1570,51 +1172,21 @@ function App() {
 	};
 
 	const handleRowMoveDown = (rowIndex) => {
-		if (isLastRow(rowIndex)) return;
+		if (rows.isLast(switchboard, rowIndex)) return;
 
 		handleRowMove(rowIndex, rowIndex + 1);
 	};
 
 	const rowAddAllowed = () => {
-		return switchboard.rows.length < VITE_ROWS_MAX;
-	};
-
-	const isLastRow = (rowIndex) => {
-		return rowIndex >= switchboard.rows.length - 1;
+		return rows.addAllowed(switchboard);
 	};
 
 	const rowDeleteAllowed = () => {
-		return switchboard.rows.length > 1;
+		return rows.removeAllowed(switchboard);
 	};
 
 	const printFreeModuleAllowed = () => {
 		return printOptions.freeModules;
-	};
-
-	const getFilteredModulesBySchemaFuncs = () => {
-		const m = {};
-		switchboard.rows.forEach((row) => {
-			row.forEach((module) => {
-				if (Object.keys(schemaFunctions).includes(module.func)) {
-					if (!m[module.func]) m[module.func] = [];
-					m[module.func].push(module);
-				}
-			});
-		});
-		return m;
-	};
-
-	const getModuleById = (moduleId) => {
-		let m = null;
-		for (const row of switchboard.rows) {
-			for (const module of row) {
-				if (module.id === moduleId) {
-					m = module;
-					break;
-				}
-			}
-		}
-		return m;
 	};
 
 	const _getModuleByKcId = (moduleId) => {
@@ -1627,21 +1199,6 @@ function App() {
 				}
 			}
 		}
-		return m;
-	};
-
-	const getModuleById2 = (moduleId) => {
-		const indexes = { row: -1, module: -1 };
-		let m = { module: null, indexes };
-
-		switchboard.rows.forEach((row, ri) => {
-			row.forEach((module, mi) => {
-				if (!m.module && module.id === moduleId && !module.free) {
-					m = { ...m, module, indexes: { ...indexes, row: ri, module: mi } };
-				}
-			});
-		});
-
 		return m;
 	};
 
@@ -1688,7 +1245,7 @@ function App() {
 	useEffect(() => {
 		let t = null;
 
-		if (!verifyVersion(switchboard)) {
+		if (!projects.verifyVersion(switchboard)) {
 			resetProject();
 
 			if (t) clearTimeout(t);
@@ -1860,7 +1417,6 @@ function App() {
 			onKeyUp={(e) => {
 				if (e.key === "Escape") {
 					setClipboard(null);
-					setClipboardMode(null);
 				}
 			}}
 		>
@@ -2811,7 +2367,7 @@ function App() {
 						<div className="tabPageBandCol">
 							<select
 								id="switchboardThemeChoice"
-								value={theme?.name ?? defaultTheme ?? ""}
+								value={theme?.name ?? themes.defaultTheme ?? ""}
 								onChange={(e) => {
 									updateTheme(e.target.value);
 								}}
@@ -3108,11 +2664,10 @@ function App() {
 						key={i}
 						rowIndex={i}
 						rowPosition={i + 1}
-						items={row.map((m) => ({ ...defaultModule, ...m }))}
+						items={row.map((m) => ({ ...projects.defaultModule, ...m }))}
 						stepsPerRows={switchboard.stepsPerRows}
 						theme={theme}
 						clipboard={clipboard}
-						clipboardMode={clipboardMode}
 						style={{
 							"--w": `${switchboard.stepsPerRows * switchboard.stepSize}mm`,
 							"--h": `calc(${switchboard.height}mm + 1mm)`, // 30mm -> 117.16px
@@ -3147,14 +2702,14 @@ function App() {
 							modulePasteAllowed(i, moduleIndex, item)
 						}
 						hasClipboard={clipboard !== null}
-						onModuleInterCopy={(moduleIndex, item) =>
-							handleModuleInterCopy(i, moduleIndex, item)
+						onModuleSwitch={(moduleIndex, item) =>
+							handleModuleSwitch(i, moduleIndex, item)
 						}
-						onModuleInter={(moduleIndex, item) =>
-							handleModuleInter(i, moduleIndex, item)
+						onModuleSwitchAction={(moduleIndex, item) =>
+							handleModuleSwitchAction(i, moduleIndex, item)
 						}
-						moduleInterAllowed={(moduleIndex, item) =>
-							moduleInterAllowed(i, moduleIndex, item)
+						moduleSwitchAllowed={(moduleIndex, item) =>
+							moduleSwitchAllowed(i, moduleIndex, item)
 						}
 						onModuleMoveLeft={(moduleIndex, item, moduleRef) =>
 							handleModuleMoveLeft(i, moduleIndex, item, moduleRef)
@@ -3184,7 +2739,7 @@ function App() {
 						onRowMoveDown={(rowIndex) => handleRowMoveDown(rowIndex)}
 						rowAddAllowed={() => rowAddAllowed()}
 						rowDeleteAllowed={() => rowDeleteAllowed()}
-						isLastRow={isLastRow(i)}
+						isLastRow={rows.isLast(switchboard, i)}
 						isFirstRow={i === 0}
 						printFreeModuleAllowed={() => printFreeModuleAllowed()}
 					/>
@@ -3201,13 +2756,11 @@ function App() {
 				setSwitchboard={setSwitchboard}
 				printOptions={printOptions}
 				reassignModules={reassignModules}
-				getModuleById={getModuleById2}
 				schemaFunctions={schemaFunctions}
-				getFilteredModulesBySchemaFuncs={getFilteredModulesBySchemaFuncs}
 				onEditSymbol={(rowIndex, moduleIndex) =>
 					editModule(rowIndex, moduleIndex, "schema")
 				}
-				onSourceDelete={(sourcesId) => sourcesDelete(sourcesId)}
+				onSourceDelete={(sourcesId) => sources.remove(switchboard, sourcesId)}
 			/>
 
 			{/** ----------------------------------------------------------- */}
@@ -3220,7 +2773,6 @@ function App() {
 				setSwitchboard={setSwitchboard}
 				printOptions={printOptions}
 				reassignModules={reassignModules}
-				getModuleById={getModuleById2}
 				onEdit={(rowIndex, moduleIndex, tab, focus) =>
 					editModule(rowIndex, moduleIndex, tab, focus)
 				}
@@ -3235,8 +2787,6 @@ function App() {
 					theme={theme}
 					switchboard={switchboard}
 					stepSize={switchboard.stepSize}
-					getFilteredModulesBySchemaFuncs={getFilteredModulesBySchemaFuncs}
-					getModuleById={getModuleById}
 					editor={editor}
 					onSetEditor={setEditor}
 					onApplyModuleEditor={applyModuleEditor}
@@ -3271,7 +2821,7 @@ function App() {
 						);
 						setNewProjectPopup(false);
 					}}
-					defaultFirstpageOptions={defaultFirstpageOptions}
+					defaultFirstpageOptions={projects.defaultFirstpageOptions}
 				/>
 			)}
 
@@ -3300,7 +2850,7 @@ function App() {
 					onApply={(editedTheme) => {
 						setTheme(editedTheme);
 						setSwitchboard((old) =>
-							autoCorrectModuleIDs({ ...old, theme: editedTheme }),
+							modules.autoCorrect({ ...old, theme: editedTheme }),
 						);
 						setThemeEditor(false);
 					}}
@@ -3322,7 +2872,7 @@ function App() {
 				<FirstpageOptionsPopup
 					withPreview={true}
 					withViewSelector={true}
-					defaultFirstpageOptions={defaultFirstpageOptions}
+					defaultFirstpageOptions={projects.defaultFirstpageOptions}
 					switchboard={switchboard}
 					printOptions={printOptions}
 					onApply={(options) => {

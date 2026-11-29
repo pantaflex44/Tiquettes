@@ -1,9 +1,26 @@
+/**
+ Tiquettes - Générateur d'étiquettes pour tableaux et armoires électriques
+ Copyright (C) 2024-2026 Christophe LEMOINE
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { satisfies } from "compare-versions";
 import * as pkg from "../../package.json" with { type: "json" };
 import { sanitizeFileName } from "../others/files.js";
 import schemaSources from "../schema_sources.json" with { type: "json" };
 import swbIcons from "../switchboard_icons.json" with { type: "json" };
-import themesList from "../themes.json" with { type: "json" };
 import {
 	VITE_APP_API_URL,
 	VITE_APP_MODE,
@@ -22,8 +39,9 @@ import {
 	VITE_SOURCES,
 	VITE_VREF_230V,
 } from "./config.js";
+import { autoCorrect } from "./modules.js";
 import { generateUUID } from "./others.js";
-import { themeEngineCompatibility } from "./themes.js";
+import * as themes from "./themes.js";
 
 export const defaultFirstpageOptions = {
 	infos: {
@@ -88,8 +106,6 @@ export const defaultPrintOptions = {
 		firstPageView: { ...defaultFirstpageOptions.views },
 	},
 };
-
-export const defaultTheme = themesList.filter((t) => t.default)[0];
 
 export const defaultSources = (VITE_SOURCES ?? "")
 	.split("|")
@@ -158,7 +174,7 @@ export const defaultProject = {
 	prjversion: 1,
 	projectType: VITE_DEFAULT_PROJECT_TYPE,
 
-	theme: defaultTheme,
+	theme: themes.defaultTheme,
 
 	height: VITE_DEFAULT_ROWHEIGHT,
 	stepsPerRows: VITE_DEFAULT_STEPSPERROW,
@@ -213,8 +229,8 @@ export const verifyVersion = (swb) => {
  * @param {object} swb Données du tableau électrique
  * @returns Données du tableau électrique mises à jour
  */
-export const autoUpdateProjectProperties = (swb) => {
-	const theme = themeEngineCompatibility(swb);
+export const autoUpdateProperties = (swb) => {
+	const theme = themes.themeEngineCompatibility(swb);
 
 	return {
 		...swb,
@@ -279,179 +295,6 @@ export const autoUpdateProjectProperties = (swb) => {
 		// <2.2.9
 		autoAddRps: swb.autoAddRps ?? VITE_AUTO_ADD_RPS,
 	};
-};
-
-/**
- * Corrige automatiquement les identifiants orphelins
- * @param {object} swb Données du tableau électrique
- * @returns Données du tableau électrique avec les identifiants corrigés
- */
-export const autoCorrectModuleIDs = (swb) => {
-	const reIndentedSwb = swb;
-	let rows = reIndentedSwb.rows ?? [];
-	const ids = [];
-	(swb.rows ?? []).forEach((row) => {
-		row.forEach((module) => {
-			if (!module.free && module.id.trim() !== "") {
-				ids.push(module.id.trim());
-			}
-		});
-	});
-
-	rows = rows.map((row) => {
-		return row.map((module) => {
-			if (module.free) {
-				return {
-					...module,
-					id: "",
-				};
-			}
-
-			if (module.id.trim() === "") {
-				let count = 1;
-				while (ids.includes(`${VITE_DEFAULT_ID}${count}`)) count++;
-
-				ids.push(`${VITE_DEFAULT_ID}${count}`);
-				return {
-					...module,
-					id: `${VITE_DEFAULT_ID}${count}`,
-				};
-			}
-
-			return module;
-		});
-	});
-
-	return { ...reIndentedSwb, rows };
-};
-
-// APP.jsx - reassignAllModules
-/**
- * Modifie un identifiant.
- * @param {object} swb Données du tableau électrique
- * @param {string} originalId Identifiant original à remplacer
- * @param {string} newId Identifiant de remplacement
- * @returns Données du tableau électrique avec l'identifiant remplacé
- */
-export const replaceAllModulesID = (swb, originalId, newId) => {
-	if (originalId && originalId !== newId) {
-		const rows = swb.rows.map((row) => {
-			return row.map((module) => {
-				let mm = { ...module };
-
-				if (module.parentId === originalId) {
-					mm = { ...mm, parentId: newId };
-				}
-
-				if (module.associateId === originalId) {
-					mm = { ...mm, associateId: newId };
-				}
-
-				const kcId_a = (module.kcId ?? "").split("|").map((k) => k.trim());
-				if (kcId_a.includes(originalId)) {
-					mm = {
-						...mm,
-						kcId: kcId_a.map((k) => (k === originalId ? newId : k)).join("|"),
-					};
-				}
-
-				return mm;
-			});
-		});
-
-		return autoCorrectModuleIDs({ ...swb, rows });
-	}
-	return swb;
-};
-
-/**
- * Ordonne, et ré-assigne automatiquement les identifiants des modules du tableau électrique.
- * @param {object} swb Données du tableau électrique
- * @returns Données du tableau électrique contenant les rangées ré-ordonnées
- */
-export const autoReassignAllModules = (swb) => {
-	const correctedSwb = autoCorrectModuleIDs(swb);
-
-	let counters = {};
-	let from = {};
-
-	// get all modules id from no auto id assignment
-	const keepThem = correctedSwb.rows
-		.flatMap((row) => {
-			return row.map((module) => {
-				if ((module.noAutoId ?? false) === true) {
-					return module.id;
-				}
-				return null;
-			});
-		})
-		.filter((kt) => kt !== null);
-
-	// re-assign modules id
-	let rows = correctedSwb.rows.map((row) => {
-		return row.map((module) => {
-			if (module.free) {
-				return {
-					...module,
-					id: "",
-				};
-			}
-
-			let newModuleId = module.id;
-			if ((module.noAutoId ?? false) !== true) {
-				let func = (module.func ?? "").trim().toUpperCase();
-				if (func === "") func = VITE_DEFAULT_ID;
-
-				do {
-					counters = { ...counters, [func]: (counters[func] ?? 0) + 1 };
-					newModuleId = `${func}${counters[func]}`;
-				} while (keepThem.includes(newModuleId));
-			}
-			from = { ...from, [module.id]: newModuleId };
-
-			return {
-				...module,
-				id: newModuleId,
-			};
-		});
-	});
-
-	// re-assign parents, associates and key contacts
-	rows = rows.map((row) => {
-		return row.map((module) => {
-			let mm = { ...module };
-
-			if (from[module.parentId]) {
-				mm = {
-					...mm,
-					parentId: from[module.parentId],
-				};
-			}
-
-			if (from[module.associateId]) {
-				mm = {
-					...mm,
-					associateId: from[module.associateId],
-				};
-			}
-
-			mm = {
-				...mm,
-				kcId: (mm.kcId ?? "")
-					.split("|")
-					.map((k) => {
-						if (from[k]) return from[k];
-						return null;
-					})
-					.filter((k) => k !== null)
-					.join("|"),
-			};
-
-			return mm;
-		});
-	});
-
-	return { ...swb, rows };
 };
 
 /**
@@ -549,7 +392,7 @@ export const getLastFreeID = (swb) => {
  * @param {object|null} views Informations relatives à l'affichage des éléments sur la page de garde (defaultFirstpageOptions.views). Null par défaut.
  * @returns Un object contenant la structure du tableau électrique et ses informations
  */
-export const newProject = (
+export const create = (
 	name,
 	stepsPerRows,
 	rowsCount,
@@ -559,7 +402,7 @@ export const newProject = (
 	infos = null,
 	views = null,
 ) => {
-	return autoCorrectModuleIDs({
+	return autoCorrect({
 		...defaultProject,
 		prjid: generateUUID(),
 		prjname: name,
@@ -568,7 +411,7 @@ export const newProject = (
 		stepSize,
 		rows: createNewRows(stepsPerRows, rowsCount),
 		firstPageInfos: { ...infos },
-		theme: defaultTheme,
+		theme: themes.defaultTheme,
 		printOptions: {
 			...defaultPrintOptions,
 			firstPage: printFirstpage ?? defaultPrintOptions.firstPage,
@@ -585,7 +428,7 @@ export const newProject = (
  * @returns Nouveau projet avec les données par défaut
  */
 export const newDefaultProject = () => {
-	return newProject(
+	return create(
 		VITE_DEFAULT_PROJECT_NAME,
 		VITE_DEFAULT_STEPSPERROW,
 		VITE_DEFAULT_ROWS,
@@ -599,9 +442,9 @@ export const newDefaultProject = () => {
  * @param {string|object} data Données du projet
  * @returns Données du projet importées
  */
-export const importProject = (data) => {
+export const load = (data) => {
 	let swb = typeof data === "string" ? JSON.parse(data) : data;
-	swb = autoUpdateProjectProperties(swb);
+	swb = autoUpdateProperties(swb);
 
 	const _rows = swb.rows.map((r) => {
 		return r.map((m) => {
@@ -647,7 +490,7 @@ export const importProject = (data) => {
 	});
 	swb = { ...swb, rows: _rows };
 
-	return autoCorrectModuleIDs({ ...swb });
+	return autoCorrect({ ...swb });
 };
 
 /**
@@ -655,7 +498,7 @@ export const importProject = (data) => {
  * @param {object} swb Données du projet
  * @returns Un object contenant les données du projet (switchboard), les données à exporter (data) et le nom du fichier (filename)
  */
-export const exportProject = (swb) => {
+export const save = (swb) => {
 	const _swb = {
 		...swb,
 		prjversion: swb.prjversion ? parseInt(swb.prjversion, 10) + 1 : 1,
@@ -675,7 +518,7 @@ export const exportProject = (swb) => {
  * @param {object} swb Données du projet
  * @returns Un objet contenant l'url de l'API toPDF (apiUrl) et les paramètres nécessaires (params)
  */
-export const printProject = (swb, printOptionsEx = null) => {
+export const print = (swb, printOptionsEx = null) => {
 	const po = printOptionsEx ?? swb.printOptions;
 
 	const apiUrl = `${VITE_APP_API_URL}toPdf.php?lang=${po.lang}`;

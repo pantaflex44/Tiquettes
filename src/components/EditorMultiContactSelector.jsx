@@ -21,13 +21,14 @@ import { useEffect, useRef, useState } from "react";
 import caretDownIcon from "../assets/caret-down.svg";
 import caretUpIcon from "../assets/caret-up.svg";
 import useOutsideAlerter from "../hooks/useOutsideAlerter";
+import * as modules from "../libs/modules.js";
 import LazyImage from "./LazyImage";
 
 export default function EditorMultiContactSelector({
+	switchboard,
 	id,
 	value,
 	currentModuleId,
-	filteredModulesListBySchemaFuncs,
 	onChange = null,
 }) {
 	const [opened, setOpened] = useState(false);
@@ -46,8 +47,8 @@ export default function EditorMultiContactSelector({
 	function getModuleTextById(id) {
 		return (
 			[
-				...(filteredModulesListBySchemaFuncs.kc ?? []),
-				...(filteredModulesListBySchemaFuncs.tl ?? []),
+				...(modules.listGroupBySchemaFuncs(switchboard).kc ?? []),
+				...(modules.listGroupBySchemaFuncs(switchboard).tl ?? []),
 			].find((m) => m.id === id)?.text ?? ""
 		);
 	}
@@ -173,8 +174,8 @@ export default function EditorMultiContactSelector({
 				}}
 			>
 				{[
-					...(filteredModulesListBySchemaFuncs.kc ?? []),
-					...(filteredModulesListBySchemaFuncs.tl ?? []),
+					...(modules.listGroupBySchemaFuncs(switchboard).kc ?? []),
+					...(modules.listGroupBySchemaFuncs(switchboard).tl ?? []),
 				]
 					.map((module) => {
 						return module.id !== currentModuleId ? (

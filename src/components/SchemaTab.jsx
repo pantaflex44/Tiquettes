@@ -32,6 +32,7 @@ import sourcesIcon from "../assets/sources.svg";
 import zoomPlusIcon from "../assets/zoom-in.svg";
 import zoomMinusIcon from "../assets/zoom-out.svg";
 import { VITE_APP_BASE, VITE_VREF_230V } from "../libs/config.js";
+import * as modules from "../libs/modules.js";
 import swbIcons from "../switchboard_icons.json";
 import LazyImage from "./LazyImage.jsx";
 import SchemaItem from "./SchemaItem.jsx";
@@ -43,9 +44,7 @@ export default function SchemaTab({
 	setSwitchboard,
 	printOptions,
 	reassignModules,
-	getModuleById,
 	schemaFunctions,
-	getFilteredModulesBySchemaFuncs,
 	onEditSymbol = null,
 	onSourceDelete = null,
 }) {
@@ -219,7 +218,7 @@ export default function SchemaTab({
 	}, [monitorOpened]);
 
 	const handleEditSymbol = (module) => {
-		const m = getModuleById(module.id);
+		const m = modules.getNonFreeById(switchboard, module.id);
 		if (!m?.module) return;
 
 		onEditSymbol(m.indexes.row, m.indexes.module);
@@ -459,7 +458,9 @@ export default function SchemaTab({
 				};
 
 				const getParentByModule = (module) => {
-					const parent = Object.entries(getFilteredModulesBySchemaFuncs())
+					const parent = Object.entries(
+						modules.listGroupBySchemaFuncs(switchboard),
+					)
 						.map(([_k, l]) => {
 							const res = l
 								.map((m) => (module?.parentId === m.id ? m : null))
@@ -1023,10 +1024,8 @@ export default function SchemaTab({
 						childs={tree.childs}
 						isFirst={true}
 						parentIsFirst={true}
-						getModuleById={getModuleById}
 						onEditSymbol={(module) => handleEditSymbol(module)}
 						monitor={monitor}
-						getFilteredModulesBySchemaFuncs={getFilteredModulesBySchemaFuncs}
 					/>
 
 					{switchboard.withGroundLine && (

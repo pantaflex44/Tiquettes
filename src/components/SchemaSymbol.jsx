@@ -18,15 +18,16 @@
 
 import { useMemo } from "react";
 import { VITE_APP_BASE } from "../libs/config";
+import * as modules from "../libs/modules.js";
 import schemaFunctions from "../schema_functions.json" with { type: "json" };
 import LazyImage from "./LazyImage";
 
 export default function SchemaSymbol({
+	switchboard,
 	module,
 	limited = false,
 	onEdit = null,
 	monitor = {},
-	getFilteredModulesBySchemaFuncs = null,
 }) {
 	const func = useMemo(() => {
 		if (!module?.func) return null;
@@ -59,11 +60,12 @@ export default function SchemaSymbol({
 
 		const associateId = module.associateId ?? "";
 
-		const associatedModules = getFilteredModulesBySchemaFuncs
-			? Object.entries(getFilteredModulesBySchemaFuncs()).flatMap(([_k, l]) =>
-					l
-						.map((m) => (m.associateId === module.id ? m : null))
-						.filter((f) => f !== null),
+		const associatedModules = modules.listGroupBySchemaFuncs(switchboard)
+			? Object.entries(modules.listGroupBySchemaFuncs(switchboard)).flatMap(
+					([_k, l]) =>
+						l
+							.map((m) => (m.associateId === module.id ? m : null))
+							.filter((f) => f !== null),
 				)
 			: [];
 		if (associatedModules.length > 0) {

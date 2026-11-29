@@ -17,18 +17,17 @@
  */
 
 import { Fragment, useMemo, useState } from "react";
-
+import * as modules from "../libs/modules.js";
 import schemaFunctions from "../schema_functions.json" with { type: "json" };
 
 export default function EditorAssociateAccessories({
+	switchboard,
 	id,
 	currentModuleId,
 	currentModuleFunc,
-	filteredModulesListBySchemaFuncs,
-	getModuleById,
 	onChange = null,
 }) {
-	const currentModule = getModuleById(currentModuleId);
+	const currentModule = modules.getById(switchboard, currentModuleId);
 
 	const getCurrentAssociate = () => {
 		return currentModule?.associateId ?? "";
@@ -39,22 +38,24 @@ export default function EditorAssociateAccessories({
 
 	const filteredAllowedAssociates = useMemo(() => {
 		let allowedAssociates = {};
-		Object.entries(filteredModulesListBySchemaFuncs).forEach(([k, l]) => {
-			const allowedAccessories = schemaFunctions[k]?.allowedAccessories ?? [];
-			l.forEach((module) => {
-				if (
-					module.id !== currentModuleId &&
-					allowedAccessories.includes(currentModuleFunc)
-				) {
-					allowedAssociates = {
-						...allowedAssociates,
-						[k]: [...(allowedAssociates[k] ?? []), module],
-					};
-				}
-			});
-		});
+		Object.entries(modules.listGroupBySchemaFuncs(switchboard)).forEach(
+			([k, l]) => {
+				const allowedAccessories = schemaFunctions[k]?.allowedAccessories ?? [];
+				l.forEach((module) => {
+					if (
+						module.id !== currentModuleId &&
+						allowedAccessories.includes(currentModuleFunc)
+					) {
+						allowedAssociates = {
+							...allowedAssociates,
+							[k]: [...(allowedAssociates[k] ?? []), module],
+						};
+					}
+				});
+			},
+		);
 		return allowedAssociates;
-	}, [currentModuleId, filteredModulesListBySchemaFuncs]);
+	}, [currentModuleId, modules.listGroupBySchemaFuncs(switchboard)]);
 
 	return (
 		<select

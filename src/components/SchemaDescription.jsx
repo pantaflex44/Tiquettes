@@ -21,41 +21,11 @@ import { VITE_APP_BASE } from "../libs/config";
 import LazyImage from "./LazyImage";
 
 export default function SchemaDescription({ module }) {
-	/*const getModuleById = (moduleId) => {
-		const indexes = { row: -1, module: -1 };
-		let m = { module: null, indexes };
-
-		switchboard.rows.forEach((row, ri) => {
-			row.forEach((module, mi) => {
-				if (!m.module && module.id === moduleId && !module.free) {
-					m = { ...m, module, indexes: { ...indexes, row: ri, module: mi } };
-				}
-			});
-		});
-
-		return m;
-	};*/
-
 	const infos = useMemo(() => {
 		const icon = module.icon;
 		const text = module.text ?? "";
 		const wire = module.wire ?? "";
 		const pole = module.pole ?? "";
-
-		/*const parentModule = getModuleById(module.parentId).module;
-        if ((k === 'kc' || k === 'tl') && parentModule) {
-            icon = parentModule.icon;
-            text = parentModule.text;
-            pole = parentModule.pole;
-            wire = parentModule.wire;
-        }*/
-
-		/*if (module.func === 'k' && parentModule) {
-            icon = module.icon;
-            text = module.text;
-            pole = module.pole;
-            wire = module.wire;
-        }*/
 
 		return { text, icon, wire, pole };
 	}, [module]);

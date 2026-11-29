@@ -1,5 +1,35 @@
+/**
+ Tiquettes - Générateur d'étiquettes pour tableaux et armoires électriques
+ Copyright (C) 2024-2026 Christophe LEMOINE
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import themesList from "../themes.json" with { type: "json" };
-import { defaultTheme } from "./project.js";
+
+export const defaultTheme = themesList.filter((t) => t.default)[0];
+
+/**
+ * Trouve les paramètres d'un thème par son nom
+ * @param {string} name Nom du thème
+ * @param {boolean} all True, retourne tous les thèmes trouvés, sinon, False, pour retourner que le premier thème trouvé
+ * @returns Thème(s) trouvé(s)
+ */
+export const findThemeByName = (name, all = false) => {
+	const found = themesList.filter((t) => t.name === name);
+	return all ? found : found.length > 0 ? found[0] : null;
+};
 
 export const getThemeOfFirstModuleFound = (swb = null) => {
 	if (!swb) return defaultTheme;

@@ -27,7 +27,6 @@ function Row({
 	items,
 	theme,
 	clipboard,
-	clipboardMode,
 	isLastRow,
 	isFirstRow,
 	style = {},
@@ -42,11 +41,11 @@ function Row({
 	onModuleCopy = null,
 	onModuleCut = null,
 	onModulePaste = null,
-	onModuleInter = null,
-	onModuleInterCopy = null,
+	onModuleSwitchAction = null,
+	onModuleSwitch = null,
 	onModuleCancelPaste = null,
 	modulePasteAllowed = null,
-	moduleInterAllowed = null,
+	moduleSwitchAllowed = null,
 	onModuleMoveLeft = null,
 	onModuleMoveRight = null,
 	onModuleHalf = null,
@@ -95,7 +94,6 @@ function Row({
 						rowPosition={rowPosition}
 						theme={theme}
 						clipboard={clipboard}
-						clipboardMode={clipboardMode}
 						style={{
 							"--h": style["--h"],
 							"--sw": style["--sw"],
@@ -107,11 +105,11 @@ function Row({
 						onCopy={(item) => onModuleCopy(i, item)}
 						onCut={(item) => onModuleCut(i, item)}
 						onPaste={(item) => onModulePaste(i, item)}
-						onInter={(item) => onModuleInter(i, item)}
-						onInterCopy={(item) => onModuleInterCopy(i, item)}
+						onSwitchAction={(item) => onModuleSwitchAction(i, item)}
+						onSwitch={(item) => onModuleSwitch(i, item)}
 						cancelPaste={() => onModuleCancelPaste()}
 						pasteAllowed={(item) => modulePasteAllowed(i, item)}
-						interAllowed={(item) => moduleInterAllowed(i, item)}
+						switchAllowed={(item) => moduleSwitchAllowed(i, item)}
 						hasClipboard={hasClipboard}
 						shrinkAllowed={(item) => moduleShrinkAllowed(i, item)}
 						growAllowed={(item) => moduleGrowAllowed(i, item)}

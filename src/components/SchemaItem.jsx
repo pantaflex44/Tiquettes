@@ -20,6 +20,7 @@ import "../css/schema.css";
 
 import { Fragment } from "react";
 import firstIcon from "../assets/caret-down-light.svg";
+import * as modules from "../libs/modules.js";
 import LazyImage from "./LazyImage.jsx";
 import SchemaDescription from "./SchemaDescription.jsx";
 import SchemaSymbol from "./SchemaSymbol.jsx";
@@ -30,12 +31,10 @@ export default function SchemaItem({
 	isFirst = false,
 	childs,
 	onEditSymbol,
-	getModuleById,
 	monitor = {},
-	getFilteredModulesBySchemaFuncs = null,
 }) {
 	return Object.entries(childs ?? {}).map(([id, item], j) => {
-		const m = getModuleById(item.module.id);
+		const m = modules.getNonFreeById(switchboard, item.module.id);
 		const limited = m.module === null;
 
 		const src = item.module.srcId
@@ -77,7 +76,7 @@ export default function SchemaItem({
 						}}
 						limited={limited}
 						monitor={monitor}
-						getFilteredModulesBySchemaFuncs={getFilteredModulesBySchemaFuncs}
+						switchboard={switchboard}
 					/>
 
 					{item.isLast ? (
@@ -88,14 +87,10 @@ export default function SchemaItem({
 								switchboard={switchboard}
 								childs={item.childs}
 								baseId={baseId ?? item.module.id}
-								getModuleById={getModuleById}
 								onEditSymbol={(module) => {
 									onEditSymbol(module);
 								}}
 								monitor={monitor}
-								getFilteredModulesBySchemaFuncs={
-									getFilteredModulesBySchemaFuncs
-								}
 							/>
 						</div>
 					)}

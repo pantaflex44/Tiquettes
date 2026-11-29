@@ -20,6 +20,7 @@ import numbersIcon from "../assets/numbers.svg";
 import summaryNoPicto from "../assets/summary_nopicto.svg";
 import summaryPositionIcon from "../assets/summary_position.svg";
 import summaryRowIcon from "../assets/summary_row.svg";
+import * as modules from "../libs/modules.js";
 import schemaFunctions from "../schema_functions.json";
 import LazyImage from "./LazyImage";
 
@@ -29,26 +30,10 @@ export default function SummaryTab({
 	setSwitchboard,
 	printOptions,
 	reassignModules,
-	getModuleById,
 	onEdit = null,
 }) {
-	/*const getModuleById = (moduleId) => {
-		let indexes = {row: -1, module: -1};
-		let m = {module: null, indexes};
-
-		switchboard.rows.forEach((row, ri) => {
-			row.forEach((module, mi) => {
-				if (!m.module && module.id === moduleId && !module.free) {
-					m = {...m, module, indexes: {...indexes, row: ri, module: mi}};
-				}
-			})
-		});
-
-		return m;
-	}*/
-
 	const handleEdit = (module, tab, focus = null) => {
-		const m = getModuleById(module.id);
+		const m = modules.getNonFreeById(switchboard, module.id);
 		if (!m?.module) return;
 
 		onEdit(m.indexes.row, m.indexes.module, tab, focus);

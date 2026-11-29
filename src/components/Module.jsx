@@ -50,7 +50,7 @@ function Module({
 	moveLeftAllowed = null,
 	moveRightAllowed = null,
 	pasteAllowed = null,
-	interAllowed = null,
+	switchAllowed = null,
 	onGrow = null,
 	onShrink = null,
 	onClear = null,
@@ -59,8 +59,8 @@ function Module({
 	onEdit = null,
 	onPaste = null,
 	onHalf = null,
-	onInter = null,
-	onInterCopy = null,
+	onSwitchAction = null,
+	onSwitch = null,
 	cancelPaste = null,
 	onMoveLeft = null,
 	onMoveRight = null,
@@ -75,9 +75,9 @@ function Module({
 		() => !isDemo && item.free && hasClipboard && pasteAllowed?.(item),
 		[hasClipboard, isDemo, item, pasteAllowed],
 	);
-	const canInter = useMemo(
-		() => !isDemo && !item.free && hasClipboard && interAllowed?.(item),
-		[hasClipboard, isDemo, item, interAllowed],
+	const canSwitch = useMemo(
+		() => !isDemo && !item.free && hasClipboard && switchAllowed?.(item),
+		[hasClipboard, isDemo, item, switchAllowed],
 	);
 	const canEdit = useMemo(
 		() => !isDemo && onEdit && !item.free,
@@ -88,8 +88,8 @@ function Module({
 		[isDemo, item.free, onCopy],
 	);
 	const canInterCopy = useMemo(
-		() => !isDemo && onInterCopy && !item.free,
-		[isDemo, item.free, onInterCopy],
+		() => !isDemo && onSwitch && !item.free,
+		[isDemo, item.free, onSwitch],
 	);
 	const canTransform = useMemo(
 		() =>
@@ -201,11 +201,15 @@ function Module({
 					!isDemo
 						? canPaste
 							? "Coller ici"
-							: canInter
+							: canSwitch
 								? "Cliquer ici pour procéder à l'échange"
 								: !isFree
-									? `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}`
-									: "Cliquer sur le crayon pour éditer ce module..."
+									? hasClipboard
+										? ""
+										: `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}`
+									: hasClipboard
+										? ""
+										: "Cliquer sur le crayon pour éditer ce module..."
 						: "Module de démonstration"
 				}
 				ref={moduleRef}
@@ -232,7 +236,10 @@ function Module({
 					}
 				}}
 				onClick={() => {
-					if (canPaste) onPaste(item);
+					if (canPaste) {
+						console.log("item free");
+						onPaste(item);
+					}
 				}}
 			>
 				{canPaste ? (
@@ -242,7 +249,9 @@ function Module({
 						style={{ width: "50%" }}
 						title="Coller ici"
 						alt="Coller ici"
-						onClick={() => onPaste(item)}
+						/*onClick={() => {
+							onPaste(item);
+						}}*/
 						lazy={true}
 						onlyInView={false}
 						width={null}
@@ -266,7 +275,7 @@ function Module({
 					/>
 				) : !isFree && themedModule ? (
 					<div
-						className={`module_content half-${item.half} ${currentTheme?.data?.top?.border === true && !isInvisible ? "withTopSeparator" : ""} ${currentTheme?.data?.bottom?.border === true && !isInvisible ? "withBottomSeparator" : ""} ${hasClipboard && clipboard?.id === item.id ? "clipboard_me" : ""} ${hasClipboard && !canPaste && !canInter ? "disabled" : ""}`.trim()}
+						className={`module_content half-${item.half} ${currentTheme?.data?.top?.border === true && !isInvisible ? "withTopSeparator" : ""} ${currentTheme?.data?.bottom?.border === true && !isInvisible ? "withBottomSeparator" : ""} ${hasClipboard && clipboard?.module?.id === item.id ? "clipboard_me" : ""} ${hasClipboard && !canPaste && !canSwitch ? "disabled" : ""}`.trim()}
 						style={{
 							width: isDemo
 								? "calc(100% + 1px)"
@@ -325,8 +334,8 @@ function Module({
 								: null,
 						}}
 						onClick={() => {
-							if (hasClipboard && canInter) {
-								onInter(item);
+							if (hasClipboard && canSwitch) {
+								onSwitchAction(item);
 							} else if (canEdit) {
 								onEdit(item);
 							}
@@ -471,7 +480,7 @@ function Module({
 					</div>
 				)}
 
-				{!canPaste && !canInter && !isDemo && !isFree && (
+				{!canPaste && !canSwitch && !isDemo && !isFree && (
 					<div className="module_bottom">
 						{(canEdit || canCopy) && (
 							<div className="bottom_row">
@@ -514,7 +523,7 @@ function Module({
 								<div
 									className="tool inter"
 									title="Echanger ce module avec un autre"
-									onClick={() => onInterCopy(item)}
+									onClick={() => onSwitch(item)}
 									data-disabled={isFree}
 								>
 									<LazyImage
@@ -546,7 +555,7 @@ function Module({
 					</div>
 				)}
 
-				{hasClipboard && !isDemo && clipboard?.id === item.id && (
+				{hasClipboard && !isDemo && clipboard?.module?.id === item.id && (
 					<div
 						className="module_bottom paste force_visible"
 						title="Cliquer ici pour annuler"
@@ -576,7 +585,7 @@ function Module({
 					</div>
 				)}
 
-				{canInter && !isDemo && clipboard?.id !== item.id && (
+				{canSwitch && !isDemo && clipboard?.module?.id !== item.id && (
 					<div
 						className="module_bottom paste"
 						title="Cliquer sur le module pour procéder à l'échange"
