@@ -79,6 +79,25 @@ export const getNonFreeById = (swb, moduleId) => {
 };
 
 /**
+ * Retourne un module de type contacteur par son identifiant
+ * @param {object} swb Données du tableau électrique
+ * @param {string} kcId Identifiant du contacteur
+ * @returns Module trouvé, null le cas échéant
+ */
+export const getByKcId = (swb, kcId) => {
+	let m = null;
+	for (const row of swb.rows) {
+		for (const module of row) {
+			if (module.kcId === kcId) {
+				m = module;
+				break;
+			}
+		}
+	}
+	return m;
+};
+
+/**
  * Corrige automatiquement les identifiants orphelins
  * @param {object} swb Données du tableau électrique
  * @returns Données du tableau électrique avec les identifiants corrigés

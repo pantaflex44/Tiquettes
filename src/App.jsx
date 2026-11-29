@@ -1189,19 +1189,6 @@ function App() {
 		return printOptions.freeModules;
 	};
 
-	const _getModuleByKcId = (moduleId) => {
-		let m = null;
-		for (const row of switchboard.rows) {
-			for (const module of row) {
-				if (module.kcId === moduleId) {
-					m = module;
-					break;
-				}
-			}
-		}
-		return m;
-	};
-
 	const monitor = useMemo(() => {
 		if (!switchboard.switchboardMonitor) return {};
 
