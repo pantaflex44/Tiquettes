@@ -142,6 +142,9 @@ class TiquettesLabeler
                         $newWidth = $width * ($iconSizeX / $height);
                         $newHeight = $iconSizeY;
                     }
+                    // Correctif PHP 8.1
+                    $newWidth = max(1, (int) round($newWidth));
+                    $newHeight = max(1, (int) round($newHeight));
 
                     $resampledIm = imagecreatetruecolor($newWidth, $newHeight);
 
@@ -223,6 +226,8 @@ class TiquettesLabeler
                         ...(array)$module,
                         "id" => "",
                         "icon" => "",
+                        "icon2" => null,
+                        "geKeep" => false,
                         "text" => "",
                         "free" => true,
                         "half" => "none",
@@ -351,16 +356,38 @@ class TiquettesLabeler
             $posY = 0;
 
             if (isset($module->icon) && !is_null($module->icon) && is_string($module->icon) && $displayMode === 'BOTH' || $displayMode === 'ICONS') {
-                $icon = $this->getIcon($module->icon, $placeSizeX, $placeSizeY);
-                if ($icon !== '') {
-                    $iconIm = imagecreatefrompng($icon);
-                    $sx = imagesx($iconIm);
-                    $sy = imagesy($iconIm);
+                $icon2Name = (isset($module->icon2) && is_string($module->icon2)) ? trim($module->icon2) : '';
+                if ($icon2Name === '' || !is_string($module->icon ?? null) || trim($module->icon) === '') {
+                    $icon = $this->getIcon($module->icon, $placeSizeX, $placeSizeY);
+                    if ($icon !== '') {
+                        $iconIm = imagecreatefrompng($icon);
+                        $sx = imagesx($iconIm);
+                        $sy = imagesy($iconIm);
 
-                    $centerX = (int)round(($currentWidthPx / 2) - ($sx / 2));
-                    $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
+                        $centerX = (int)round(($currentWidthPx / 2) - ($sx / 2));
+                        $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
 
-                    imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                        imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                    }
+                } else {
+                    // 2 pictos + repères angles
+                    $gap = (int) max(2, round($stepSizePX * 0.05));
+                    $sX2 = (int) min($placeSizeX, floor(($currentWidthPx - (2 * $this->margins) - $gap) / 2));
+                    $sY2 = (int) max(1, round($sX2 * ($placeSizeY / max(1, $placeSizeX))));
+                    $sX2 = max(1, $sX2);
+                    $startX = (int) round(($currentWidthPx - (2 * $sX2 + $gap)) / 2);
+                    foreach ([$module->icon, $icon2Name] as $n => $iconName) {
+                        $icon = $this->getIcon($iconName, $sX2, $sY2);
+                        if ($icon !== '') {
+                            $iconIm = imagecreatefrompng($icon);
+                            $sx = imagesx($iconIm);
+                            $sy = imagesy($iconIm);
+                            $cellX = $startX + $n * ($sX2 + $gap);
+                            $centerX = (int) round($cellX + ($sX2 / 2) - ($sx / 2));
+                            $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
+                            imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                        }
+                    }
                 }
             }
 
@@ -395,6 +422,20 @@ class TiquettesLabeler
                 imagettftext($imt, $fontSize, $angle, $tx, $ty,  $black2, $font, $module->text);
 
                 imagecopyresampled($im, $imt, $posX + ((int) round(($currentWidthPx / 2) - ($w / 2))), $posY + $this->margins + ($displayMode === 'BOTH' ? (int) round($heightPX / 2) : 0), 0, 0, $currentWidthPx - $this->margins - $this->margins, $placeSizeY, $w, $h);
+            }
+
+            // 2 pictos + repères angles
+            if (($module->geKeep ?? false) === true && !($module->free ?? false)) {
+                $cornerMM = 3.5;
+                $cx = (int) round($cornerMM * ($dpiX / 25.4));
+                $cy = (int) round($cornerMM * ($dpiY / 25.4));
+                $xl = $posX;
+                $xr = $posX + $currentWidthPx - 1;
+                $yb = $heightPX - 1;
+                imagefilledpolygon($im, [$xl, 0, $xl + $cx, 0, $xl, $cy], $black);
+                imagefilledpolygon($im, [$xr - $cx, 0, $xr, 0, $xr, $cy], $black);
+                imagefilledpolygon($im, [$xl, $yb, $xl, $yb - $cy, $xl + $cx, $yb], $black);
+                imagefilledpolygon($im, [$xr, $yb, $xr - $cx, $yb, $xr, $yb - $cy], $black);
             }
 
             if ($hasBorderInter) {
@@ -452,8 +493,9 @@ for ($rowIndex = 0; $rowIndex < count($switchboard->rows); $rowIndex++) {
     }
     $img = $tl->Output($rowIndex);
     if (!is_null($img)) {
+        $rowName = trim(preg_replace('/[\\\\\/:*?"<>|]+/', ' ', (string) (($switchboard->rowNames ?? [])[$rowIndex] ?? '')));
         $rowImages[] = [
-            'filename' => "Rangée " . ($rowIndex + 1) . " - " . $options['ribbon']['value'] . "mm - " . $model . ".png",
+            'filename' => ($rowIndex + 1) . " - " . ($rowName !== '' ? $rowName : "Rangée " . ($rowIndex + 1)) . " - " . $options['ribbon']['value'] . "mm - " . $model . ".png",
             'stream' => $img
         ];
     }

@@ -97,6 +97,8 @@ export const defaultSources = (VITE_SOURCES ?? "")
 export const defaultModule = {
 	id: "",
 	icon: VITE_DEFAULT_ICON === "" ? null : VITE_DEFAULT_ICON,
+	icon2: null, // pictogramme secondaire (facultatif)
+	geKeep: false, // module repéré (4 coins noirs sur l'étiquette)
 	text: VITE_DEFAULT_TEXT,
 	desc: VITE_DEFAULT_DESC,
 	func: "",

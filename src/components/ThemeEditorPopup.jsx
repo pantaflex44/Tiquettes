@@ -899,6 +899,29 @@ export default function ThemeEditorPopup({
 					/>
 				</div>
 
+				<div
+					className="tep-extras"
+					style={{ display: "flex", alignItems: "center", columnGap: "0.5rem" }}
+				>
+					<label htmlFor="tep-mark-label">
+						<b>Repère (4 coins noirs)</b> signifie :
+					</label>
+					<input
+						type="text"
+						id="tep-mark-label"
+						maxLength={40}
+						placeholder="ex. À conserver sur groupe électrogène"
+						value={editedTheme.markLabel ?? ""}
+						onChange={(e) =>
+							setEditedTheme((old) => ({ ...old, markLabel: e.target.value }))
+						}
+						style={{ flex: 1, margin: 0 }}
+					/>
+					<span style={{ color: "gray", fontSize: "smaller" }}>
+						(non imprimé)
+					</span>
+				</div>
+
 				<div className="tep-extras">
 					<b>⁛</b> Télécharger de{" "}
 					<a

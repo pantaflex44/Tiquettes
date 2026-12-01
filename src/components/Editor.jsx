@@ -571,6 +571,44 @@ export default function Editor({
 								style={{
 									alignItems: "center",
 									"--left_column_size": "120px",
+								}}
+							>
+								<label htmlFor={`editor_gekeep_${ed.currentModule.id.trim()}`}>
+									Repère
+								</label>
+								<div
+									className="popup_row-flex"
+									style={{ alignItems: "center", columnGap: "0.5rem" }}
+								>
+									<input
+										type="checkbox"
+										id={`editor_gekeep_${ed.currentModule.id.trim()}`}
+										checked={ed.currentModule.geKeep === true}
+										onChange={(e) =>
+											onUpdateModuleEditor({ geKeep: e.target.checked })
+										}
+										style={{ width: "auto", margin: 0 }}
+									/>
+									<label
+										htmlFor={`editor_gekeep_${ed.currentModule.id.trim()}`}
+										style={{ cursor: "pointer" }}
+									>
+										Repérer ce module
+										{(switchboard?.theme?.markLabel ?? "").trim()
+											? ` : ${switchboard.theme.markLabel.trim()}`
+											: ""}
+									</label>
+									<div style={{ color: "gray", fontSize: "smaller" }}>
+										(4 coins noirs ; signification dans « Modifier le thème »)
+									</div>
+								</div>
+							</div>
+
+							<div
+								className="popup_row"
+								style={{
+									alignItems: "center",
+									"--left_column_size": "120px",
 									borderTop: "1px solid lightgray",
 									paddingTop: "1em",
 								}}
@@ -639,6 +677,36 @@ export default function Editor({
 									/>
 								</Suspense>
 							</div>
+
+							{true && (
+								<div
+									className="popup_row"
+									style={{
+										alignItems: "center",
+										"--left_column_size": "120px",
+									}}
+								>
+									<label
+										htmlFor={`editor_icon2_${ed.currentModule.id.trim()}`}
+										title="Pictogramme affiché à côté du premier (facultatif)"
+									>
+										Pictogramme 2
+									</label>
+									<Suspense
+										fallback={<div style={{ lineHeight: "40px" }}>...</div>}
+									>
+										<IconSelector
+											id={`editor_icon2_${ed.currentModule.id.trim()}`}
+											value={ed.currentModule.icon2 ?? null}
+											onChange={(selectedIcon) => {
+												const v = selectedIcon || null;
+												if ((ed.currentModule.icon2 ?? null) !== v)
+													onUpdateModuleEditor({ icon2: v });
+											}}
+										/>
+									</Suspense>
+								</div>
+							)}
 
 							<div
 								className="popup_row"

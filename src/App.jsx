@@ -422,6 +422,10 @@ function App() {
 					if (!nm.vref) nm = { ...nm, vref: VITE_VREF_230V };
 					if (!nm.srcId) nm = { ...nm, srcId: "" };
 
+					// pictogramme secondaire facultatif
+					if (!nm.icon2) nm = { ...nm, icon2: null };
+					// module repere (4 coins noirs)
+					if (!nm.geKeep) nm = { ...nm, geKeep: false };
 					return nm;
 				});
 			});
@@ -485,7 +489,7 @@ function App() {
 		}
 	};
 
-	const exportProject = () => {
+	const exportProject = async () => {
 		const swb = {
 			...switchboard,
 			prjversion: switchboard.prjversion
@@ -495,11 +499,37 @@ function App() {
 			printOptions: { ...printOptions },
 		};
 
-		const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(swb))}`;
-		const link = document.createElement("a");
-		link.href = jsonString;
-		link.download = `${pkg.title} - ${sanitizeFilename(swb.prjname ?? VITE_DEFAULT_PROJECT_NAME)} - v${swb.prjversion}.json`;
-		link.click();
+		// Nom de fichier stable (sans numéro de révision) pour
+		// pouvoir réenregistrer par-dessus le même fichier. La révision reste dans le contenu.
+		const filename = `${pkg.title} - ${sanitizeFilename(swb.prjname ?? VITE_DEFAULT_PROJECT_NAME)}.json`;
+		const content = JSON.stringify(swb);
+
+		if (typeof window.showSaveFilePicker === "function") {
+			// Chrome / Edge : fenêtre "Enregistrer sous" qui permet de remplacer le fichier existant
+			try {
+				const handle = await window.showSaveFilePicker({
+					suggestedName: filename,
+					types: [
+						{
+							description: "Projet Tiquettes",
+							accept: { "application/json": [".json"] },
+						},
+					],
+				});
+				const writable = await handle.createWritable();
+				await writable.write(content);
+				await writable.close();
+			} catch (err) {
+				if (err?.name === "AbortError") return; // annulé : pas de nouvelle révision
+				alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
+				return;
+			}
+		} else {
+			const link = document.createElement("a");
+			link.href = `data:text/json;charset=utf-8,${encodeURIComponent(content)}`;
+			link.download = filename;
+			link.click();
+		}
 
 		setSwitchboard(swb);
 
@@ -883,7 +913,14 @@ function App() {
 		}));
 
 		const id = data.currentModule.id.trim().toUpperCase();
-		const icon = data.currentModule.icon;
+		// picto 2
+		const icon = data.currentModule.icon || data.currentModule.icon2 || null;
+		const icon2 =
+			data.currentModule.icon &&
+			data.currentModule.icon2 !== data.currentModule.icon
+				? (data.currentModule.icon2 ?? null)
+				: null;
+		const geKeep = data.currentModule.geKeep === true;
 		const text = (data.currentModule.text ?? "")
 			.trimRight()
 			.replace(/ [ \r\n]+/gm, "\n");
@@ -976,6 +1013,8 @@ function App() {
 						free: false,
 						id,
 						icon,
+						icon2,
+						geKeep,
 						text,
 						desc,
 						parentId,
@@ -1136,8 +1175,12 @@ function App() {
 	};
 
 	const updateTheme = (name) => {
-		const selected = findThemeByName(name);
-		if (selected) {
+		const found = findThemeByName(name);
+		if (found) {
+			// repère au changement de thème
+			const selected = found.markLabel
+				? found
+				: { ...found, markLabel: theme?.markLabel ?? "" };
 			setTheme(selected);
 			setSwitchboard((old) =>
 				autoCorrectModuleIDs({ ...old, theme: selected }),
@@ -1230,19 +1273,22 @@ function App() {
 		moduleFocus(rowIndex + 1, moduleIndex + 1);
 	};
 
+	// déplacement module
+	const findFreeSlot = (row, moduleIndex, dir) => {
+		const currentModule = row[moduleIndex];
+		if (!currentModule) return -1;
+		if (currentModule.free && !(currentModule.span > 1)) return -1;
+		const k = moduleIndex + dir;
+		return k >= 0 && k < row.length && row[k] ? k : -1;
+	};
+
 	const handleModuleMoveLeft = (rowIndex, moduleIndex) => {
 		const rows = switchboard.rows;
 		const row = rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		const prevModule = moduleIndex - 1 >= 0 ? row[moduleIndex - 1] : null;
+		const k = findFreeSlot(row, moduleIndex, -1);
 
-		if (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
-		) {
-			row[moduleIndex - 1] = currentModule;
-			row[moduleIndex] = prevModule;
+		if (k >= 0) {
+			[row[k], row[moduleIndex]] = [row[moduleIndex], row[k]];
 			rows[rowIndex] = row;
 			setSwitchboard((old) => {
 				moduleFocus(rowIndex + 1, moduleIndex);
@@ -1262,18 +1308,13 @@ function App() {
 		//		: null;
 		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
 		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
+		const k =
 			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+				? findFreeSlot(row, moduleIndex, 1)
+				: -1;
 
-		if (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
-		) {
-			row[moduleIndex + 1] = currentModule;
-			row[moduleIndex] = nextModule;
+		if (k >= 0) {
+			[row[k], row[moduleIndex]] = [row[moduleIndex], row[k]];
 			rows[rowIndex] = row;
 			setSwitchboard((old) => {
 				moduleFocus(rowIndex + 1, moduleIndex + 2);
@@ -1342,6 +1383,8 @@ function App() {
 						free: clipboard.free,
 						span: clipboard.span,
 						icon: clipboard.icon,
+						icon2: clipboard.icon2 ?? null,
+						geKeep: clipboard.geKeep === true,
 						text: clipboard.text,
 						desc: clipboard.desc,
 						parentId: clipboard.parentId,
@@ -1566,14 +1609,7 @@ function App() {
 
 	const moduleMoveLeftAllowed = (rowIndex, moduleIndex) => {
 		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		const prevModule = moduleIndex - 1 >= 0 ? row[moduleIndex - 1] : null;
-
-		return (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
-		);
+		return findFreeSlot(row, moduleIndex, -1) >= 0;
 	};
 
 	const moduleMoveRightAllowed = (rowIndex, moduleIndex) => {
@@ -1587,14 +1623,10 @@ function App() {
 		// https://github.com/pantaflex44/Tiquettes/pull/115
 		const nextModule =
 			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+				? findFreeSlot(row, moduleIndex, 1)
+				: -1;
 
-		return (
-			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
-		);
+		return nextModule >= 0;
 	};
 
 	const handleRowAdd = (rowIndex) => {
@@ -1608,8 +1640,26 @@ function App() {
 
 		const newRow = createRow(switchboard.stepsPerRows, 1);
 		rows.splice(rowIndex, 0, ...newRow);
+		const rowNames = rowNamesFor(rows.length - 1);
+		rowNames.splice(rowIndex, 0, "");
 
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows, rowNames }));
+	};
+
+	// personnalisation nom rangée
+	const rowNamesFor = (count) => {
+		const names = [...(switchboard.rowNames ?? [])];
+		while (names.length < count) names.push("");
+		return names.slice(0, count);
+	};
+
+	const handleRowRename = (rowIndex, name) => {
+		setSwitchboard((old) => {
+			const names = [...(old.rowNames ?? [])];
+			while (names.length < old.rows.length) names.push("");
+			names[rowIndex] = name;
+			return { ...old, rowNames: names.slice(0, old.rows.length) };
+		});
 	};
 
 	const handleRowAddBefore = (rowIndex) => {
@@ -1622,9 +1672,11 @@ function App() {
 
 	const handleRowDelete = (rowIndex) => {
 		const rows = switchboard.rows;
+		const rowNames = rowNamesFor(rows.length);
 		rows.splice(rowIndex, 1);
+		rowNames.splice(rowIndex, 1);
 
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows, rowNames }));
 	};
 
 	const handleRowMove = (rowIndex, toRowIndex) => {
@@ -1632,8 +1684,12 @@ function App() {
 		const r = rows[rowIndex];
 		rows[rowIndex] = rows[toRowIndex];
 		rows[toRowIndex] = r;
+		const rowNames = rowNamesFor(rows.length);
+		const n = rowNames[rowIndex];
+		rowNames[rowIndex] = rowNames[toRowIndex];
+		rowNames[toRowIndex] = n;
 
-		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows }));
+		setSwitchboard((old) => autoCorrectModuleIDs({ ...old, rows, rowNames }));
 
 		const e = document.getElementById(`row_${toRowIndex}`);
 		if (e) {
@@ -3182,6 +3238,8 @@ function App() {
 						key={i}
 						rowIndex={i}
 						rowPosition={i + 1}
+						rowName={(switchboard.rowNames ?? [])[i] ?? ""}
+						onRowRename={handleRowRename}
 						items={row.map((m) => ({ ...defaultModule, ...m }))}
 						stepsPerRows={switchboard.stepsPerRows}
 						theme={theme}

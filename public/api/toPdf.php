@@ -1210,9 +1210,20 @@ class TiquettesPDF extends FPDF
             for ($i = 0; $i < count($switchboard->rows); $i++) {
                 $row = $switchboard->rows[$i];
 
+                // pagination impression sans coupure
+                $availW = $this->GetPageWidth() - 2 * $this->pageMargin;
+                $lines = max(1, (int) ceil(($modulesCount * $w) / max(1, $availW)));
+                $needed = 7 + $lines * $h + ($lines - 1) * ($printCurrents ? 11 : 3);
+                if ($i > 0 && $this->GetY() + $needed > $this->GetPageHeight() - $this->pageBottomMargin) {
+                    $this->drawCutLines($cutLines);
+                    $this->AddPage('L', $labelsPrintFormat, 0);
+                    $this->SetY($this->pageMargin + 3);
+                }
+
                 $this->SetTextColor(170, 170, 170);
                 $this->SetFont('Arial', '', 10);
-                $this->Cell(0, 7, str(sprintf(_("Rangée %d"), $i + 1)), 0, 0, 'L');
+                $rowName = trim((string) (($switchboard->rowNames ?? [])[$i] ?? ''));
+                $this->Cell(0, 7, str($rowName !== '' ? $rowName : sprintf(_("Rangée %d"), $i + 1)), 0, 0, 'L');
                 $this->Ln(7);
 
                 $x = $this->pageMargin;
@@ -1229,6 +1240,8 @@ class TiquettesPDF extends FPDF
                                 ...(array)$module,
                                 "id" => "",
                                 "icon" => "",
+                                "icon2" => null,
+                                "geKeep" => false,
                                 "text" => "",
                                 "free" => true,
                                 "half" => "none",
