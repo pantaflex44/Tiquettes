@@ -211,7 +211,15 @@ function App() {
 		try {
 			if (typeof po !== "object") throw new Error();
 
-			setPrintOptions({ ...defaultPrintOptions, ...po });
+			// options PDF manquantes dans un ancien projet : valeurs par défaut
+			setPrintOptions({
+				...defaultPrintOptions,
+				...po,
+				pdfOptions: {
+					...defaultPrintOptions.pdfOptions,
+					...(po.pdfOptions ?? {}),
+				},
+			});
 
 			console.log("Imported project print options loaded.");
 		} catch (_error) {
