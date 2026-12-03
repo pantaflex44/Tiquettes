@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 function ContentEditable({
 	value = "",
@@ -47,21 +47,16 @@ function ContentEditable({
 		setLastContent(value);
 	}, [value]);
 
-	const cancelledRef = useRef(false);
-
 	const handleEdit = () => {
-		cancelledRef.current = false;
 		setContent(lastContent);
 		setEdit(editable);
 	};
 
 	const handleCancel = () => {
-		cancelledRef.current = true;
 		setEdit(false);
 	};
 
 	const handleOk = () => {
-		cancelledRef.current = true; // validation au clic
 		setLastContent(content);
 		if (onChange) onChange(content);
 
@@ -89,11 +84,7 @@ function ContentEditable({
 				columnGap: "0.5em",
 			}}
 			onBlur={(e) => {
-				// validation au clic
-				if (!e.currentTarget.contains(e.relatedTarget)) {
-					if (edit && editable && !cancelledRef.current) handleOk();
-					else handleCancel();
-				}
+				if (!e.currentTarget.contains(e.relatedTarget)) handleCancel();
 			}}
 		>
 			{edit && editable ? (
