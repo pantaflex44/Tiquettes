@@ -746,6 +746,28 @@
 		"hidden": false
 	},
 	{
+		"filename": "swb_delesteur.svg",
+		"title": "Delesteur connecte / Gestionnaire d'energie",
+		"modtype": "Delestage",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "2A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_bobine.svg",
+		"title": "Commande / Bobine contacteur (HC/HP, delestage) 2A",
+		"modtype": "Divers",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "2A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
 		"filename": "swb_thermo3.svg",
 		"title": "Thermostat general",
 		"modtype": "Chauffage",
@@ -888,6 +910,17 @@
 		"hidden": false
 	},
 	{
+		"filename": "swb_hotte_cheminee.svg",
+		"title": "Hotte aspirante (cheminee)",
+		"modtype": "Cuisine",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "10A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
 		"filename": "swb_pool.svg",
 		"title": "Piscine / Jacuzzi / Bassin",
 		"modtype": "Divers",
@@ -916,6 +949,147 @@
 		"coef": 0.5,
 		"func": "q",
 		"crb": "D",
+		"hidden": false
+	},
+	{
+		"filename": "swb_chauffe_eau_inst.svg",
+		"title": "Chauffe-eau instantane",
+		"modtype": "BEC",
+		"coef": 1,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_cet.svg",
+		"title": "Chauffe-eau thermodynamique / CET",
+		"modtype": "BEC",
+		"coef": 1,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_sous_comptage.svg",
+		"title": "Sous-comptage / Compteur d'energie",
+		"modtype": "Comptage",
+		"coef": 0.5,
+		"func": "cpt",
+		"hidden": false
+	},
+	{
+		"filename": "swb_prise_ext.svg",
+		"title": "Prise exterieure / Jardin / Terrasse",
+		"modtype": "Prises",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_arrosage.svg",
+		"title": "Arrosage automatique / Pompe de puits",
+		"modtype": "Pompe",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_batterie_stockage.svg",
+		"title": "Batterie de stockage / Stockage d'energie",
+		"modtype": "Solaire",
+		"coef": 0.5,
+		"hidden": false
+	},
+	{
+		"filename": "swb_box_internet.svg",
+		"title": "Box internet / Baie de brassage / Coffret de communication",
+		"modtype": "Média",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_visiophone.svg",
+		"title": "Visiophone / Interphone",
+		"modtype": "Alarme",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "2A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_ascenseur.svg",
+		"title": "Ascenseur / Monte-charge",
+		"modtype": "Divers",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "D",
+		"hidden": false
+	},
+	{
+		"filename": "swb_vitrine.svg",
+		"title": "Eclairage de vitrine / Enseigne / Commerce",
+		"modtype": "Eclairage",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "10A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_chambre_froide.svg",
+		"title": "Chambre froide",
+		"modtype": "Congél.",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "20A",
+		"wire": "2.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_cloture.svg",
+		"title": "Cloture electrique / Electrificateur",
+		"modtype": "Divers",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "2A",
+		"wire": "1.5",
+		"hidden": false
+	},
+	{
+		"filename": "swb_groupe_electrogene.svg",
+		"title": "Groupe electrogene / Arrivee groupe",
+		"modtype": "Alim",
+		"coef": 1,
+		"hidden": false
+	},
+	{
+		"filename": "swb_satellite.svg",
+		"title": "Antenne satellite / Internet par satellite / Parabole",
+		"modtype": "Média",
+		"coef": 0.5,
+		"func": "q",
+		"crb": "C",
+		"current": "16A",
+		"wire": "2.5",
 		"hidden": false
 	}
 ]

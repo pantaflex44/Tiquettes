@@ -201,5 +201,374 @@
 				"options": ["small", "normal", "large"]
 			}
 		}
+	},
+	"PT-E550W": {
+		"group": "Brother",
+		"model": "PT-E550W",
+		"title": "Brother P-touch PT-E550W (pro) - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 18, 24],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"PT-D610BT": {
+		"group": "Brother",
+		"model": "PT-D610BT",
+		"title": "Brother P-touch PT-D610BT - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 18, 24],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"DYMO-LM280": {
+		"group": "Dymo",
+		"model": "DYMO-LM280",
+		"title": "Dymo LabelManager 280 - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"DYMO-LMPNP": {
+		"group": "Dymo",
+		"model": "DYMO-LMPNP",
+		"title": "Dymo LabelManager PnP - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"DYMO-LM420P": {
+		"group": "Dymo",
+		"model": "DYMO-LM420P",
+		"title": "Dymo LabelManager 420P - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 19],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"DYMO-RHINO4200": {
+		"group": "Dymo",
+		"model": "DYMO-RHINO4200",
+		"title": "Dymo Rhino 4200 - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 19],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"DYMO-RHINO6000": {
+		"group": "Dymo",
+		"model": "DYMO-RHINO6000",
+		"title": "Dymo Rhino 6000+ - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 19, 24],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"EPSON-LW600P": {
+		"group": "Epson",
+		"model": "EPSON-LW600P",
+		"title": "Epson LabelWorks LW-600P - non testé",
+		"ribbon": {
+			"steps": [6, 9, 12, 18, 24],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
+	},
+	"GENERIC": {
+		"group": "Autre",
+		"model": "GENERIC",
+		"title": "Autre étiqueteuse (réglages manuels)",
+		"ribbon": {
+			"range": [6, 36],
+			"value": 12
+		},
+		"dpi": {
+			"x": 180,
+			"y": 180
+		},
+		"options": {
+			"invert": {
+				"has": true,
+				"value": false
+			},
+			"icons": {
+				"has": true,
+				"value": true
+			},
+			"iconsSize": {
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			},
+			"text": {
+				"has": true,
+				"value": true
+			},
+			"textOrientation": {
+				"has": true,
+				"value": "horizontal",
+				"options": ["horizontal", "vertical"]
+			},
+			"textSize": {
+				"has": true,
+				"value": "normal",
+				"options": ["small", "normal", "large"]
+			}
+		}
 	}
 }

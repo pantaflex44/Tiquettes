@@ -31,6 +31,8 @@ function RowActionsElement({
 	onRowMoveDown,
 	isFirstRow,
 	isLastRow,
+	rowName = "",
+	onRowRename = null,
 }) {
 	return (
 		<div className="row_title" data-row={rowIndex}>
@@ -72,7 +74,20 @@ function RowActionsElement({
 						onRowDelete(rowIndex);
 				}}
 			/>
-			<span>Rangée {rowPosition}</span>
+			<span
+				style={{ cursor: onRowRename ? "pointer" : "default" }}
+				title="Cliquer pour nommer cette rangée"
+				onClick={() => {
+					if (!onRowRename) return;
+					const v = prompt(
+						`Nom de la rangée ${rowPosition} (vide = aucun nom) :`,
+						rowName ?? "",
+					);
+					if (v !== null) onRowRename(rowIndex, v.trim());
+				}}
+			>
+				{rowName || `Rangée ${rowPosition}`}
+			</span>
 		</div>
 	);
 }

@@ -86,8 +86,16 @@ function IconSelector({
 		});
 	}
 
+	const mountedRef = useRef(false);
+
 	useEffect(() => {
 		setSearch(selected);
+
+		// picto 2
+		if (!mountedRef.current) {
+			mountedRef.current = true;
+			if (value) return;
+		}
 
 		if (onChange) {
 			if (!selected || selected.filename !== value) {

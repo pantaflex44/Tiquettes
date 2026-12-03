@@ -243,6 +243,14 @@ function CustomTheme({ item, data, style }) {
 				aspectRatio: "auto",
 				filter: iconColor,
 			},
+			iconImgDouble: {
+				// aff. 2 pictos + repères angles
+				maxWidth: `min(calc(${style["--h"]} * ${((data?.icon?.sizePercent ?? 50) * 0.15) / 100 + 0.15}), calc((100% - 2mm) / 2))`,
+				minWidth: 0,
+				flexShrink: 1,
+				margin: "0 0.5mm",
+				filter: iconColor,
+			},
 			iconText: {
 				"--icontextlh": "1.1em",
 				"--icontextnbl": 1,
@@ -316,6 +324,32 @@ function CustomTheme({ item, data, style }) {
 
 	return (
 		<>
+			{!isInvisible &&
+				item.geKeep === true &&
+				// aff. 2 pictos + repères angles
+				[
+					{ top: 0, left: 0, v: "Top", h: "Right" },
+					{ top: 0, right: 0, v: "Top", h: "Left" },
+					{ bottom: 0, left: 0, v: "Bottom", h: "Right" },
+					{ bottom: 0, right: 0, v: "Bottom", h: "Left" },
+				].map(({ v, h, ...pos }) => (
+					<div
+						key={`gekeep_${v}_${h}`}
+						style={{
+							position: "absolute",
+							...pos,
+							width: 0,
+							height: 0,
+							[`border${v}`]: "3.5mm solid #000000",
+							[`border${h}`]: "3.5mm solid transparent",
+							zIndex: 2,
+							pointerEvents: "none",
+							printColorAdjust: "exact",
+							WebkitPrintColorAdjust: "exact",
+						}}
+					/>
+				))}
+
 			{!isInvisible && shown.id && (
 				<div
 					style={styles.id}
@@ -353,6 +387,21 @@ function CustomTheme({ item, data, style }) {
 				>
 					{useNamedFunction ? (
 						<p style={styles.iconText}>{item.modtype ?? ""}</p>
+					) : item.icon && item.icon2 ? (
+						// aff. 2 pictos + repères angles
+						<>
+							{[item.icon, item.icon2].map((ic, idx) => (
+								<LazyImage
+									key={`${idx}_${ic}`}
+									style={styles.iconImgDouble}
+									src={`${VITE_APP_BASE}${ic}`}
+									lazy={false}
+									onlyInView={false}
+									width={null}
+									height={null}
+								/>
+							))}
+						</>
 					) : (
 						<LazyImage
 							style={styles.iconImg}

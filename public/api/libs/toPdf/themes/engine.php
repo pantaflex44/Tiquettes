@@ -333,11 +333,29 @@ class Theme
                         $colorType = self::getColorType('color', $data[$key], $module);
                         $color = $colorGroup ?? $colorType ?? '#000000';
 
-                        $icon = $pdf->getIcon($module->icon, $color, 100);
-                        if ($icon !== '') {
-                            $sza = $data[$key]['place']['w'] * 0.90;
-                            $cpa = ($data[$key]['place']['w'] - $sza) / 2;
-                            $pdf->Image($icon, $posX + $cpa, $posY + $cpa, $sza, $sza, 'PNG');
+                        $icon2Name = (isset($module->icon2) && is_string($module->icon2)) ? trim($module->icon2) : '';
+                        if ($icon2Name === '') {
+                            $icon = $pdf->getIcon($module->icon, $color, 100);
+                            if ($icon !== '') {
+                                $sza = $data[$key]['place']['w'] * 0.90;
+                                $cpa = ($data[$key]['place']['w'] - $sza) / 2;
+                                $pdf->Image($icon, $posX + $cpa, $posY + $cpa, $sza, $sza, 'PNG');
+                            }
+                        } else {
+                            // 2 pictos + repères angles
+                            $gap = 0.8;
+                            $avail = $r['w'] - 1;
+                            $sz = min($data[$key]['place']['w'], ($avail - $gap) / 2);
+                            $startX = $r['x'] + (($r['w'] - (2 * $sz + $gap)) / 2);
+                            $offY = ($data[$key]['place']['w'] - $sz) / 2;
+                            foreach ([$module->icon, $icon2Name] as $n => $iconName) {
+                                $icon = $pdf->getIcon($iconName, $color, 100);
+                                if ($icon !== '') {
+                                    $sza = $sz * 0.90;
+                                    $cpa = ($sz - $sza) / 2;
+                                    $pdf->Image($icon, $startX + $n * ($sz + $gap) + $cpa, $posY + $offY + $cpa, $sza, $sza, 'PNG');
+                                }
+                            }
                         }
                     } else if ($data[$key]['type'] === 'text') { // text format
                         $modtype = trim($module->modtype ?? "");
@@ -392,6 +410,20 @@ class Theme
                 $pdf->Line($r['x'] + $restPos['x'] + ($borderBottomSize / 2), $r['y'], $r['x'] + $r['w'] + $restPos['w'] - ($borderBottomSize / 2), $r['y']);
                 $pdf->SetDash(null, null);
                 $pdf->SetLineWidth(0.2);
+            }
+
+            // 2 pictos + repères angles
+            if (($module->geKeep ?? false) === true && !$module->free) {
+                $c = 3.5; // taille du coin en mm (identique a l'ecran)
+                $xl = $workBox['x'];
+                $xr = $workBox['x'] + $workBox['w'];
+                $yt = $workBox['y'];
+                $yb = $workBox['y'] + $workBox['h'];
+                $pdf->SetFillColor(0, 0, 0);
+                $pdf->Polygon([$xl, $yt, $xl + $c, $yt, $xl, $yt + $c], 'F');
+                $pdf->Polygon([$xr - $c, $yt, $xr, $yt, $xr, $yt + $c], 'F');
+                $pdf->Polygon([$xl, $yb, $xl, $yb - $c, $xl + $c, $yb], 'F');
+                $pdf->Polygon([$xr, $yb, $xr - $c, $yb, $xr, $yb - $c], 'F');
             }
         }
     }

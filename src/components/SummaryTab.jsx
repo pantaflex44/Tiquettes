@@ -271,7 +271,10 @@ export default function SummaryTab({
 																height={16}
 																alt="Rangée"
 															/>
-															<span>Rangée {i + 1}</span>
+															<span>
+																{(switchboard.rowNames ?? [])[i] ||
+																	`Rangée ${i + 1}`}
+															</span>
 														</div>
 													) : null}
 												</td>

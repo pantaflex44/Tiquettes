@@ -204,7 +204,7 @@ function Module({
 							: canInter
 								? "Cliquer ici pour procéder à l'échange"
 								: !isFree
-									? `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}`
+									? `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}${item.geKeep === true ? `\r\nRepère : ${(theme?.markLabel ?? "").trim() || "oui"}` : ""}`
 									: "Cliquer sur le crayon pour éditer ce module..."
 						: "Module de démonstration"
 				}
