@@ -673,7 +673,7 @@ function App() {
 							? po.pdfOptions.schemaGridColor.join(",")
 							: Object.values(po.pdfOptions.schemaGridColor).join(","),
 					},
-					labelsCutLines: { value: po.pdfOptions.labelsCutLines ? "1" : "0" },
+					labelsCutLines: { value: po.pdfOptions.labelsCutLines !== false ? "1" : "0" }, // même règle que la case
 				}).map(([key, value]) => {
 					const i = document.createElement("input");
 					i.type = "hidden";
@@ -2343,7 +2343,7 @@ function App() {
 										id="print_pdf_labelsCutLines"
 										name="print_pdf_labelsCutLines"
 										type="checkbox"
-										checked={printOptions.pdfOptions.labelsCutLines}
+										checked={printOptions.pdfOptions.labelsCutLines !== false}
 										onChange={(e) =>
 											setPrintOptions((old) => ({
 												...old,
