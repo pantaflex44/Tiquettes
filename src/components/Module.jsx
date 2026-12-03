@@ -19,9 +19,9 @@
 import { cloneElement, useEffect, useMemo, useRef, useState } from "react";
 
 import "../css/module.css";
+import editIcon from "../assets/circle-plus.svg";
 import copyIcon from "../assets/copy.svg";
 import cutIcon from "../assets/cut.svg";
-import editIcon from "../assets/edit.svg";
 import halfLeftIcon from "../assets/half-left.svg";
 import halfRightIcon from "../assets/half-right.svg";
 import interIcon from "../assets/inter.svg";
@@ -37,9 +37,11 @@ import cancelredIcon from "../assets/x.svg";
 import { VITE_DEFAULT_PRINT_EMPTY } from "../libs/config.js";
 import themesList from "../themes.json" with { type: "json" };
 import LazyImage from "./LazyImage.jsx";
+import ModuleExtended from "./ModuleExtended.jsx";
 
 function Module({
 	item,
+	switchboard,
 	rowPosition = 1,
 	modulePosition = 1,
 	theme,
@@ -57,6 +59,7 @@ function Module({
 	onCopy = null,
 	onCut = null,
 	onEdit = null,
+	onEditSymbol = null,
 	onPaste = null,
 	onHalf = null,
 	onSwitchAction = null,
@@ -184,180 +187,7 @@ function Module({
 
 	return (
 		item && (
-			<div
-				className={`module ${item.free ? "free" : ""} ${item.free && (!VITE_DEFAULT_PRINT_EMPTY || !printFreeModuleAllowed()) ? "noprint" : ""} ${isDemo ? "demo" : ""}${hasClipboard && item.free && !canPaste ? "disabled" : ""}`.trim()}
-				id={`module_${rowPosition}_${modulePosition}`}
-				data-row={rowPosition}
-				style={{
-					...style,
-					"--sw": `calc((${style["--sw"]} * ${item.span}) + ((1px * ${item.span})  - 1px))`,
-					"--nsw": style["--sw"],
-					color: item.free ? "darkgray" : "black",
-					overflowX: isDemo ? "hidden" : "initial",
-					cursor: canPaste ? "pointer" : "default",
-				}}
-				tabIndex={!canPaste && !hasClipboard ? 0 : null}
-				title={
-					!isDemo
-						? canPaste
-							? "Coller ici"
-							: canSwitch
-								? "Cliquer ici pour procéder à l'échange"
-								: !isFree
-									? hasClipboard
-										? ""
-										: `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}`
-									: hasClipboard
-										? ""
-										: "Cliquer sur le crayon pour éditer ce module..."
-						: "Module de démonstration"
-				}
-				ref={moduleRef}
-				data-id={`${rowPosition}-${modulePosition}`}
-				onKeyUp={(e) => {
-					if (!isDemo) {
-						if (
-							e.key === "ArrowLeft" &&
-							moveLeftAllowed &&
-							moveLeftAllowed(item)
-						) {
-							onMoveLeft(item);
-						} else if (e.key === "ArrowRight" && moveRightAllowed(item)) {
-							onMoveRight(item);
-						} else if (e.key === "+" && growAllowed(item)) {
-							onGrow(item);
-						} else if (e.key === "-" && shrinkAllowed(item)) {
-							onShrink(item);
-						} else if (e.key === "Delete" && !item.free) {
-							onClear(item);
-						} else if (e.key === "Enter") {
-							onEdit(item);
-						}
-					}
-				}}
-				onClick={() => {
-					if (canPaste) {
-						console.log("item free");
-						onPaste(item);
-					}
-				}}
-			>
-				{canPaste ? (
-					<LazyImage
-						className="module_iconfree"
-						src={pasteIcon}
-						style={{ width: "50%" }}
-						title="Coller ici"
-						alt="Coller ici"
-						/*onClick={() => {
-							onPaste(item);
-						}}*/
-						lazy={true}
-						onlyInView={false}
-						width={null}
-						height={null}
-					/>
-				) : isFree && !canPaste && !hasClipboard ? (
-					<LazyImage
-						className="module_iconfree"
-						src={editIcon}
-						title="Cliquer sur le crayon pour éditer ce module..."
-						alt="Editer ce module"
-						onClick={() => {
-							if (!isDemo) {
-								onEdit(item);
-							}
-						}}
-						lazy={true}
-						onlyInView={false}
-						width={null}
-						height={null}
-					/>
-				) : !isFree && themedModule ? (
-					<div
-						className={`module_content half-${item.half} ${currentTheme?.data?.top?.border === true && !isInvisible ? "withTopSeparator" : ""} ${currentTheme?.data?.bottom?.border === true && !isInvisible ? "withBottomSeparator" : ""} ${hasClipboard && clipboard?.module?.id === item.id ? "clipboard_me" : ""} ${hasClipboard && !canPaste && !canSwitch ? "disabled" : ""}`.trim()}
-						style={{
-							width: isDemo
-								? "calc(100% + 1px)"
-								: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
-							minWidth: isDemo
-								? "calc(100% + 1px)"
-								: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
-							maxWidth: isDemo
-								? "calc(100% + 1px)"
-								: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
-							marginLeft:
-								item.half === "left"
-									? `calc((${style["--sw"]} / 2) - 1px)`
-									: "0px",
-							marginRight:
-								item.half === "right"
-									? `calc((${style["--sw"]} / 2) - 1px)`
-									: "0px",
-							borderLeftWidth: item.half === "left" ? "1px" : "0px",
-							borderRightWidth: item.half === "right" ? "1px" : "0px",
-							cursor: canEdit ? "pointer" : "default",
-							"--topSeparatorStyle":
-								currentTheme?.data?.top?.border === true
-									? (currentTheme?.data?.top?.borderStyle ?? "solid")
-									: "initial",
-							"--topSeparatorSize":
-								currentTheme?.data?.top?.border === true
-									? `${currentTheme?.data?.top?.borderSize ?? 1}px`
-									: "initial",
-							"--topSeparatorColor":
-								currentTheme?.data?.top?.border === true
-									? currentTheme?.data?.top?.colorUseGrp === true &&
-										item.grp &&
-										item.grp !== ""
-										? item.grp
-										: (currentTheme?.data?.top?.borderColor ?? "#000000")
-									: "initial",
-							"--bottomSeparatorStyle":
-								currentTheme?.data?.bottom?.border === true
-									? (currentTheme?.data?.bottom?.borderStyle ?? "solid")
-									: "initial",
-							"--bottomSeparatorSize":
-								currentTheme?.data?.bottom?.border === true
-									? `${currentTheme?.data?.bottom?.borderSize ?? 1}px`
-									: "initial",
-							"--bottomSeparatorColor":
-								currentTheme?.data?.bottom?.border === true
-									? currentTheme?.data?.bottom?.colorUseGrp === true &&
-										item.grp &&
-										item.grp !== ""
-										? item.grp
-										: (currentTheme?.data?.bottom?.borderColor ?? "#000000")
-									: "initial",
-							background: isInvisible
-								? "repeating-linear-gradient(-45deg, #00000008, #00000008 10px, transparent 10px, transparent 20px)"
-								: null,
-						}}
-						onClick={() => {
-							if (hasClipboard && canSwitch) {
-								onSwitchAction(item);
-							} else if (canEdit) {
-								onEdit(item);
-							}
-						}}
-					>
-						{cloneElement(themedModule, {
-							style: { ...style },
-						})}
-					</div>
-				) : (
-					<div
-						style={{
-							backgroundImage:
-								"radial-gradient(circle at 1px 1px, #f0f0f0 1px, transparent 0)",
-							backgroundPosition: "4px 2px",
-							backgroundSize: "6px 6px",
-							width: "100%",
-							height: "100%",
-						}}
-					></div>
-				)}
-
+			<>
 				{!hasClipboard && !isDemo && canTransform && (
 					<div className="module_top">
 						<div className="top_row">
@@ -467,20 +297,209 @@ function Module({
 							</div>
 						</div>
 						{item.span > 1 && (
-							<div className="top_row" style={{ flex: 1, marginTop: "4px" }}>
+							<div className="top_row" style={{ flex: 1, marginTop: "0.75em" }}>
 								<div
 									className="tool size"
 									style={{ marginLeft: "auto", marginRight: "10px" }}
 									title={`Largeur: ${item.span} modules`}
 								>
-									<br />⤚ {item.span} ⤙
+									⤚ {item.span} ⤙
 								</div>
 							</div>
 						)}
 					</div>
 				)}
+				<div
+					className={`module ${item.free ? "free" : ""} ${item.free && (!VITE_DEFAULT_PRINT_EMPTY || !printFreeModuleAllowed()) ? "noprint" : ""} ${isDemo ? "demo" : ""}${hasClipboard && item.free && !canPaste ? "disabled" : ""}`.trim()}
+					id={`module_${rowPosition}_${modulePosition}`}
+					data-row={rowPosition}
+					style={{
+						...style,
+						"--sw": `calc((${style["--sw"]} * ${item.span}) + ((1px * ${item.span})  - 1px))`,
+						"--nsw": style["--sw"],
+						color: item.free ? "darkgray" : "black",
+						overflowX: isDemo ? "hidden" : "initial",
+						cursor: canPaste || item.free ? "pointer" : "default",
+					}}
+					tabIndex={!canPaste && !hasClipboard ? 0 : null}
+					title={
+						!isDemo
+							? canPaste
+								? "Coller ici"
+								: canSwitch
+									? "Cliquer ici pour procéder à l'échange"
+									: !isFree
+										? hasClipboard
+											? ""
+											: `Cliquer pour éditer ce module...${item.parentId || item.line || item.sensibility || item.current ? "\r\n" : ""}${item.parentId || item.line ? `\r\n${`${item.parentId ? `Parent: ${item.parentId}` : "-"}${item.line ? ` Ph${item.line}` : ""}`.trim()}` : ""}${item.sensibility || item.current ? `\r\nSpecs: ${item.current ? `${`${item.crb ? `${item.crb} ` : ""}${item.current}`.trim()} ` : ""}${item.sensibility ? item.sensibility : ""}` : ""}`
+										: hasClipboard
+											? ""
+											: "Cliquer sur le signe + pour éditer ce module..."
+							: "Module de démonstration"
+					}
+					ref={moduleRef}
+					data-id={`${rowPosition}-${modulePosition}`}
+					onKeyUp={(e) => {
+						if (!isDemo) {
+							if (
+								e.key === "ArrowLeft" &&
+								moveLeftAllowed &&
+								moveLeftAllowed(item)
+							) {
+								onMoveLeft(item);
+							} else if (e.key === "ArrowRight" && moveRightAllowed(item)) {
+								onMoveRight(item);
+							} else if (e.key === "+" && growAllowed(item)) {
+								onGrow(item);
+							} else if (e.key === "-" && shrinkAllowed(item)) {
+								onShrink(item);
+							} else if (e.key === "Delete" && !item.free) {
+								onClear(item);
+							} else if (e.key === "Enter") {
+								onEdit(item);
+							}
+						}
+					}}
+					onClick={() => {
+						if (canPaste) {
+							onPaste(item);
+						} else if (item.free) {
+							onEdit(item);
+						}
+					}}
+				>
+					{canPaste ? (
+						<LazyImage
+							className={`module_iconfree ${hasClipboard ? "clip" : ""}`.trim()}
+							src={pasteIcon}
+							style={{ width: "50%" }}
+							title="Coller ici"
+							alt="Coller ici"
+							/*onClick={() => {
+							onPaste(item);
+						}}*/
+							lazy={true}
+							onlyInView={false}
+							width={null}
+							height={null}
+						/>
+					) : isFree && !canPaste && !hasClipboard ? (
+						<LazyImage
+							className={`module_iconfree ${hasClipboard ? "clip" : ""}`.trim()}
+							src={editIcon}
+							title="Cliquer sur le signe + pour éditer ce module..."
+							alt="Editer ce module"
+							/*onClick={() => {
+								if (!isDemo) {
+									onEdit(item);
+								}
+							}}*/
+							lazy={true}
+							onlyInView={false}
+							width={null}
+							height={null}
+						/>
+					) : !isFree && themedModule ? (
+						<div
+							className={`module_content half-${item.half} ${currentTheme?.data?.top?.border === true && !isInvisible ? "withTopSeparator" : ""} ${currentTheme?.data?.bottom?.border === true && !isInvisible ? "withBottomSeparator" : ""} ${hasClipboard && clipboard?.module?.id === item.id ? "clipboard_me" : ""} ${hasClipboard && !canPaste && !canSwitch ? "disabled" : ""}`.trim()}
+							style={{
+								width: isDemo
+									? "calc(100% + 1px)"
+									: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
+								minWidth: isDemo
+									? "calc(100% + 1px)"
+									: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
+								maxWidth: isDemo
+									? "calc(100% + 1px)"
+									: `calc(100% - (${item.half === "none" ? "0px" : `calc(${style["--sw"]} / 2)`}))`,
+								marginLeft:
+									item.half === "left"
+										? `calc((${style["--sw"]} / 2) - 1px)`
+										: "0px",
+								marginRight:
+									item.half === "right"
+										? `calc((${style["--sw"]} / 2) - 1px)`
+										: "0px",
+								borderLeftWidth: item.half === "left" ? "1px" : "0px",
+								borderRightWidth: item.half === "right" ? "1px" : "0px",
+								cursor: canEdit ? "pointer" : "default",
+								"--topSeparatorStyle":
+									currentTheme?.data?.top?.border === true
+										? (currentTheme?.data?.top?.borderStyle ?? "solid")
+										: "initial",
+								"--topSeparatorSize":
+									currentTheme?.data?.top?.border === true
+										? `${currentTheme?.data?.top?.borderSize ?? 1}px`
+										: "initial",
+								"--topSeparatorColor":
+									currentTheme?.data?.top?.border === true
+										? currentTheme?.data?.top?.colorUseGrp === true &&
+											item.grp &&
+											item.grp !== ""
+											? item.grp
+											: (currentTheme?.data?.top?.borderColor ?? "#000000")
+										: "initial",
+								"--bottomSeparatorStyle":
+									currentTheme?.data?.bottom?.border === true
+										? (currentTheme?.data?.bottom?.borderStyle ?? "solid")
+										: "initial",
+								"--bottomSeparatorSize":
+									currentTheme?.data?.bottom?.border === true
+										? `${currentTheme?.data?.bottom?.borderSize ?? 1}px`
+										: "initial",
+								"--bottomSeparatorColor":
+									currentTheme?.data?.bottom?.border === true
+										? currentTheme?.data?.bottom?.colorUseGrp === true &&
+											item.grp &&
+											item.grp !== ""
+											? item.grp
+											: (currentTheme?.data?.bottom?.borderColor ?? "#000000")
+										: "initial",
+								background: isInvisible
+									? "repeating-linear-gradient(-45deg, #00000008, #00000008 10px, transparent 10px, transparent 20px)"
+									: null,
+							}}
+							onClick={() => {
+								if (hasClipboard && canSwitch) {
+									onSwitchAction(item);
+								} else if (canEdit) {
+									onEdit(item);
+								}
+							}}
+						>
+							{cloneElement(themedModule, {
+								style: { ...style },
+							})}
+						</div>
+					) : (
+						<div
+							style={{
+								backgroundImage:
+									"radial-gradient(circle at 1px 1px, #f0f0f0 1px, transparent 0)",
+								backgroundPosition: "4px 2px",
+								backgroundSize: "6px 6px",
+								width: "100%",
+								height: "100%",
+							}}
+						></div>
+					)}
+				</div>
 
-				{!canPaste && !canSwitch && !isDemo && !isFree && (
+				<ModuleExtended
+					switchboard={switchboard}
+					item={item}
+					style={style}
+					isDemo={isDemo}
+					canPaste={canPaste}
+					currentTheme={currentTheme}
+					rowPosition={rowPosition}
+					modulePosition={modulePosition}
+					hasClipboard={hasClipboard}
+					onEdit={onEdit}
+					onEditSymbol={onEditSymbol}
+				/>
+
+				{!hasClipboard && !canPaste && !canSwitch && !isDemo && !isFree && (
 					<div className="module_bottom">
 						{(canEdit || canCopy) && (
 							<div className="bottom_row">
@@ -618,7 +637,7 @@ function Module({
 						</div>
 					</div>
 				)}
-			</div>
+			</>
 		)
 	);
 }

@@ -305,6 +305,25 @@ export const getPositionById = (swb, id) => {
 };
 
 /**
+ * Retourne la vrai position d'un module depuis son emplacement.
+ * @param {object} swb Données du tableau électrique
+ * @param {int} rowPosition Position de la rangée
+ * @param {int} modulePosition Position du module
+ * @returns Position du module trouvé.
+ */
+export const getTrueModulePosition = (swb, rowPosition, modulePosition) => {
+	if (!swb) return 0;
+	const rowIndex = rowPosition - 1;
+	const row = swb.rows[rowIndex];
+	let count = 0;
+	for (let i = 0; i < modulePosition - 1; i++) {
+		const module = row[i];
+		count += module.span - 1;
+	}
+	return count + modulePosition;
+};
+
+/**
  * Retourne le module suivant
  * @param {object} swb Données du tableau électrique
  * @param {int} rowIndex Index de la rangée

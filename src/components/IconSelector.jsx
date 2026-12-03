@@ -39,6 +39,7 @@ function IconSelector({
 	const [search, setSearch] = useState(null);
 	const [found, setFound] = useState([...swbIcons]);
 
+	const mountedRef = useRef(false);
 	const listRef = useRef();
 	const listContainerRef = useRef();
 	useOutsideAlerter(listContainerRef, () => {
@@ -88,6 +89,11 @@ function IconSelector({
 
 	useEffect(() => {
 		setSearch(selected);
+
+		if (!mountedRef.current) {
+			mountedRef.current = true;
+			if (value) return;
+		}
 
 		if (onChange) {
 			if (!selected || selected.filename !== value) {

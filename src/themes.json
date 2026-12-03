@@ -430,6 +430,8 @@
 		"name": "custom|schn1",
 		"default": true,
 		"group": "Schneider",
+		"brandingColor": "#009e4d",
+		"brandingBackground": "#ffffff",
 		"data": {
 			"id": {
 				"shown": true,
@@ -474,6 +476,8 @@
 		"name": "custom|schn2",
 		"default": false,
 		"group": "Schneider",
+		"brandingColor": "#009e4d",
+		"brandingBackground": "#ffffff",
 		"data": {
 			"id": {
 				"shown": true,
@@ -518,6 +522,8 @@
 		"name": "custom|schn4",
 		"default": false,
 		"group": "Schneider",
+		"brandingColor": "#009e4d",
+		"brandingBackground": "#ffffff",
 		"data": {
 			"id": {
 				"shown": true,
@@ -562,6 +568,8 @@
 		"name": "custom|schn3",
 		"default": false,
 		"group": "Schneider",
+		"brandingColor": "#009e4d",
+		"brandingBackground": "#ffffff",
 		"data": {
 			"id": {
 				"shown": true,
@@ -606,6 +614,8 @@
 		"name": "custom|hgr1",
 		"default": false,
 		"group": "Hager",
+		"brandingColor": "#00689e",
+		"brandingBackground": "#f0f5f3",
 		"data": {
 			"id": {
 				"shown": false,
@@ -651,6 +661,8 @@
 		"name": "custom|hgr2",
 		"default": false,
 		"group": "Hager",
+		"brandingColor": "#00689e",
+		"brandingBackground": "#f0f5f3",
 		"data": {
 			"id": {
 				"shown": true,
@@ -696,6 +708,8 @@
 		"name": "custom|hgr3",
 		"default": false,
 		"group": "Hager",
+		"brandingColor": "#00689e",
+		"brandingBackground": "#f0f5f3",
 		"data": {
 			"id": {
 				"shown": false,
@@ -740,6 +754,8 @@
 		"name": "custom|hgr4",
 		"default": false,
 		"group": "Hager",
+		"brandingColor": "#00689e",
+		"brandingBackground": "#f0f5f3",
 		"data": {
 			"id": {
 				"shown": true,
@@ -784,6 +800,8 @@
 		"name": "custom|lgrd2",
 		"default": false,
 		"group": "Legrand",
+		"brandingColor": "#ef3341",
+		"brandingBackground": "#f5f4f3",
 		"data": {
 			"id": {
 				"shown": false,
@@ -832,6 +850,8 @@
 		"name": "custom|lgrd1",
 		"default": false,
 		"group": "Legrand",
+		"brandingColor": "#ef3341",
+		"brandingBackground": "#f5f4f3",
 		"data": {
 			"id": {
 				"shown": true,
@@ -885,6 +905,8 @@
 		"name": "custom|lgrd4",
 		"default": false,
 		"group": "Legrand",
+		"brandingColor": "#ef3341",
+		"brandingBackground": "#f5f4f3",
 		"data": {
 			"id": {
 				"shown": false,
@@ -934,6 +956,8 @@
 		"name": "custom|lgrd3",
 		"default": false,
 		"group": "Legrand",
+		"brandingColor": "#ef3341",
+		"brandingBackground": "#f5f4f3",
 		"data": {
 			"id": {
 				"shown": true,

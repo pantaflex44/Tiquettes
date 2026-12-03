@@ -22,6 +22,7 @@ import RowActionsElement from "./RowActionsElement";
 import RowAddElement from "./RowAddElement";
 
 function Row({
+	switchboard,
 	rowPosition,
 	rowIndex,
 	items,
@@ -38,6 +39,7 @@ function Row({
 	moduleMoveRightAllowed = null,
 	onModuleClear = null,
 	onModuleEdit = null,
+	onEditSymbol = null,
 	onModuleCopy = null,
 	onModuleCut = null,
 	onModulePaste = null,
@@ -86,45 +88,52 @@ function Row({
 			/>
 
 			<div className="row" style={style}>
-				{items.map((item, i) => (
-					<Module
-						key={i}
-						item={item}
-						modulePosition={i + 1}
-						rowPosition={rowPosition}
-						theme={theme}
-						clipboard={clipboard}
-						style={{
-							"--h": style["--h"],
-							"--sw": style["--sw"],
-						}}
-						onGrow={(item, moduleRef) => onModuleGrow(i, item, moduleRef)}
-						onShrink={(item, moduleRef) => onModuleShrink(i, item, moduleRef)}
-						onClear={(item) => onModuleClear(i, item)}
-						onEdit={(item) => onModuleEdit(i, item)}
-						onCopy={(item) => onModuleCopy(i, item)}
-						onCut={(item) => onModuleCut(i, item)}
-						onPaste={(item) => onModulePaste(i, item)}
-						onSwitchAction={(item) => onModuleSwitchAction(i, item)}
-						onSwitch={(item) => onModuleSwitch(i, item)}
-						cancelPaste={() => onModuleCancelPaste()}
-						pasteAllowed={(item) => modulePasteAllowed(i, item)}
-						switchAllowed={(item) => moduleSwitchAllowed(i, item)}
-						hasClipboard={hasClipboard}
-						shrinkAllowed={(item) => moduleShrinkAllowed(i, item)}
-						growAllowed={(item) => moduleGrowAllowed(i, item)}
-						moveLeftAllowed={(item) => moduleMoveLeftAllowed(i, item)}
-						moveRightAllowed={(item) => moduleMoveRightAllowed(i, item)}
-						onMoveLeft={(item, moduleRef) =>
-							onModuleMoveLeft(i, item, moduleRef)
-						}
-						onMoveRight={(item, moduleRef) =>
-							onModuleMoveRight(i, item, moduleRef)
-						}
-						onHalf={(item, mode) => onModuleHalf(i, item, mode)}
-						printFreeModuleAllowed={() => printFreeModuleAllowed()}
-					/>
-				))}
+				{items.map((item, i) => {
+					return (
+						<div key={i} className="row-block">
+							<Module
+								item={item}
+								switchboard={switchboard}
+								modulePosition={i + 1}
+								rowPosition={rowPosition}
+								theme={theme}
+								clipboard={clipboard}
+								style={{
+									"--h": style["--h"],
+									"--sw": style["--sw"],
+								}}
+								onGrow={(item, moduleRef) => onModuleGrow(i, item, moduleRef)}
+								onShrink={(item, moduleRef) =>
+									onModuleShrink(i, item, moduleRef)
+								}
+								onClear={(item) => onModuleClear(i, item)}
+								onEdit={(item) => onModuleEdit(i, item)}
+								onEditSymbol={(item) => onEditSymbol(i, item)}
+								onCopy={(item) => onModuleCopy(i, item)}
+								onCut={(item) => onModuleCut(i, item)}
+								onPaste={(item) => onModulePaste(i, item)}
+								onSwitchAction={(item) => onModuleSwitchAction(i, item)}
+								onSwitch={(item) => onModuleSwitch(i, item)}
+								cancelPaste={() => onModuleCancelPaste()}
+								pasteAllowed={(item) => modulePasteAllowed(i, item)}
+								switchAllowed={(item) => moduleSwitchAllowed(i, item)}
+								hasClipboard={hasClipboard}
+								shrinkAllowed={(item) => moduleShrinkAllowed(i, item)}
+								growAllowed={(item) => moduleGrowAllowed(i, item)}
+								moveLeftAllowed={(item) => moduleMoveLeftAllowed(i, item)}
+								moveRightAllowed={(item) => moduleMoveRightAllowed(i, item)}
+								onMoveLeft={(item, moduleRef) =>
+									onModuleMoveLeft(i, item, moduleRef)
+								}
+								onMoveRight={(item, moduleRef) =>
+									onModuleMoveRight(i, item, moduleRef)
+								}
+								onHalf={(item, mode) => onModuleHalf(i, item, mode)}
+								printFreeModuleAllowed={() => printFreeModuleAllowed()}
+							/>
+						</div>
+					);
+				})}
 			</div>
 
 			<RowAddElement

@@ -16,14 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-	Fragment,
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 
 import "./css/app.css";
 
@@ -224,10 +217,10 @@ function App() {
 	const [spaceSize, setSpaceSize] = useState("1152px");
 	const [autoSpaceSize, setAutoSpaceSize] = useState(getSavedAutoResize());
 
-	const createRow = useCallback(
+	/*const createRow = useCallback(
 		(steps, rowsCount) => projects.createNewRows(steps, rowsCount),
 		[projects.defaultModule],
-	);
+	);*/
 
 	const setDocumentTitle = (title) => {
 		const t = `${title} - ${pkg.title} ${pkg.version} pour tableaux et armoires électriques.`;
@@ -420,14 +413,37 @@ function App() {
 		}
 	};
 
-	const projectExportMethod = () => {
+	const projectExportMethod = async () => {
 		const prj = projects.save(switchboard);
 
-		const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(prj.data)}`;
-		const link = document.createElement("a");
-		link.href = jsonString;
-		link.download = prj.filename;
-		link.click();
+		// PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+		// par Ordiris
+		if (typeof window.showSaveFilePicker === "function") {
+			// Chrome / Edge : fenêtre "Enregistrer sous" qui permet de remplacer le fichier existant
+			try {
+				const handle = await window.showSaveFilePicker({
+					suggestedName: prj.filename,
+					types: [
+						{
+							description: "Projet Tiquettes.fr",
+							accept: { "application/json": [".json"] },
+						},
+					],
+				});
+				const writable = await handle.createWritable();
+				await writable.write(prj.data);
+				await writable.close();
+			} catch (err) {
+				if (err?.name === "AbortError") return; // annulé : pas de nouvelle révision
+				alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
+				return;
+			}
+		} else {
+			const link = document.createElement("a");
+			link.href = `data:text/json;charset=utf-8,${encodeURIComponent(prj.data)}`;
+			link.download = prj.filename;
+			link.click();
+		}
 
 		setSwitchboard(prj.switchboard);
 
@@ -2649,6 +2665,7 @@ function App() {
 				{(switchboard?.rows ?? []).map((row, i) => (
 					<Row
 						key={i}
+						switchboard={switchboard}
 						rowIndex={i}
 						rowPosition={i + 1}
 						items={row.map((m) => ({ ...projects.defaultModule, ...m }))}
@@ -2729,6 +2746,7 @@ function App() {
 						isLastRow={rows.isLast(switchboard, i)}
 						isFirstRow={i === 0}
 						printFreeModuleAllowed={() => printFreeModuleAllowed()}
+						onEditSymbol={(moduleIndex) => editModule(i, moduleIndex, "schema")}
 					/>
 				))}
 			</div>

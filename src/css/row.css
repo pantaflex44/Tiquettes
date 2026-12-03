@@ -17,7 +17,7 @@
  */
 
 .row {
-	border: 1px solid darkgray;
+	border: 0;
 	display: flex;
 	flex-direction: row;
 	flex-wrap: nowrap;
@@ -96,6 +96,18 @@
 .row_action_icon.disabled {
 	filter: grayscale() opacity(0.4);
 	pointer-events: none;
+}
+
+.row-block {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 0;
+	border: 0;
+	box-sizing: content-box;
 }
 
 @media print {

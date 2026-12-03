@@ -509,7 +509,10 @@ export const save = (swb) => {
 		switchboard: _swb,
 		data: JSON.stringify(_swb),
 		//urldata: `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(_swb))}`,
-		filename: `${pkg.title} - ${sanitizeFileName(_swb.prjname ?? VITE_DEFAULT_PROJECT_NAME)} - v${_swb.prjversion}.json`,
+		// PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+		// par Ordiris
+		// filename: `${pkg.title} - ${sanitizeFileName(_swb.prjname ?? VITE_DEFAULT_PROJECT_NAME)} - v${_swb.prjversion}.json`,
+		filename: `${pkg.title} - ${sanitizeFileName(_swb.prjname ?? VITE_DEFAULT_PROJECT_NAME)}.json`,
 	};
 };
 

@@ -143,6 +143,12 @@ class TiquettesLabeler
                         $newHeight = $iconSizeY;
                     }
 
+                    // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                    // par Ordiris
+                    // Correctif PHP 8.1
+                    $newWidth = max(1, (int) round($newWidth));
+                    $newHeight = max(1, (int) round($newHeight));
+
                     $resampledIm = imagecreatetruecolor($newWidth, $newHeight);
 
                     $white = imagecolorallocate($resampledIm, 255, 255, 255);
