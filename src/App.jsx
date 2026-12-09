@@ -1101,11 +1101,15 @@ function App() {
 					const r = row.map((module, j) => {
 						if (j !== moduleIndex) return module;
 
-						return { ...defaultModule, span: 1 };
+						return { ...defaultModule, span: Math.min(1, currentModule.span) };
 					});
 
-					for (let o = 0; o < currentModule.span - 1; o++) {
-						r.splice(moduleIndex + 1, 0, { ...defaultModule });
+					// libère l'emplacement en modules libres d'un module, plus un demi module si besoin
+					let remaining = currentModule.span - 1;
+					while (remaining > 0) {
+						const step = Math.min(1, remaining);
+						r.splice(moduleIndex + 1, 0, { ...defaultModule, span: step });
+						remaining -= step;
 					}
 
 					return r;
@@ -1545,6 +1549,91 @@ function App() {
 		const currentModule = row[moduleIndex];
 
 		return currentModule.span > 1;
+	};
+
+	// Demi modules : un appareil peut gagner ou perdre un demi emplacement (ex. un contact auxiliaire de 0,5 module).
+	const moduleGrowHalfAllowed = (rowIndex, moduleIndex) => {
+		const row = switchboard.rows[rowIndex];
+		const currentModule = row[moduleIndex];
+		const nextModule = row[moduleIndex + 1];
+
+		return (
+			!currentModule.free &&
+			nextModule?.free === true &&
+			(nextModule?.span ?? 1) >= 0.5
+		);
+	};
+
+	const moduleShrinkHalfAllowed = (rowIndex, moduleIndex) => {
+		const currentModule = switchboard.rows[rowIndex][moduleIndex];
+
+		return !currentModule.free && currentModule.span > 0.5;
+	};
+
+	const handleModuleGrowHalf = (rowIndex, moduleIndex) => {
+		if (!moduleGrowHalfAllowed(rowIndex, moduleIndex)) return;
+
+		setSwitchboard((old) => {
+			const rows = old.rows.map((row, i) => {
+				if (i !== rowIndex) return row;
+
+				const r = [];
+				row.forEach((module, j) => {
+					if (j === moduleIndex) {
+						r.push({ ...module, span: module.span + 0.5 });
+					} else if (j === moduleIndex + 1) {
+						// le module libre suivant perd un demi emplacement, et disparait s'il n'en reste plus
+						const remaining = (module.span ?? 1) - 0.5;
+						if (remaining > 0) r.push({ ...module, span: remaining });
+					} else {
+						r.push(module);
+					}
+				});
+
+				return r;
+			});
+
+			return autoCorrectModuleIDs({ ...old, rows });
+		});
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
+	};
+
+	const handleModuleShrinkHalf = (rowIndex, moduleIndex) => {
+		if (!moduleShrinkHalfAllowed(rowIndex, moduleIndex)) return;
+
+		setSwitchboard((old) => {
+			const rows = old.rows.map((row, i) => {
+				if (i !== rowIndex) return row;
+
+				const r = [];
+				row.forEach((module, j) => {
+					if (j === moduleIndex) {
+						const s = module.span - 0.5;
+						r.push({ ...module, span: s, half: s <= 1 ? "none" : module.half });
+
+						// le demi emplacement libéré complète le module libre suivant
+						// s'il est déjà un demi emplacement, sinon il devient un module libre
+						const next = row[j + 1];
+						if (!(next?.free === true && (next.span ?? 1) < 1)) {
+							r.push({ ...defaultModule, span: 0.5 });
+						}
+					} else if (
+						j === moduleIndex + 1 &&
+						module.free === true &&
+						(module.span ?? 1) < 1
+					) {
+						r.push({ ...module, span: (module.span ?? 1) + 0.5 });
+					} else {
+						r.push(module);
+					}
+				});
+
+				return r;
+			});
+
+			return autoCorrectModuleIDs({ ...old, rows });
+		});
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
 	};
 
 	const moduleGrowAllowed = (rowIndex, moduleIndex) => {
@@ -3200,6 +3289,18 @@ function App() {
 						}
 						onModuleShrink={(moduleIndex, item, moduleRef) =>
 							handleModuleShrink(i, moduleIndex, item, moduleRef)
+						}
+						onModuleGrowHalf={(moduleIndex) =>
+							handleModuleGrowHalf(i, moduleIndex)
+						}
+						onModuleShrinkHalf={(moduleIndex) =>
+							handleModuleShrinkHalf(i, moduleIndex)
+						}
+						moduleGrowHalfAllowed={(moduleIndex) =>
+							moduleGrowHalfAllowed(i, moduleIndex)
+						}
+						moduleShrinkHalfAllowed={(moduleIndex) =>
+							moduleShrinkHalfAllowed(i, moduleIndex)
 						}
 						onModuleClear={(moduleIndex, item) =>
 							handleModuleClear(i, moduleIndex, item)
