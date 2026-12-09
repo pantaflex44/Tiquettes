@@ -1248,16 +1248,10 @@ function App() {
 		const row = rows[rowIndex];
 		const currentModule = row[moduleIndex];
 
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+		// Limite de rangée : fin du tableau (correction de Théo BARRAGUÉ, PR #115).
+		// L'indice ne se compare plus au nombre de modules : avec des demi modules,
+		// une rangée peut compter jusqu'à deux fois plus d'emplacements.
+		const nextModule = row[moduleIndex + 1] ?? null;
 
 		if (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
@@ -1624,16 +1618,8 @@ function App() {
 	const moduleMoveRightAllowed = (rowIndex, moduleIndex) => {
 		const row = switchboard.rows[rowIndex];
 		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+		// Limite de rangée : voir handleModuleMoveRight
+		const nextModule = row[moduleIndex + 1] ?? null;
 
 		return (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
