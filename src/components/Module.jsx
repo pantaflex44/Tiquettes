@@ -466,22 +466,28 @@ function Module({
 							</div>
 						</div>
 						<div className="top_row">
-							<div
-								className="tool"
+							<button
+								type="button"
+								className="tool half"
+								aria-label="Réduire la largeur d'un demi module"
 								title="Largeur -0,5 (demi module)"
 								onClick={() => onShrinkHalf?.(item)}
+								disabled={!shrinkHalfAllowed?.(item)}
 								data-disabled={!shrinkHalfAllowed?.(item)}
 							>
 								-½
-							</div>
-							<div
-								className="tool"
+							</button>
+							<button
+								type="button"
+								className="tool half"
+								aria-label="Augmenter la largeur d'un demi module"
 								title="Largeur +0,5 (demi module)"
 								onClick={() => onGrowHalf?.(item)}
+								disabled={!growHalfAllowed?.(item)}
 								data-disabled={!growHalfAllowed?.(item)}
 							>
 								+½
-							</div>
+							</button>
 						</div>
 						{item.span !== 1 && (
 							<div className="top_row" style={{ flex: 1, marginTop: "4px" }}>
