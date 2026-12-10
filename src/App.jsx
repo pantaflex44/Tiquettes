@@ -189,7 +189,18 @@ function App() {
 		try {
 			if (typeof po !== "object") throw new Error();
 
-			setPrintOptions({ ...projects.defaultPrintOptions, ...po });
+			// setPrintOptions({ ...projects.defaultPrintOptions, ...po });
+			// PR #118 https://github.com/pantaflex44/Tiquettes/pull/118/changes/e71df91477bbe5b14412dcf935ab6b72815f7387
+			// par Ordiris (https://github.com/Ordiris)
+			// options PDF manquantes dans un ancien projet : valeurs par défaut
+			setPrintOptions({
+				...projects.defaultPrintOptions,
+				...po,
+				pdfOptions: {
+					...projects.defaultPrintOptions.pdfOptions,
+					...(po.pdfOptions ?? {}),
+				},
+			});
 
 			console.log("Imported project print options loaded.");
 		} catch (_error) {
@@ -1786,7 +1797,7 @@ function App() {
 										id="print_pdf_labelsCutLines"
 										name="print_pdf_labelsCutLines"
 										type="checkbox"
-										checked={printOptions.pdfOptions.labelsCutLines}
+										checked={printOptions.pdfOptions.labelsCutLines !== false}
 										onChange={(e) =>
 											setPrintOptions((old) => ({
 												...old,

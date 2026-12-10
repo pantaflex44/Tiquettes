@@ -80,6 +80,13 @@
 				],
 				"adds": [
 					{
+						"text": "Ajout de nouveaux pictogrammes.",
+						"from": {
+							"name": "PR #118",
+							"link": "https://github.com/pantaflex44/Tiquettes/pull/118"
+						}
+					},
+					{
 						"text": "Ajout du pictogramme 'Fil pilote' suite à la demande d'Eric M."
 					},
 					{

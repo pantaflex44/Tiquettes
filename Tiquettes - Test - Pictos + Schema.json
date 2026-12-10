@@ -1,10 +1,10 @@
 {
-	"appversion": "2.2.9",
+	"appversion": "2.2.9.3",
 	"prjid": "a2fd39c4-666c-4110-812c-e77653ac9921",
 	"prjname": "Nouveau projet",
 	"prjcreated": "2026-05-02T12:46:29.401Z",
-	"prjupdated": "2026-08-19T06:53:08.516Z",
-	"prjversion": 12,
+	"prjupdated": "2026-12-10T20:52:22.938Z",
+	"prjversion": 13,
 	"projectType": "R",
 	"theme": {
 		"title": "Pictogramme et descriptif seulement",
@@ -81,7 +81,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q2",
@@ -107,7 +110,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q3",
@@ -133,7 +139,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q4",
@@ -159,7 +168,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q5",
@@ -185,7 +197,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q6",
@@ -211,7 +226,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q7",
@@ -237,7 +255,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q8",
@@ -263,7 +284,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q9",
@@ -289,7 +313,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q10",
@@ -315,7 +342,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q11",
@@ -341,7 +371,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q12",
@@ -367,7 +400,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q13",
@@ -393,7 +429,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -421,7 +460,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q15",
@@ -447,7 +489,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q16",
@@ -473,7 +518,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q17",
@@ -499,7 +547,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q18",
@@ -525,7 +576,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q19",
@@ -551,7 +605,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q20",
@@ -577,7 +634,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q21",
@@ -603,7 +663,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q22",
@@ -629,7 +692,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q23",
@@ -655,7 +721,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q24",
@@ -681,7 +750,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q25",
@@ -707,7 +779,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q26",
@@ -733,7 +808,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -761,7 +839,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q28",
@@ -787,7 +868,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q29",
@@ -813,7 +897,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q30",
@@ -839,7 +926,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q31",
@@ -865,7 +955,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q32",
@@ -891,7 +984,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q33",
@@ -917,7 +1013,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q34",
@@ -943,7 +1042,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q35",
@@ -969,7 +1071,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q36",
@@ -995,7 +1100,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q37",
@@ -1021,7 +1129,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q38",
@@ -1047,7 +1158,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q39",
@@ -1073,7 +1187,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -1101,7 +1218,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q41",
@@ -1127,7 +1247,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q42",
@@ -1153,7 +1276,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q43",
@@ -1179,7 +1305,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q44",
@@ -1205,7 +1334,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q45",
@@ -1231,7 +1363,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q46",
@@ -1257,7 +1392,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q47",
@@ -1283,7 +1421,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q48",
@@ -1309,7 +1450,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q49",
@@ -1335,7 +1479,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q50",
@@ -1361,7 +1508,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q51",
@@ -1387,7 +1537,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q52",
@@ -1413,7 +1566,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -1441,7 +1597,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q54",
@@ -1467,7 +1626,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q55",
@@ -1493,7 +1655,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q56",
@@ -1519,7 +1684,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q57",
@@ -1545,7 +1713,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q58",
@@ -1571,7 +1742,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q59",
@@ -1597,7 +1771,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q60",
@@ -1623,7 +1800,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q61",
@@ -1649,7 +1829,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q62",
@@ -1675,7 +1858,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q63",
@@ -1701,7 +1887,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q64",
@@ -1727,7 +1916,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q65",
@@ -1753,7 +1945,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -1781,7 +1976,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q67",
@@ -1807,7 +2005,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q68",
@@ -1833,7 +2034,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q69",
@@ -1859,7 +2063,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q70",
@@ -1885,7 +2092,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q71",
@@ -1911,7 +2121,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q81",
@@ -1937,7 +2150,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q73",
@@ -1963,7 +2179,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q74",
@@ -1989,7 +2208,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q75",
@@ -2015,7 +2237,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q76",
@@ -2041,7 +2266,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q77",
@@ -2067,7 +2295,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "Q78",
@@ -2093,7 +2324,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			}
 		],
 		[
@@ -2121,7 +2355,10 @@
 				"noAutoId": false,
 				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": ""
 			},
 			{
 				"id": "TL1",
@@ -2182,14 +2419,44 @@
 				"vref": "230V"
 			},
 			{
-				"id": "",
-				"icon": null,
-				"text": "",
+				"id": "M1",
+				"icon": "swb_arrosage.svg",
+				"text": "swb_arrosage.svg",
 				"desc": "",
-				"func": "",
+				"func": "q",
 				"type": "",
-				"crb": "",
-				"modtype": "",
+				"crb": "C",
+				"modtype": "Pompe",
+				"current": "16A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M2",
+				"icon": "swb_ascenseur.svg",
+				"text": "swb_ascenseur.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "D",
+				"modtype": "Divers",
 				"current": "",
 				"sensibility": "",
 				"coef": 0.5,
@@ -2203,9 +2470,465 @@
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
-				"free": true,
+				"free": false,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M3",
+				"icon": "swb_batterie_stockage.svg",
+				"text": "swb_batterie_stockage.svg",
+				"desc": "",
+				"func": "",
+				"type": "",
+				"crb": "",
+				"modtype": "Solaire",
+				"current": "",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M4",
+				"icon": "swb_bobine.svg",
+				"text": "swb_bobine.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Divers",
+				"current": "2A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M5",
+				"icon": "swb_box_internet.svg",
+				"text": "swb_box_internet.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Média",
+				"current": "16A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M6",
+				"icon": "swb_cet.svg",
+				"text": "swb_cet.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "BEC",
+				"current": "16A",
+				"sensibility": "",
+				"coef": 1,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M7",
+				"icon": "swb_chambre_froide.svg",
+				"text": "swb_chambre_froide.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Congél.",
+				"current": "20A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M8",
+				"icon": "swb_chauffe_eau_inst.svg",
+				"text": "swb_chauffe_eau_inst.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "BEC",
+				"current": "16A",
+				"sensibility": "",
+				"coef": 1,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M9",
+				"icon": "swb_cloture.svg",
+				"text": "swb_cloture.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Divers",
+				"current": "2A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			},
+			{
+				"id": "M10",
+				"icon": "swb_delesteur.svg",
+				"text": "swb_delesteur.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Delestage",
+				"current": "2A",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"kcOrder": "after",
+				"vref": "230V",
+				"srcId": "",
+				"associateId": ""
+			}
+		],
+		[
+			{
+				"id": "M11",
+				"icon": "swb_groupe_electrogene.svg",
+				"text": "swb_groupe_electrogene.svg",
+				"desc": "",
+				"func": "",
+				"type": "",
+				"crb": "",
+				"modtype": "Alim",
+				"current": "",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 1,
+				"pole": "",
+				"wire": "",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M12",
+				"icon": "swb_hotte_cheminee.svg",
+				"text": "swb_hotte_cheminee.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Cuisine",
+				"current": "10A",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M13",
+				"icon": "swb_prise_ext.svg",
+				"text": "swb_prise_ext.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Prises",
+				"current": "16A",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M14",
+				"icon": "swb_satellite.svg",
+				"text": "swb_satellite.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Média",
+				"current": "16A",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "2.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M15",
+				"icon": "swb_sous_comptage.svg",
+				"text": "swb_sous_comptage.svg",
+				"desc": "",
+				"func": "cpt",
+				"type": "",
+				"crb": "",
+				"modtype": "Comptage",
+				"current": "",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M16",
+				"icon": "swb_visiophone.svg",
+				"text": "swb_visiophone.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Alarme",
+				"current": "2A",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
+			},
+			{
+				"id": "M17",
+				"icon": "swb_vitrine.svg",
+				"text": "swb_vitrine.svg",
+				"desc": "",
+				"func": "q",
+				"type": "",
+				"crb": "C",
+				"modtype": "Eclairage",
+				"current": "10A",
+				"vref": "230V",
+				"sensibility": "",
+				"coef": 0.5,
+				"pole": "",
+				"wire": "1.5",
+				"line": "",
+				"grp": "",
+				"parentId": "",
+				"srcId": "",
+				"kcId": "",
+				"kcType": "NO",
+				"kcOrder": "after",
+				"partialKc": false,
+				"onlyChilds": true,
+				"noAutoId": false,
+				"free": false,
+				"span": 1,
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2217,6 +2940,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2224,14 +2948,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2243,6 +2970,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2250,14 +2978,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2269,6 +3000,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2276,14 +3008,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2295,6 +3030,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2302,14 +3038,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2321,6 +3060,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2328,14 +3068,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			},
 			{
 				"id": "",
@@ -2347,6 +3090,7 @@
 				"crb": "",
 				"modtype": "",
 				"current": "",
+				"vref": "230V",
 				"sensibility": "",
 				"coef": 0.5,
 				"pole": "",
@@ -2354,92 +3098,17 @@
 				"line": "",
 				"grp": "",
 				"parentId": "",
+				"srcId": "",
 				"kcId": "",
 				"kcType": "NO",
+				"kcOrder": "after",
 				"partialKc": false,
 				"onlyChilds": true,
 				"noAutoId": false,
 				"free": true,
 				"span": 1,
-				"half": "none"
-			},
-			{
-				"id": "",
-				"icon": null,
-				"text": "",
-				"desc": "",
-				"func": "",
-				"type": "",
-				"crb": "",
-				"modtype": "",
-				"current": "",
-				"sensibility": "",
-				"coef": 0.5,
-				"pole": "",
-				"wire": "",
-				"line": "",
-				"grp": "",
-				"parentId": "",
-				"kcId": "",
-				"kcType": "NO",
-				"partialKc": false,
-				"onlyChilds": true,
-				"noAutoId": false,
-				"free": true,
-				"span": 1,
-				"half": "none"
-			},
-			{
-				"id": "",
-				"icon": null,
-				"text": "",
-				"desc": "",
-				"func": "",
-				"type": "",
-				"crb": "",
-				"modtype": "",
-				"current": "",
-				"sensibility": "",
-				"coef": 0.5,
-				"pole": "",
-				"wire": "",
-				"line": "",
-				"grp": "",
-				"parentId": "",
-				"kcId": "",
-				"kcType": "NO",
-				"partialKc": false,
-				"onlyChilds": true,
-				"noAutoId": false,
-				"free": true,
-				"span": 1,
-				"half": "none"
-			},
-			{
-				"id": "",
-				"icon": null,
-				"text": "",
-				"desc": "",
-				"func": "",
-				"type": "",
-				"crb": "",
-				"modtype": "",
-				"current": "",
-				"sensibility": "",
-				"coef": 0.5,
-				"pole": "",
-				"wire": "",
-				"line": "",
-				"grp": "",
-				"parentId": "",
-				"kcId": "",
-				"kcType": "NO",
-				"partialKc": false,
-				"onlyChilds": true,
-				"noAutoId": false,
-				"free": true,
-				"span": 1,
-				"half": "none"
+				"half": "none",
+				"associateId": ""
 			}
 		]
 	],
@@ -2531,5 +3200,6 @@
 	"firstPageSiret": null,
 	"firstPagePostalAddress": null,
 	"firstPageContacts": null,
-	"firstPagePhones": null
+	"firstPagePhones": null,
+	"autoAddRps": true
 }

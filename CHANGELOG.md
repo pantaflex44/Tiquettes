@@ -17,6 +17,7 @@
 
 ### Ajouts
 
+- [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Ajout de nouveaux pictogrammes.
 - Ajout du pictogramme 'Fil pilote' suite à la demande d'Eric M.
 - Ajout des modules 'Bobine MN' et 'Bobine MX'.
 
