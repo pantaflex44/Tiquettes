@@ -232,6 +232,27 @@ Le symbole `←` vous permet de déplacer le module d'une position sur la gauche
 
 Le symbole `→` vous permet de déplacer le module d'une position sur la droite.
 
+Les symboles `-½` et `+½` modifient la largeur du module par pas d'un demi module (voir
+[Demi modules](#demi-modules)).
+
+<div id="demi-modules"></div>
+
+#### Demi modules
+
+Certains appareils font un demi module de large (un contact auxiliaire de 8,8 mm par exemple). Les boutons `-½` et `+½`
+permettent de leur donner la largeur exacte : 0,5, 1, 1,5, 2, etc.
+
+- `+½` prend un demi module sur les emplacements libres qui suivent le module. Il faut donc qu'un emplacement libre
+  soit disponible juste à droite.
+- `-½` rend un demi module : il devient un emplacement libre de 0,5 module (ou complète un demi emplacement libre déjà
+  présent pour redonner un module libre entier).
+- Un emplacement libre peut mesurer 0,5 ou 1 module. Les actions `+`, `←`, `→` et `Coller` utilisent ces
+  emplacements, qu'ils soient entiers ou demis.
+- La somme des largeurs d'une rangée reste égale au nombre de modules de la rangée. Un ancien projet (largeurs entières)
+  se charge sans modification.
+- Les positions (`P01`, `P02`, ...) de la nomenclature comptent un emplacement par module de la rangée, un demi module
+  compte donc pour une position.
+
 <div id="menu-contextuel-du-bas"></div>
 
 ### Menu contextuel du bas

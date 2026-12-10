@@ -53,6 +53,10 @@ function Module({
 	interAllowed = null,
 	onGrow = null,
 	onShrink = null,
+	onGrowHalf = null,
+	onShrinkHalf = null,
+	growHalfAllowed = null,
+	shrinkHalfAllowed = null,
 	onClear = null,
 	onCopy = null,
 	onCut = null,
@@ -97,9 +101,13 @@ function Module({
 			(moveLeftAllowed?.(item) ||
 				moveRightAllowed?.(item) ||
 				shrinkAllowed?.(item) ||
-				growAllowed?.(item)),
+				growAllowed?.(item) ||
+				growHalfAllowed?.(item) ||
+				shrinkHalfAllowed?.(item)),
 		[
 			growAllowed,
+			growHalfAllowed,
+			shrinkHalfAllowed,
 			isDemo,
 			item,
 			moveLeftAllowed,
@@ -457,7 +465,31 @@ function Module({
 								/>
 							</div>
 						</div>
-						{item.span > 1 && (
+						<div className="top_row">
+							<button
+								type="button"
+								className="tool half"
+								aria-label="Réduire la largeur d'un demi module"
+								title="Largeur -0,5 (demi module)"
+								onClick={() => onShrinkHalf?.(item)}
+								disabled={!shrinkHalfAllowed?.(item)}
+								data-disabled={!shrinkHalfAllowed?.(item)}
+							>
+								-½
+							</button>
+							<button
+								type="button"
+								className="tool half"
+								aria-label="Augmenter la largeur d'un demi module"
+								title="Largeur +0,5 (demi module)"
+								onClick={() => onGrowHalf?.(item)}
+								disabled={!growHalfAllowed?.(item)}
+								data-disabled={!growHalfAllowed?.(item)}
+							>
+								+½
+							</button>
+						</div>
+						{item.span !== 1 && (
 							<div className="top_row" style={{ flex: 1, marginTop: "4px" }}>
 								<div
 									className="tool size"

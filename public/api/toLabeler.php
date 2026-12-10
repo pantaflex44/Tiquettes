@@ -217,8 +217,11 @@ class TiquettesLabeler
 
             $isInvisible = str_contains(strtolower(trim($module->icon ?? "")), "invisible");
             if ($isInvisible) {
-                $span = $module->span ?? 1;
-                for ($z = 0; $z < $span; $z++) {
+                // un module invisible peut mesurer un nombre fractionnaire de modules (par pas de 0,5)
+                $remaining = floatval($module->span ?? 1);
+                while ($remaining > 0) {
+                    $step = min(1, $remaining);
+                    $remaining -= $step;
                     $modules[] = (object)[
                         ...(array)$module,
                         "id" => "",
@@ -226,7 +229,7 @@ class TiquettesLabeler
                         "text" => "",
                         "free" => true,
                         "half" => "none",
-                        "span" => 1,
+                        "span" => $step,
                         "func" => "",
                         "current" => "",
                         "type" => "",
@@ -343,11 +346,14 @@ class TiquettesLabeler
         $placeSizeY = (int) round($placeSizeY);
 
         $posX = 0;
+        $cumulatedSpan = 0;
 
         for ($i = 0; $i < count($modules); $i++) {
             $module = $modules[$i];
 
-            $currentWidthPx = $stepSizePX * $module->span;
+            // largeur en pixels entiers, calculée sur le cumul pour ne pas dériver avec les demi modules
+            $cumulatedSpan += $module->span;
+            $currentWidthPx = (int) round($cumulatedSpan * $stepSizePX) - $posX;
             $posY = 0;
 
             if (isset($module->icon) && !is_null($module->icon) && is_string($module->icon) && $displayMode === 'BOTH' || $displayMode === 'ICONS') {

@@ -1223,8 +1223,10 @@ class TiquettesPDF extends FPDF
 
                     $isInvisible = str_contains(strtolower(trim($module->icon ?? "")), "invisible");
                     if ($isInvisible) {
-                        $span = $module->span ?? 1;
-                        for ($z = 0; $z < $span; $z++) {
+                        $remaining = floatval($module->span ?? 1);
+                        while ($remaining > 0) {
+                            $step = min(1, $remaining);
+                            $remaining -= $step;
                             $modules[] = (object)[
                                 ...(array)$module,
                                 "id" => "",
@@ -1232,7 +1234,7 @@ class TiquettesPDF extends FPDF
                                 "text" => "",
                                 "free" => true,
                                 "half" => "none",
-                                "span" => 1,
+                                "span" => $step,
                                 "func" => "",
                                 "current" => "",
                                 "type" => "",
@@ -1256,8 +1258,8 @@ class TiquettesPDF extends FPDF
                     $module = $modules[$j];
 
                     $half = ($module?->half ?? "");
-                    $span = intval($module?->span ?? '1', 10);
-                    if ($span < 0) $span = 1;
+                    $span = floatval($module?->span ?? '1');
+                    if ($span <= 0) $span = 1;
 
                     $crb = ($module?->crb ?? "");
                     $current = ($module?->current ?? "");

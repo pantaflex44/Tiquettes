@@ -33,6 +33,10 @@ function Row({
 	style = {},
 	onModuleGrow = null,
 	onModuleShrink = null,
+	onModuleGrowHalf = null,
+	onModuleShrinkHalf = null,
+	moduleGrowHalfAllowed = null,
+	moduleShrinkHalfAllowed = null,
 	moduleGrowAllowed = null,
 	moduleShrinkAllowed = null,
 	moduleMoveLeftAllowed = null,
@@ -102,6 +106,10 @@ function Row({
 						}}
 						onGrow={(item, moduleRef) => onModuleGrow(i, item, moduleRef)}
 						onShrink={(item, moduleRef) => onModuleShrink(i, item, moduleRef)}
+						onGrowHalf={() => onModuleGrowHalf?.(i)}
+						onShrinkHalf={() => onModuleShrinkHalf?.(i)}
+						growHalfAllowed={() => moduleGrowHalfAllowed?.(i) ?? false}
+						shrinkHalfAllowed={() => moduleShrinkHalfAllowed?.(i) ?? false}
 						onClear={(item) => onModuleClear(i, item)}
 						onEdit={(item) => onModuleEdit(i, item)}
 						onCopy={(item) => onModuleCopy(i, item)}

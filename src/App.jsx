@@ -81,6 +81,12 @@ import {
 	VITE_ROWS_MAX,
 	VITE_VREF_230V,
 } from "./libs/config.js";
+import {
+	freeWidthAfter,
+	giveFreeAfter,
+	mergeFreeRuns,
+	takeFreeAfter,
+} from "./libs/freeSpace.js";
 import { getUrlParam } from "./libs/others.js";
 import {
 	autoCorrectModuleIDs,
@@ -1039,25 +1045,19 @@ function App() {
 	};
 
 	const moduleGrow = (rowIndex, moduleIndex) => {
-		const nextModuleIndex = moduleIndex + 1;
-
 		setSwitchboard((old) => {
 			const rows = old.rows.map((row, i) => {
 				if (i !== rowIndex) return row;
 
-				let deleted = false;
-				const r = row.map((module, j) => {
-					if (j !== moduleIndex) {
-						if (j === nextModuleIndex && !deleted) {
-							deleted = true;
-							return null;
-						}
-						return module;
-					}
-					return { ...module, span: module.span + 1 };
-				});
+				// prélève un module sur les emplacements libres qui suivent (entiers ou demis)
+				const r = takeFreeAfter(row, moduleIndex, 1);
+				if (r === null) return row;
 
-				return r.filter((rr) => rr !== null);
+				r[moduleIndex] = {
+					...row[moduleIndex],
+					span: row[moduleIndex].span + 1,
+				};
+				return r;
 			});
 
 			return autoCorrectModuleIDs({ ...old, rows });
@@ -1101,11 +1101,15 @@ function App() {
 					const r = row.map((module, j) => {
 						if (j !== moduleIndex) return module;
 
-						return { ...defaultModule, span: 1 };
+						return { ...defaultModule, span: Math.min(1, currentModule.span) };
 					});
 
-					for (let o = 0; o < currentModule.span - 1; o++) {
-						r.splice(moduleIndex + 1, 0, { ...defaultModule });
+					// libère l'emplacement en modules libres d'un module, plus un demi module si besoin
+					let remaining = currentModule.span - 1;
+					while (remaining > 0) {
+						const step = Math.min(1, remaining);
+						r.splice(moduleIndex + 1, 0, { ...defaultModule, span: step });
+						remaining -= step;
 					}
 
 					return r;
@@ -1177,20 +1181,7 @@ function App() {
 	};
 
 	const handleModuleGrow = (rowIndex, moduleIndex) => {
-		const row = switchboard.rows[rowIndex];
-		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
-
-		if (nextModule?.free === true && nextModule?.span === 1) {
+		if (moduleGrowAllowed(rowIndex, moduleIndex)) {
 			moduleGrow(rowIndex, moduleIndex);
 			moduleFocus(rowIndex + 1, moduleIndex + 1);
 		}
@@ -1238,14 +1229,15 @@ function App() {
 
 		if (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
+			prevModule?.free === true
 		) {
 			row[moduleIndex - 1] = currentModule;
 			row[moduleIndex] = prevModule;
-			rows[rowIndex] = row;
+			// les emplacements libres laissés derrière sont regroupés
+			const merged = mergeFreeRuns(row);
+			rows[rowIndex] = merged;
 			setSwitchboard((old) => {
-				moduleFocus(rowIndex + 1, moduleIndex);
+				moduleFocus(rowIndex + 1, merged.indexOf(currentModule) + 1);
 				return autoCorrectModuleIDs({ ...old, rows });
 			});
 		}
@@ -1256,27 +1248,22 @@ function App() {
 		const row = rows[rowIndex];
 		const currentModule = row[moduleIndex];
 
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+		// Limite de rangée : fin du tableau (correction de Théo BARRAGUÉ, PR #115).
+		// L'indice ne se compare plus au nombre de modules : avec des demi modules,
+		// une rangée peut compter jusqu'à deux fois plus d'emplacements.
+		const nextModule = row[moduleIndex + 1] ?? null;
 
 		if (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
+			nextModule?.free === true
 		) {
 			row[moduleIndex + 1] = currentModule;
 			row[moduleIndex] = nextModule;
-			rows[rowIndex] = row;
+			// les emplacements libres laissés derrière sont regroupés
+			const merged = mergeFreeRuns(row);
+			rows[rowIndex] = merged;
 			setSwitchboard((old) => {
-				moduleFocus(rowIndex + 1, moduleIndex + 2);
+				moduleFocus(rowIndex + 1, merged.indexOf(currentModule) + 1);
 				return autoCorrectModuleIDs({ ...old, rows });
 			});
 		}
@@ -1305,95 +1292,94 @@ function App() {
 		if (clipboardMode?.mode !== "cut" && clipboardMode?.mode !== "copy") return;
 
 		setSwitchboard((old) => {
-			let deleteLength = 0;
-			let addLength = 0;
+			let rows = old.rows;
+			let targetIndex = moduleIndex;
 
-			const rows = old.rows.map((row, i) => {
-				let r = row.map((module, j) => {
-					if (
-						clipboardMode.mode === "cut" &&
-						i === clipboardMode.rowIndex &&
-						j === clipboardMode.moduleIndex
-					) {
-						return { ...defaultModule, span: module.span };
+			// couper : l'emplacement d'origine est libéré, en modules libres d'un module et d'un demi module si besoin
+			if (clipboardMode.mode === "cut") {
+				const originRow = clipboardMode.rowIndex;
+				const originIndex = clipboardMode.moduleIndex;
+				const originSpan = rows[originRow][originIndex].span;
+				const firstFree = Math.min(1, originSpan);
+
+				rows = rows.map((row, i) => {
+					if (i !== originRow) return row;
+
+					const r = row.map((module, j) =>
+						j === originIndex ? { ...defaultModule, span: firstFree } : module,
+					);
+					const freed = giveFreeAfter(
+						r,
+						originIndex,
+						originSpan - firstFree,
+						defaultModule,
+					);
+					if (originRow === rowIndex && originIndex < moduleIndex) {
+						targetIndex += freed.length - r.length;
 					}
-
-					if (i !== rowIndex) return module;
-
-					if (j === moduleIndex) {
-						deleteLength = clipboard.span - module.span;
-						addLength += module.span - clipboard.span;
-					}
-
-					// si le module qui va réceptionner le presse-papier est trop petit, on supprime les modules libres nécessaires pour libérer la place avant collage.
-					if (j > moduleIndex && deleteLength > 0 && module.free) {
-						deleteLength--;
-						return null;
-					}
-
-					if (j !== moduleIndex) return module;
-
-					return {
-						...module,
-						id:
-							clipboardMode.mode !== "cut"
-								? getNextId(switchboard, clipboard.id)
-								: clipboard.id,
-						free: clipboard.free,
-						span: clipboard.span,
-						icon: clipboard.icon,
-						text: clipboard.text,
-						desc: clipboard.desc,
-						parentId: clipboard.parentId,
-						srcId: clipboard.srcId,
-						kcId: clipboard.kcId,
-						kcType: clipboard.kcType,
-						kcOrder: clipboard.kcOrder,
-						partialKc: clipboard.partialKc,
-						onlyChilds: clipboard.onlyChilds,
-						noAutoId: clipboard.noAutoId,
-						func: clipboard.func,
-						crb: clipboard.crb,
-						modtype: clipboard.modtype,
-						type: clipboard.type,
-						current: clipboard.current,
-						sensibility: clipboard.sensibility,
-						coef: clipboard.coef,
-						pole: clipboard.pole,
-						vref: clipboard.vref,
-						wire: clipboard.wire,
-						line: clipboard.line,
-						grp: clipboard.grp,
-						associateId: clipboard.associateId,
-					};
+					return freed;
 				});
+			}
 
-				r = r.filter((rr) => rr !== null);
+			rows = rows.map((row, i) => {
+				if (i !== rowIndex) return row;
 
-				// si le module qui a réceptionné le presse-papier est désormais plus petit, alors on compense en ajoutant des modules libres
-				if (addLength > 0) {
-					for (let al = 0; al < addLength; al++) {
-						r.splice(moduleIndex + 1, 0, { ...defaultModule });
-					}
-					addLength = 0;
+				const target = row[targetIndex];
+				const diff = clipboard.span - target.span;
+				let r = row;
+				if (diff > 0) {
+					// l'emplacement qui reçoit est trop petit : on prélève la place sur les modules libres suivants
+					r = takeFreeAfter(row, targetIndex, diff);
+					if (r === null) return row;
+				} else if (diff < 0) {
+					// il est trop grand : on compense en ajoutant des modules libres
+					r = giveFreeAfter(row, targetIndex, -diff, defaultModule);
+				} else {
+					r = [...row];
 				}
 
+				r[targetIndex] = {
+					...target,
+					id:
+						clipboardMode.mode !== "cut"
+							? getNextId(switchboard, clipboard.id)
+							: clipboard.id,
+					free: clipboard.free,
+					span: clipboard.span,
+					icon: clipboard.icon,
+					text: clipboard.text,
+					desc: clipboard.desc,
+					parentId: clipboard.parentId,
+					srcId: clipboard.srcId,
+					kcId: clipboard.kcId,
+					kcType: clipboard.kcType,
+					kcOrder: clipboard.kcOrder,
+					partialKc: clipboard.partialKc,
+					onlyChilds: clipboard.onlyChilds,
+					noAutoId: clipboard.noAutoId,
+					func: clipboard.func,
+					crb: clipboard.crb,
+					modtype: clipboard.modtype,
+					type: clipboard.type,
+					current: clipboard.current,
+					sensibility: clipboard.sensibility,
+					coef: clipboard.coef,
+					pole: clipboard.pole,
+					vref: clipboard.vref,
+					wire: clipboard.wire,
+					line: clipboard.line,
+					grp: clipboard.grp,
+					associateId: clipboard.associateId,
+				};
 				return r;
 			});
 
-			/*rows = old.rows.map((row, i) => {
-				let r = row.map((module, j) => {
-					let mm = { ...module };
-					if (module.parentId === oldModuleId) {
-						mm = { ...mm, parentId: newModuleId };
-					}
-					if (module.kcId === oldModuleId) {
-						mm = { ...mm, kcId: newModuleId };
-					}
-					return mm;
-				});
-				return r;
-			});*/
+			// les emplacements libres des rangées modifiées sont regroupés
+			const originRowIndex =
+				clipboardMode.mode === "cut" ? clipboardMode.rowIndex : -1;
+			rows = rows.map((row, i) =>
+				i === rowIndex || i === originRowIndex ? mergeFreeRuns(row) : row,
+			);
 
 			return autoCorrectModuleIDs({ ...old, rows });
 		});
@@ -1414,30 +1400,10 @@ function App() {
 		const currentModule = row[moduleIndex];
 		if (currentModule.span >= clipboard.span) return true;
 
-		let allowed = true;
-		let max = clipboard.span;
-		let i = 0;
-		while (max > 0) {
-			//const nextModule =
-			//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-			//		? row[moduleIndex + 1]
-			//		: null;
-			// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-			// https://github.com/pantaflex44/Tiquettes/pull/115
-			const nextModule =
-				moduleIndex + currentModule.span <= switchboard.stepsPerRows
-					? row[moduleIndex + 1]
-					: null;
-
-			if (!nextModule?.free || nextModule.span !== 1) {
-				allowed = false;
-				break;
-			}
-
-			max -= nextModule.span;
-			i++;
-		}
-		return allowed;
+		// l'emplacement est trop petit : il faut assez de modules libres juste après, entiers ou demis
+		return (
+			freeWidthAfter(row, moduleIndex) >= clipboard.span - currentModule.span
+		);
 	};
 
 	const handleCancelPaste = () => {
@@ -1547,21 +1513,95 @@ function App() {
 		return currentModule.span > 1;
 	};
 
-	const moduleGrowAllowed = (rowIndex, moduleIndex) => {
+	// Demi modules : un appareil peut gagner ou perdre un demi emplacement (ex. un contact auxiliaire de 0,5 module).
+	const moduleGrowHalfAllowed = (rowIndex, moduleIndex) => {
 		const row = switchboard.rows[rowIndex];
 		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+		const nextModule = row[moduleIndex + 1];
 
-		return nextModule?.free === true && nextModule?.span === 1;
+		return (
+			!currentModule.free &&
+			nextModule?.free === true &&
+			(nextModule?.span ?? 1) >= 0.5
+		);
+	};
+
+	const moduleShrinkHalfAllowed = (rowIndex, moduleIndex) => {
+		const currentModule = switchboard.rows[rowIndex][moduleIndex];
+
+		return !currentModule.free && currentModule.span > 0.5;
+	};
+
+	const handleModuleGrowHalf = (rowIndex, moduleIndex) => {
+		if (!moduleGrowHalfAllowed(rowIndex, moduleIndex)) return;
+
+		setSwitchboard((old) => {
+			const rows = old.rows.map((row, i) => {
+				if (i !== rowIndex) return row;
+
+				const r = [];
+				row.forEach((module, j) => {
+					if (j === moduleIndex) {
+						r.push({ ...module, span: module.span + 0.5 });
+					} else if (j === moduleIndex + 1) {
+						// le module libre suivant perd un demi emplacement, et disparait s'il n'en reste plus
+						const remaining = (module.span ?? 1) - 0.5;
+						if (remaining > 0) r.push({ ...module, span: remaining });
+					} else {
+						r.push(module);
+					}
+				});
+
+				return r;
+			});
+
+			return autoCorrectModuleIDs({ ...old, rows });
+		});
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
+	};
+
+	const handleModuleShrinkHalf = (rowIndex, moduleIndex) => {
+		if (!moduleShrinkHalfAllowed(rowIndex, moduleIndex)) return;
+
+		setSwitchboard((old) => {
+			const rows = old.rows.map((row, i) => {
+				if (i !== rowIndex) return row;
+
+				const r = [];
+				row.forEach((module, j) => {
+					if (j === moduleIndex) {
+						const s = module.span - 0.5;
+						r.push({ ...module, span: s, half: s <= 1 ? "none" : module.half });
+
+						// le demi emplacement libéré complète le module libre suivant
+						// s'il est déjà un demi emplacement, sinon il devient un module libre
+						const next = row[j + 1];
+						if (!(next?.free === true && (next.span ?? 1) < 1)) {
+							r.push({ ...defaultModule, span: 0.5 });
+						}
+					} else if (
+						j === moduleIndex + 1 &&
+						module.free === true &&
+						(module.span ?? 1) < 1
+					) {
+						r.push({ ...module, span: (module.span ?? 1) + 0.5 });
+					} else {
+						r.push(module);
+					}
+				});
+
+				return r;
+			});
+
+			return autoCorrectModuleIDs({ ...old, rows });
+		});
+		moduleFocus(rowIndex + 1, moduleIndex + 1);
+	};
+
+	const moduleGrowAllowed = (rowIndex, moduleIndex) => {
+		// un module de plus est possible s'il reste au moins 1 module libre juste après,
+		// en un ou plusieurs emplacements (entiers ou demis)
+		return freeWidthAfter(switchboard.rows[rowIndex], moduleIndex) >= 1;
 	};
 
 	const moduleMoveLeftAllowed = (rowIndex, moduleIndex) => {
@@ -1571,29 +1611,19 @@ function App() {
 
 		return (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			prevModule?.free === true &&
-			prevModule?.span === 1
+			prevModule?.free === true
 		);
 	};
 
 	const moduleMoveRightAllowed = (rowIndex, moduleIndex) => {
 		const row = switchboard.rows[rowIndex];
 		const currentModule = row[moduleIndex];
-		//const nextModule =
-		//	moduleIndex + currentModule.span < switchboard.stepsPerRows
-		//		? row[moduleIndex + 1]
-		//		: null;
-		// Correction par Théo BARRAGUÉ (https://github.com/theobarrague)
-		// https://github.com/pantaflex44/Tiquettes/pull/115
-		const nextModule =
-			moduleIndex + currentModule.span <= switchboard.stepsPerRows
-				? row[moduleIndex + 1]
-				: null;
+		// Limite de rangée : voir handleModuleMoveRight
+		const nextModule = row[moduleIndex + 1] ?? null;
 
 		return (
 			(!currentModule.free || (currentModule.free && currentModule.span > 1)) &&
-			nextModule?.free === true &&
-			nextModule?.span === 1
+			nextModule?.free === true
 		);
 	};
 
@@ -1741,7 +1771,7 @@ function App() {
 		const percentFree = Math.round(100 - (used / total) * 100);
 
 		setFreeSpaceMessage(
-			`${used} module${used > 1 ? "s" : ""} occupé${used > 1 ? "s" : ""} sur ${total} disponible${used > 1 ? "s" : ""} (${percentFree}% libre)`,
+			`${used.toLocaleString("fr-FR")} module${used > 1 ? "s" : ""} occupé${used > 1 ? "s" : ""} sur ${total} disponible${used > 1 ? "s" : ""} (${percentFree}% libre)`,
 		);
 
 		const e_errors = (result.errors ?? []).Enveloppe ?? [];
@@ -3200,6 +3230,18 @@ function App() {
 						}
 						onModuleShrink={(moduleIndex, item, moduleRef) =>
 							handleModuleShrink(i, moduleIndex, item, moduleRef)
+						}
+						onModuleGrowHalf={(moduleIndex) =>
+							handleModuleGrowHalf(i, moduleIndex)
+						}
+						onModuleShrinkHalf={(moduleIndex) =>
+							handleModuleShrinkHalf(i, moduleIndex)
+						}
+						moduleGrowHalfAllowed={(moduleIndex) =>
+							moduleGrowHalfAllowed(i, moduleIndex)
+						}
+						moduleShrinkHalfAllowed={(moduleIndex) =>
+							moduleShrinkHalfAllowed(i, moduleIndex)
 						}
 						onModuleClear={(moduleIndex, item) =>
 							handleModuleClear(i, moduleIndex, item)
