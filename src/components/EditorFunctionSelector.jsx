@@ -35,7 +35,9 @@ export default function EditorFunctionSelector({
 				if (onChange) onChange(e.target.value);
 			}}
 			autoFocus={autoFocus}
-			style={{ flex: 1 }}
+			style={{
+				flex: 1,
+			}}
 		>
 			<option value={""}>-</option>
 			{Object.keys(schemaFunctions)

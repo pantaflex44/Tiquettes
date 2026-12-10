@@ -13,7 +13,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 2,
+		"half": "none"
 	},
 	"sw": {
 		"name": "Interrupteur sectionneur",
@@ -29,7 +31,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": ["mn", "mx"]
+		"allowedAccessories": ["mn", "mx"],
+		"minSpan": 2,
+		"half": "none"
 	},
 	"id": {
 		"name": "Interrupteur différentiel",
@@ -45,7 +49,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": ["mn", "mx"]
+		"allowedAccessories": ["mn", "mx"],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"dd": {
 		"name": "Disjoncteur différentiel",
@@ -61,7 +67,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": true,
-		"allowedAccessories": ["mn", "mx"]
+		"allowedAccessories": ["mn", "mx"],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"q": {
 		"name": "Disjoncteur",
@@ -77,7 +85,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": true,
-		"allowedAccessories": ["mn", "mx"]
+		"allowedAccessories": ["mn", "mx"],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"mn": {
 		"name": "Bobine MN",
@@ -93,7 +103,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"mx": {
 		"name": "Bobine MX",
@@ -109,7 +121,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"prd": {
 		"name": "Parafoudre",
@@ -125,7 +139,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"fus": {
 		"name": "Fusible",
@@ -141,7 +157,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": true,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"cc": {
 		"name": "Coupe Circuit",
@@ -157,7 +175,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": true,
-		"allowedAccessories": ["mn", "mx"]
+		"allowedAccessories": ["mn", "mx"],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"trf": {
 		"name": "Transformateur",
@@ -173,7 +193,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"i": {
 		"name": "Interrupteur",
@@ -189,7 +211,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"kc": {
 		"name": "Contacteur",
@@ -205,7 +229,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": true,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"tl": {
 		"name": "Télérupteur",
@@ -221,7 +247,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": true,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"cpt": {
 		"name": "Sous-comptage",
@@ -237,7 +265,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"o": {
 		"name": "Autre",
@@ -253,7 +283,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"c": {
 		"name": "Commande",
@@ -269,7 +301,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"cno": {
 		"name": "Commande NO",
@@ -285,7 +319,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"cnf": {
 		"name": "Commande NF",
@@ -301,7 +337,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"bpno": {
 		"name": "Bouton poussoir NO",
@@ -317,7 +355,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"bpnf": {
 		"name": "Bouton poussoir NF",
@@ -333,7 +373,9 @@
 		"hasShareWithChilds": true,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"led": {
 		"name": "Voyant",
@@ -349,7 +391,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"son": {
 		"name": "Carillon",
@@ -365,7 +409,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"telec": {
 		"name": "Télécommande",
@@ -381,7 +427,9 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 1,
+		"half": "none"
 	},
 	"pc": {
 		"name": "Prise modulaire",
@@ -397,6 +445,8 @@
 		"hasShareWithChilds": false,
 		"hasNONCChoice": false,
 		"isCurrentLimiter": false,
-		"allowedAccessories": []
+		"allowedAccessories": [],
+		"minSpan": 3,
+		"half": "right"
 	}
 }

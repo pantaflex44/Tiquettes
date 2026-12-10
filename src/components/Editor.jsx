@@ -391,10 +391,17 @@ export default function Editor({
 								</label>
 								<div className="popup_row-flex">
 									<EditorFunctionSelector
+										switchboard={switchboard}
+										rowIndex={ed.rowIndex}
+										moduleIndex={ed.moduleIndex}
 										id={`editor_func_${ed.currentModule.id.trim()}`}
 										value={ed.currentModule.func}
-										onChange={(value) => {
-											onUpdateModuleEditor({ func: value });
+										onChange={(value /*, space*/) => {
+											onUpdateModuleEditor({
+												func: value,
+												/*span: space.needed - space.missing,
+												half: space.half ?? "none",*/
+											});
 											if (
 												schemaFunctions[ed.currentModule.func]
 													?.hasShareWithChilds !== true

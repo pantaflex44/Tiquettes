@@ -37,11 +37,9 @@ import cancelredIcon from "../assets/x.svg";
 import { VITE_DEFAULT_PRINT_EMPTY } from "../libs/config.js";
 import themesList from "../themes.json" with { type: "json" };
 import LazyImage from "./LazyImage.jsx";
-import ModuleExtended from "./ModuleExtended.jsx";
 
 function Module({
 	item,
-	switchboard,
 	rowPosition = 1,
 	modulePosition = 1,
 	theme,
@@ -59,7 +57,6 @@ function Module({
 	onCopy = null,
 	onCut = null,
 	onEdit = null,
-	onEditSymbol = null,
 	onPaste = null,
 	onHalf = null,
 	onSwitchAction = null,
@@ -136,7 +133,6 @@ function Module({
 
 	const [themedModule, setThemedModule] = useState(null);
 	const [beforeUpdate, setBeforeUpdate] = useState(null);
-
 	const [currentTheme, setCurrentTheme] = useState(theme);
 	const [themeUpdated, setThemeUpdated] = useState(false);
 	useEffect(() => {
@@ -149,6 +145,11 @@ function Module({
 			return old;
 		});
 	}, [theme]);
+
+	const extendedOnTop = useMemo(
+		() => (currentTheme?.extendedOnTop ?? false) === true,
+		[currentTheme],
+	);
 
 	useEffect(() => {
 		const defaultThemeObj = themesList.filter((t) => t.default)[0];
@@ -189,7 +190,9 @@ function Module({
 		item && (
 			<>
 				{!hasClipboard && !isDemo && canTransform && (
-					<div className="module_top">
+					<div
+						className={`module_top ${modulePosition === 1 ? "first" : ""}`.trim()}
+					>
 						<div className="top_row">
 							<div
 								className="tool"
@@ -309,6 +312,7 @@ function Module({
 						)}
 					</div>
 				)}
+
 				<div
 					className={`module ${item.free ? "free" : ""} ${item.free && (!VITE_DEFAULT_PRINT_EMPTY || !printFreeModuleAllowed()) ? "noprint" : ""} ${isDemo ? "demo" : ""}${hasClipboard && item.free && !canPaste ? "disabled" : ""}`.trim()}
 					id={`module_${rowPosition}_${modulePosition}`}
@@ -320,6 +324,7 @@ function Module({
 						color: item.free ? "darkgray" : "black",
 						overflowX: isDemo ? "hidden" : "initial",
 						cursor: canPaste || item.free ? "pointer" : "default",
+						order: extendedOnTop ? 2 : 1,
 					}}
 					tabIndex={!canPaste && !hasClipboard ? 0 : null}
 					title={
@@ -485,22 +490,10 @@ function Module({
 					)}
 				</div>
 
-				<ModuleExtended
-					switchboard={switchboard}
-					item={item}
-					style={style}
-					isDemo={isDemo}
-					canPaste={canPaste}
-					currentTheme={currentTheme}
-					rowPosition={rowPosition}
-					modulePosition={modulePosition}
-					hasClipboard={hasClipboard}
-					onEdit={onEdit}
-					onEditSymbol={onEditSymbol}
-				/>
-
 				{!hasClipboard && !canPaste && !canSwitch && !isDemo && !isFree && (
-					<div className="module_bottom">
+					<div
+						className={`module_bottom ${modulePosition === 1 ? "first" : ""}`.trim()}
+					>
 						{(canEdit || canCopy) && (
 							<div className="bottom_row">
 								<div

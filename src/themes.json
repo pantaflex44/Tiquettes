@@ -432,6 +432,7 @@
 		"group": "Schneider",
 		"brandingColor": "#009e4d",
 		"brandingBackground": "#ffffff",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,
@@ -478,6 +479,7 @@
 		"group": "Schneider",
 		"brandingColor": "#009e4d",
 		"brandingBackground": "#ffffff",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,
@@ -524,6 +526,7 @@
 		"group": "Schneider",
 		"brandingColor": "#009e4d",
 		"brandingBackground": "#ffffff",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,
@@ -570,6 +573,7 @@
 		"group": "Schneider",
 		"brandingColor": "#009e4d",
 		"brandingBackground": "#ffffff",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,
@@ -616,6 +620,7 @@
 		"group": "Hager",
 		"brandingColor": "#00689e",
 		"brandingBackground": "#f0f5f3",
+		"extendedOnTop": true,
 		"data": {
 			"id": {
 				"shown": false,
@@ -663,6 +668,7 @@
 		"group": "Hager",
 		"brandingColor": "#00689e",
 		"brandingBackground": "#f0f5f3",
+		"extendedOnTop": true,
 		"data": {
 			"id": {
 				"shown": true,
@@ -710,6 +716,7 @@
 		"group": "Hager",
 		"brandingColor": "#00689e",
 		"brandingBackground": "#f0f5f3",
+		"extendedOnTop": true,
 		"data": {
 			"id": {
 				"shown": false,
@@ -756,6 +763,7 @@
 		"group": "Hager",
 		"brandingColor": "#00689e",
 		"brandingBackground": "#f0f5f3",
+		"extendedOnTop": true,
 		"data": {
 			"id": {
 				"shown": true,
@@ -802,6 +810,7 @@
 		"group": "Legrand",
 		"brandingColor": "#ef3341",
 		"brandingBackground": "#f5f4f3",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": false,
@@ -852,6 +861,7 @@
 		"group": "Legrand",
 		"brandingColor": "#ef3341",
 		"brandingBackground": "#f5f4f3",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,
@@ -907,6 +917,7 @@
 		"group": "Legrand",
 		"brandingColor": "#ef3341",
 		"brandingBackground": "#f5f4f3",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": false,
@@ -958,6 +969,7 @@
 		"group": "Legrand",
 		"brandingColor": "#ef3341",
 		"brandingBackground": "#f5f4f3",
+		"extendedOnTop": false,
 		"data": {
 			"id": {
 				"shown": true,

@@ -16,9 +16,9 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useMemo } from "react";
+import { cloneElement, useEffect, useMemo, useState } from "react";
 import { getTrueModulePosition } from "../libs/modules";
-import schemaFunctions from "../schema_functions.json" with { type: "json" };
+import * as themes from "../libs/themes";
 
 function ModuleExtended({
 	switchboard,
@@ -28,10 +28,11 @@ function ModuleExtended({
 	canPaste,
 	onEdit,
 	onEditSymbol,
-	currentTheme,
+	theme,
 	rowPosition,
 	modulePosition,
 	hasClipboard,
+	onTop = false,
 }) {
 	const tmp = useMemo(
 		() => getTrueModulePosition(switchboard, rowPosition, modulePosition),
@@ -43,16 +44,76 @@ function ModuleExtended({
 		[isDemo, tmp],
 	);
 
+	const brandingTheme = useMemo(() => {
+		const t = themes.findThemeByName(theme?.name ?? null) ?? null;
+		return {
+			brandingColor: t?.brandingColor ?? null,
+			brandingBackground: t?.brandingBackground ?? null,
+		};
+	}, [theme]);
+
+	const [themedModule, setThemedModule] = useState(null);
+	const [beforeUpdate, setBeforeUpdate] = useState(null);
+	const [currentTheme, setCurrentTheme] = useState(theme);
+	const [themeUpdated, setThemeUpdated] = useState(false);
+	useEffect(() => {
+		setCurrentTheme((old) => {
+			if (JSON.stringify(old) !== JSON.stringify(theme)) {
+				setThemeUpdated(true);
+				return theme;
+			}
+
+			return old;
+		});
+	}, [theme]);
+
+	useEffect(() => {
+		const update = JSON.stringify(item);
+
+		const applyTheme = (Content) => {
+			setThemedModule(() => {
+				setBeforeUpdate(update);
+
+				return Content ? (
+					<Content
+						item={item}
+						switchboard={switchboard}
+						theme={currentTheme?.name ?? null}
+					/>
+				) : null;
+			});
+		};
+
+		const themeImport = () => {
+			import(`./ModuleExtended_${item.func}.jsx`)
+				.then((selectedTheme) => applyTheme(selectedTheme.default))
+				.catch(() => {
+					import(`./ModuleExtended_default.jsx`)
+						.then((selectedTheme) => applyTheme(selectedTheme.default))
+						.catch((err) => {
+							console.error(
+								`Unable to load default module extended theme. Error: ${err}`,
+							);
+						});
+				});
+		};
+
+		if (themeUpdated || beforeUpdate !== update) {
+			if (themeUpdated) setThemeUpdated(false);
+			themeImport();
+		}
+	}, [beforeUpdate, item, style, currentTheme, themeUpdated, canPaste]);
+
 	return (
 		!isDemo && (
 			<div
-				className={`module-schema_container`.trim()}
+				className={`module-schema_container ${onTop ? "top" : ""}`.trim()}
 				style={{
-					"--schema-container-branding": currentTheme.brandingColor ?? null,
-					"--schema-container-branding-bg":
-						currentTheme.brandingBackground ?? null,
+					"--schema-container-branding": brandingTheme.brandingColor,
+					"--schema-container-branding-bg": brandingTheme.brandingBackground,
 					pointerEvents: hasClipboard ? "none" : null,
 					filter: hasClipboard ? "opacity(0.2)" : null,
+					order: onTop ? 1 : 2,
 				}}
 			>
 				<div
@@ -87,20 +148,7 @@ function ModuleExtended({
 						}
 					}}
 				>
-					{!item.free && (
-						<>
-							<div className={`module-schema_cmd  ${item.func}`.trim()}></div>
-							<div className="module-schema_text">
-								<b>{item.id}</b>
-								<br />
-								{schemaFunctions[item?.func]?.hasCrb && `${item.crb}`}{" "}
-								{schemaFunctions[item?.func]?.hasCurrent && `${item.current}`}
-								<br />
-								{schemaFunctions[item?.func]?.hasType && `${item.sensibility}`}{" "}
-								{schemaFunctions[item?.func]?.hasType && `Type ${item.type}`}
-							</div>
-						</>
-					)}
+					{!item.free && themedModule && cloneElement(themedModule, {})}
 				</div>
 			</div>
 		)

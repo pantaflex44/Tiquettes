@@ -857,6 +857,7 @@ function App() {
 		const onlyChilds = data.currentModule.onlyChilds ?? true;
 		const func = (data.currentModule.func ?? "").trim();
 		const modtype = (data.currentModule.modtype ?? "").trim();
+
 		const type = (
 			schemaFunctions[data.currentModule.func]?.hasType
 				? (data.currentModule.type ?? "")
@@ -963,6 +964,27 @@ function App() {
 
 			return modules.autoCorrect({ ...old, rows });
 		});
+
+		const span = data.currentModule.span ?? 1;
+		const cMod = switchboard.rows[data.rowIndex][data.moduleIndex];
+		if (span > cMod.span) {
+			let l = span - cMod.span;
+			while (l > 0) {
+				setSwitchboard((old) =>
+					modules.grow(old, data.rowIndex, data.moduleIndex),
+				);
+				l -= 1;
+			}
+		}
+		if (span < cMod.span) {
+			let l = cMod.span - span;
+			while (l > 0) {
+				setSwitchboard((old) =>
+					modules.shrink(old, data.rowIndex, data.moduleIndex),
+				);
+				l -= 1;
+			}
+		}
 
 		// ré-assigne automatiquement tous les identifiants parents et contacts concernés par la modification de l'identifiant du module en cours d'édition
 		reassignAllModules(data.originalModule?.id, id);

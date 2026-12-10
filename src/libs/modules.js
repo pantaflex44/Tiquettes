@@ -324,6 +324,36 @@ export const getTrueModulePosition = (swb, rowPosition, modulePosition) => {
 };
 
 /**
+ * Retourne si un module peut être placé dans un emplacement donné
+ * @param {object} swb
+ * @param {int} rowIndex Index de la rangée
+ * @param {int} moduleIndex Index du module dans la rangée
+ * @param {int} span Espace nécessaire pour le module
+ * @returns True, il y a assez d'espace pour le module, sinon, False
+ */
+export const hasNeededSpace = (swb, rowIndex, moduleIndex, span) => {
+	const row = swb.rows[rowIndex];
+
+	if (span <= row[moduleIndex].span)
+		return { error: false, needed: span, missing: 0 };
+
+	const start = moduleIndex + 1;
+	const count = span - row[moduleIndex].span;
+
+	for (let i = start; i < start + count; i++) {
+		if (i >= row.length || !row[i].free || row[i].span !== 1) {
+			return {
+				error: true,
+				needed: span,
+				missing: count - (i - start),
+			};
+		}
+	}
+
+	return { error: false, needed: span, missing: 0 };
+};
+
+/**
  * Retourne le module suivant
  * @param {object} swb Données du tableau électrique
  * @param {int} rowIndex Index de la rangée

@@ -1382,7 +1382,7 @@ class TiquettesPDF extends FPDF
             ['title' => _("Courbe"), 'property' => 'crb', 'sprintf' => '%s', 'lines' => 1, 'fontweight' => '', 'color' => [0, 0, 0]],
             ['title' => _("Calibre"), 'property' => 'current', 'sprintf' => '%s', 'lines' => 1,  'fontweight' => '', 'color' => [0, 0, 0]],
             ['title' => _("Pôles"), 'property' => 'pole', 'sprintf' => '%s', 'lines' => 1,  'fontweight' => '', 'color' => [0, 0, 0]],
-            ['title' => _("Section"), 'property' => 'wire', 'sprintf' => '%dmm²', 'lines' => 1,  'fontweight' => '', 'color' => [0, 0, 0]],
+            ['title' => _("Section"), 'property' => 'wire', 'sprintf' => '%smm²', 'lines' => 1,  'fontweight' => '', 'color' => [0, 0, 0]],
             null,
             ['title' => _("Remarques"), 'property' => 'remark', 'sprintf' => '%s', 'lines' => 11, 'fontsize' => 9, 'fontweight' => '', 'color' => [0, 0, 0]],
         ];
