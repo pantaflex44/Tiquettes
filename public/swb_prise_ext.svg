@@ -1,10 +1,72 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 24 24"
+   fill="none"
+   stroke="#000000"
+   stroke-width="1.5"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="swb_prise_ext.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.814"
+     inkscape:cx="500"
+     inkscape:cy="500"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="1920"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
   <!-- Prise de courant type E (comme swb_pc) : 2 alveoles + broche de terre en haut -->
-  <circle cx="10" cy="14" r="6.5" />
-  <circle cx="7.7" cy="15.6" r="0.9" fill="#000000" />
-  <circle cx="12.3" cy="15.6" r="0.9" fill="#000000" />
-  <circle cx="10" cy="11.3" r="1.1" fill="#000000" />
+  <circle
+     cx="10"
+     cy="14"
+     r="6.5"
+     id="circle1"
+     style="stroke-width:1.68;stroke-dasharray:none;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:0" />
+  <circle
+     cx="7.7"
+     cy="15.6"
+     r="0.9"
+     fill="#000000"
+     id="circle2"
+     style="stroke-width:1.68;stroke-dasharray:none;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:1" />
+  <circle
+     cx="12.3"
+     cy="15.6"
+     r="0.9"
+     fill="#000000"
+     id="circle3"
+     style="stroke-width:1.68;stroke-dasharray:none;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:1" />
+  <circle
+     cx="10"
+     cy="11.3"
+     r="1.1"
+     fill="#000000"
+     id="circle4"
+     style="stroke-width:1.68;stroke-dasharray:none;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:1" />
   <!-- Goutte (exterieur / etanche) -->
-  <path d="M19 2.5l-2 2.9a2.3 2.3 0 1 0 4 0z" />
+  <path
+     d="M19 2.5l-2 2.9a2.3 2.3 0 1 0 4 0z"
+     id="path4"
+     style="stroke-width:1.68;stroke-dasharray:none;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:0" />
 </svg>

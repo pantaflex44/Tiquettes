@@ -13,10 +13,13 @@
 ### Modifications
 
 - Modification de la documentation.
+- Modification des boites de dialogues de type alert, confirm et prompt.
 - Modification globale de l'interface utilisateur pour améliorer l'expérience utilisateur et l'ergonomie de l'application.
 
 ### Ajouts
 
+- [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Intégration d'un 2ème pictogramme facultatif à coté du 1er.
+- [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Possibilité de nommer ses rangées en cliquant dessus.
 - [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Ajout de nouveaux pictogrammes.
 - Ajout du pictogramme 'Fil pilote' suite à la demande d'Eric M.
 - Ajout des modules 'Bobine MN' et 'Bobine MX'.

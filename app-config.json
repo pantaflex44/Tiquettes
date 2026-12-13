@@ -75,10 +75,27 @@
 						"text": "Modification de la documentation."
 					},
 					{
+						"text": "Modification des boites de dialogues de type alert, confirm et prompt."
+					},
+					{
 						"text": "Modification globale de l'interface utilisateur pour améliorer l'expérience utilisateur et l'ergonomie de l'application."
 					}
 				],
 				"adds": [
+					{
+						"text": "Intégration d'un 2ème pictogramme facultatif à coté du 1er.",
+						"from": {
+							"name": "PR #118",
+							"link": "https://github.com/pantaflex44/Tiquettes/pull/118"
+						}
+					},
+					{
+						"text": "Possibilité de nommer ses rangées en cliquant dessus.",
+						"from": {
+							"name": "PR #118",
+							"link": "https://github.com/pantaflex44/Tiquettes/pull/118"
+						}
+					},
 					{
 						"text": "Ajout de nouveaux pictogrammes.",
 						"from": {

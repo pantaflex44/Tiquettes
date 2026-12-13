@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import sanitizeFilename from "sanitize-filename";
 import borderBottomIcon from "../assets/border-bottom.svg";
 import borderTopIcon from "../assets/border-top.svg";
@@ -32,6 +32,7 @@ import VerticalRule from "./VerticalRule.jsx";
 
 import "../css/themeEditorPopup.css";
 import { VITE_HEIGHT_MIN } from "../libs/config.js";
+import AlertContext from "../providers/AlertContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 
 export default function ThemeEditorPopup({
@@ -117,6 +118,8 @@ export default function ThemeEditorPopup({
 	});
 
 	const importRef = useRef();
+
+	const alertContext = useContext(AlertContext);
 
 	const setPosition = (actualId, actualPosition, newId, newPosition) => {
 		setEditedTheme((old) => ({
@@ -361,14 +364,19 @@ export default function ThemeEditorPopup({
 											setEditedTheme(et);
 										} catch (err) {
 											console.error(err);
-											alert("Impossible d'importer ce thème.");
+											//alert("Impossible d'importer ce thème.");
+											alertContext.show(
+												"Erreur",
+												"Impossible d'importer ce thème.",
+											);
 										} finally {
 											importRef.current.value = null;
 										}
 									};
 								} else {
 									importRef.current.value = null;
-									alert("Aucun thème à importer.");
+									//alert("Aucun thème à importer.");
+									alertContext.show("Erreur", "Aucun thème à importer.");
 								}
 							};
 							el.click();
@@ -419,7 +427,8 @@ export default function ThemeEditorPopup({
 							});
 						} catch (err) {
 							console.error(err);
-							alert("Impossible d'exporter ce thème.");
+							//alert("Impossible d'exporter ce thème.");
+							alertContext.show("Erreur", "Impossible d'exporter ce thème.");
 						}
 					},
 				},

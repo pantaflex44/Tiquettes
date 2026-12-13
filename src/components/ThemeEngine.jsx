@@ -243,6 +243,14 @@ function CustomTheme({ item, data, style }) {
 				aspectRatio: "auto",
 				filter: iconColor,
 			},
+			iconImgDouble: {
+				// aff. 2 pictos + repères angles
+				maxWidth: `min(calc(${style["--h"]} * ${((data?.icon?.sizePercent ?? 50) * 0.15) / 100 + 0.15}), calc((100% - 2mm) / 2))`,
+				minWidth: 0,
+				flexShrink: 1,
+				margin: "0 0.5mm",
+				filter: iconColor,
+			},
 			iconText: {
 				"--icontextlh": "1.1em",
 				"--icontextnbl": 1,
@@ -353,6 +361,19 @@ function CustomTheme({ item, data, style }) {
 				>
 					{useNamedFunction ? (
 						<p style={styles.iconText}>{item.modtype ?? ""}</p>
+					) : item.icon && item.icon2 ? (
+						// aff. 2 pictos + repères angles
+						[item.icon, item.icon2].map((ic, idx) => (
+							<LazyImage
+								key={`${idx}_${ic}`}
+								style={styles.iconImgDouble}
+								src={`${VITE_APP_BASE}${ic}`}
+								lazy={false}
+								onlyInView={false}
+								width={null}
+								height={null}
+							/>
+						))
 					) : (
 						<LazyImage
 							style={styles.iconImg}

@@ -90,6 +90,7 @@ function IconSelector({
 	useEffect(() => {
 		setSearch(selected);
 
+		// picto 2
 		if (!mountedRef.current) {
 			mountedRef.current = true;
 			if (value) return;

@@ -76,6 +76,10 @@ body:has(.popup-overflow) {
 		rgba(14, 30, 37, 0.32) 0px 2px 12px 0px;
 }
 
+.popup.alert .popup_title-box {
+	box-shadow: none;
+}
+
 .popup_title {
 	font-size: smaller;
 	font-weight: bold;
@@ -130,6 +134,12 @@ body:has(.popup-overflow) {
 	box-shadow:
 		rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
 		rgba(14, 30, 37, 0.32) 0px 2px 12px 0px;
+}
+
+.popup.alert .popup_buttons {
+	box-shadow: none;
+	border: 0;
+	background-color: inherit;
 }
 
 .popup_buttons_box {

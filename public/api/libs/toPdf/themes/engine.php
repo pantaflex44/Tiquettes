@@ -335,9 +335,36 @@ class Theme
 
                         $icon = $pdf->getIcon($module->icon, $color, 100);
                         if ($icon !== '') {
-                            $sza = $data[$key]['place']['w'] * 0.90;
+                            // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                            // par Ordiris
+                            // 2ème icône
+                            /*$sza = $data[$key]['place']['w'] * 0.90;
                             $cpa = ($data[$key]['place']['w'] - $sza) / 2;
-                            $pdf->Image($icon, $posX + $cpa, $posY + $cpa, $sza, $sza, 'PNG');
+                            $pdf->Image($icon, $posX + $cpa, $posY + $cpa, $sza, $sza, 'PNG');*/
+                            $icon2Name = (isset($module->icon2) && is_string($module->icon2)) ? trim($module->icon2) : '';
+                            if ($icon2Name === '') {
+                                $icon = $pdf->getIcon($module->icon, $color, 100);
+                                if ($icon !== '') {
+                                    $sza = $data[$key]['place']['w'] * 0.90;
+                                    $cpa = ($data[$key]['place']['w'] - $sza) / 2;
+                                    $pdf->Image($icon, $posX + $cpa, $posY + $cpa, $sza, $sza, 'PNG');
+                                }
+                            } else {
+                                // 2 pictos 
+                                $gap = 0;
+                                $avail = $r['w'] - 2;
+                                $sz = min($data[$key]['place']['w'], ($avail - $gap) / 2);
+                                $startX = $r['x'] + 0.25 + (($r['w'] - (2 * $sz + $gap)) / 2);
+                                $offY = ($data[$key]['place']['w'] - $sz) / 2;
+                                foreach ([$module->icon, $icon2Name] as $n => $iconName) {
+                                    $icon = $pdf->getIcon($iconName, $color, 100);
+                                    if ($icon !== '') {
+                                        $sza = $sz * 0.85;
+                                        $cpa = ($sz - $sza) / 2;
+                                        $pdf->Image($icon, $startX + $n * ($sz + $gap) + $cpa, $posY + $offY + $cpa, $sza, $sza, 'PNG');
+                                    }
+                                }
+                            }
                         }
                     } else if ($data[$key]['type'] === 'text') { // text format
                         $modtype = trim($module->modtype ?? "");

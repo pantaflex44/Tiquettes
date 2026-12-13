@@ -30,6 +30,7 @@ import * as pkg from "../package.json" with { type: "json" };
 import { statsPush } from "../public/api/stats.js";
 import NewVersionPopup from "./components/NewVersionPopup.jsx";
 import { VITE_APP_MODE, VITE_SERVER_PORT } from "./libs/config.js";
+import AlertProvider from "./providers/AlertProvider.jsx";
 
 function Footer() {
 	return (
@@ -164,7 +165,9 @@ export default function Main() {
 
 	return (
 		<>
-			<MainApp />
+			<AlertProvider>
+				<MainApp />
+			</AlertProvider>
 
 			{newVersionAvaillable && (
 				<NewVersionPopup

@@ -688,6 +688,7 @@ export const copyTo = (
 				free: fromModule.free,
 				span: fromModule.span,
 				icon: fromModule.icon,
+				icon2: fromModule.icon2 ?? null,
 				text: fromModule.text,
 				desc: fromModule.desc,
 				parentId: fromModule.parentId,

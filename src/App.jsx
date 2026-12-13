@@ -16,7 +16,14 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import {
+	Fragment,
+	useContext,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 
 import "./css/app.css";
 
@@ -80,6 +87,7 @@ import * as rows from "./libs/rows.js";
 import * as sources from "./libs/sources.js";
 import * as stats from "./libs/stats.js";
 import * as themes from "./libs/themes.js";
+import AlertContext from "./providers/AlertContext.jsx";
 import schemaFunctions from "./schema_functions.json" with { type: "json" };
 import themesList from "./themes.json" with { type: "json" };
 
@@ -106,6 +114,8 @@ function App() {
 		250,
 		50,
 	);
+
+	const alertContext = useContext(AlertContext);
 
 	const [tab, setTab] = useState(1);
 	const [editor, setEditor] = useState(null);
@@ -393,7 +403,8 @@ function App() {
 			return true;
 		} catch (_err) {
 			importRef.current.value = "";
-			alert("Impossible d'importer ce projet.");
+			//alert("Impossible d'importer ce projet.");
+			alertContext.show("Erreur", "Impossible d'importer ce projet.");
 
 			return false;
 		}
@@ -409,7 +420,8 @@ function App() {
 			data = atob(data);
 			_importProject(data);
 		} else {
-			alert("Aucun projet à importer!");
+			//alert("Aucun projet à importer!");
+			alertContext.show("Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -420,7 +432,8 @@ function App() {
 			fileReader.onload = (e) => _importProject(e.target.result);
 		} else {
 			importRef.current.value = "";
-			alert("Aucun projet à importer!");
+			//alert("Aucun projet à importer!");
+			alertContext.show("Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -446,7 +459,11 @@ function App() {
 				await writable.close();
 			} catch (err) {
 				if (err?.name === "AbortError") return; // annulé : pas de nouvelle révision
-				alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
+				//alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
+				alertContext.show(
+					"Erreur",
+					`Impossible d'enregistrer le projet.\n${err?.message ?? err}`,
+				);
 				return;
 			}
 		} else {
@@ -758,7 +775,8 @@ function App() {
 				},
 			});
 		} else {
-			alert("Aucun projet valide à imprimer!");
+			//alert("Aucun projet valide à imprimer!");
+			alertContext.show("Erreur", "Aucun projet valide à imprimer!");
 		}
 	};
 
@@ -852,7 +870,17 @@ function App() {
 		}));
 
 		const id = data.currentModule.id.trim().toUpperCase();
-		const icon = data.currentModule.icon;
+
+		// PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+		// par Ordiris
+		// const icon = data.currentModule.icon;
+		const icon = data.currentModule.icon || data.currentModule.icon2 || null;
+		const icon2 =
+			data.currentModule.icon &&
+			data.currentModule.icon2 !== data.currentModule.icon
+				? (data.currentModule.icon2 ?? null)
+				: null;
+
 		const text = (data.currentModule.text ?? "")
 			.trimRight()
 			.replace(/ [ \r\n]+/gm, "\n");
@@ -946,6 +974,7 @@ function App() {
 						free: false,
 						id,
 						icon,
+						icon2,
 						text,
 						desc,
 						parentId,
@@ -1180,7 +1209,11 @@ function App() {
 		setSwitchboard((old) => {
 			const result = rows.add(switchboard, rowIndex);
 			if (result === false) {
-				alert(
+				/*alert(
+					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
+				);*/
+				alertContext.show(
+					"Erreur",
 					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
 				);
 				return old;
@@ -1224,6 +1257,10 @@ function App() {
 		if (rows.isLast(switchboard, rowIndex)) return;
 
 		handleRowMove(rowIndex, rowIndex + 1);
+	};
+
+	const handleRowRename = (rowIndex, newName) => {
+		setSwitchboard((old) => rows.rename(old, rowIndex, newName));
 	};
 
 	const rowAddAllowed = () => {
@@ -2774,6 +2811,8 @@ function App() {
 						onRowDelete={(rowIndex) => handleRowDelete(rowIndex)}
 						onRowMoveUp={(rowIndex) => handleRowMoveUp(rowIndex)}
 						onRowMoveDown={(rowIndex) => handleRowMoveDown(rowIndex)}
+						rowName={(switchboard.rowNames ?? [])[i] ?? ""}
+						onRowRename={(rowIndex, name) => handleRowRename(rowIndex, name)}
 						rowAddAllowed={() => rowAddAllowed()}
 						rowDeleteAllowed={() => rowDeleteAllowed()}
 						isLastRow={rows.isLast(switchboard, i)}

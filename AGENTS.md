@@ -26,7 +26,7 @@ Lors de la proposition ou de l'analyse d'un tableau électrique :
   - Sensibilité standard : `30 mA`.
   - Type `A` : Obligatoire pour lave-linge, plaque de cuisson, recharge véhicule électrique (IRVE).
   - Type `AC` : Utilisable pour les circuits généraux (éclairage, prises standard).
-  - Type `F` / `HPI` : Recommandé pour le matériel informatique, congélateur, alarme.
+  - Type `F` / `HPI` : Recommandé pour le matériel informatique, congélateur.
   - Capacité maximum : Ne pas dépasser 8 disjoncteurs sous un même interrupteur différentiel.
 - **Dimensionnement des disjoncteurs et sections de câbles** :
   - Eclairage : max `16A` (section `1.5 mm²`, max 8 points par circuit).

@@ -245,6 +245,10 @@ class TiquettesLabeler
                         "wire" => "",
                         "line" => "",
                         "grp" => "",
+                        // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                        // par Ordiris
+                        // 2ème icône
+                        "icon2" => null,
                     ];
                 }
             } else {
@@ -357,7 +361,7 @@ class TiquettesLabeler
             $posY = 0;
 
             if (isset($module->icon) && !is_null($module->icon) && is_string($module->icon) && $displayMode === 'BOTH' || $displayMode === 'ICONS') {
-                $icon = $this->getIcon($module->icon, $placeSizeX, $placeSizeY);
+                /*$icon = $this->getIcon($module->icon, $placeSizeX, $placeSizeY);
                 if ($icon !== '') {
                     $iconIm = imagecreatefrompng($icon);
                     $sx = imagesx($iconIm);
@@ -367,6 +371,42 @@ class TiquettesLabeler
                     $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
 
                     imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                }*/
+                // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                // par Ordiris
+                // 2ème icône
+                $icon2Name = (isset($module->icon2) && is_string($module->icon2)) ? trim($module->icon2) : '';
+                if ($icon2Name === '' || !is_string($module->icon ?? null) || trim($module->icon) === '') {
+                    $icon = $this->getIcon($module->icon, $placeSizeX, $placeSizeY);
+                    if ($icon !== '') {
+                        $iconIm = imagecreatefrompng($icon);
+                        $sx = imagesx($iconIm);
+                        $sy = imagesy($iconIm);
+
+                        $centerX = (int)round(($currentWidthPx / 2) - ($sx / 2));
+                        $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
+
+                        imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                    }
+                } else {
+                    // 2 pictos 
+                    $gap = (int) max(2, round($stepSizePX * 0.05));
+                    $sX2 = (int) min($placeSizeX, floor(($currentWidthPx - (2 * $this->margins) - $gap) / 2));
+                    $sY2 = (int) max(1, round($sX2 * ($placeSizeY / max(1, $placeSizeX))));
+                    $sX2 = max(1, $sX2);
+                    $startX = (int) round(($currentWidthPx - (2 * $sX2 + $gap)) / 2);
+                    foreach ([$module->icon, $icon2Name] as $n => $iconName) {
+                        $icon = $this->getIcon($iconName, $sX2, $sY2);
+                        if ($icon !== '') {
+                            $iconIm = imagecreatefrompng($icon);
+                            $sx = imagesx($iconIm);
+                            $sy = imagesy($iconIm);
+                            $cellX = $startX + $n * ($sX2 + $gap);
+                            $centerX = (int) round($cellX + ($sX2 / 2) - ($sx / 2));
+                            $centerY = (int) round((($displayMode === 'BOTH' ? $heightPX / 2 : $heightPX) / 2) - ($sy / 2));
+                            imagecopy($im, $iconIm, $posX + $centerX, $posY + $centerY, 0, 0, $sx, $sy);
+                        }
+                    }
                 }
             }
 
@@ -458,8 +498,13 @@ for ($rowIndex = 0; $rowIndex < count($switchboard->rows); $rowIndex++) {
     }
     $img = $tl->Output($rowIndex);
     if (!is_null($img)) {
+        $rowName = trim(preg_replace('/[\\\\\/:*?"<>|]+/', ' ', (string) (($switchboard->rowNames ?? [])[$rowIndex] ?? '')));
         $rowImages[] = [
-            'filename' => "Rangée " . ($rowIndex + 1) . " - " . $options['ribbon']['value'] . "mm - " . $model . ".png",
+            // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+            // par Ordiris
+            // nomination des rangées
+            //'filename' => "Rangée " . ($rowIndex + 1) . " - " . $options['ribbon']['value'] . "mm - " . $model . ".png",
+            'filename' => ($rowIndex + 1) . " - " . ($rowName !== '' ? $rowName : "Rangée " . ($rowIndex + 1)) . " - " . $options['ribbon']['value'] . "mm - " . $model . ".png",
             'stream' => $img
         ];
     }

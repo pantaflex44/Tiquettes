@@ -1,13 +1,73 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 24 24"
+   fill="none"
+   stroke="#000000"
+   stroke-width="1.5"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="swb_ll.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.814"
+     inkscape:cx="500"
+     inkscape:cy="500"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="1920"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" />
   <!-- Lave-linge : machine + hublot avec vague d'eau -->
-  <path d="M6 2.5h12a2 2 0 0 1 2 2v15a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-15a2 2 0 0 1 2 -2z" />
+  <path
+     d="M6 2.5h12a2 2 0 0 1 2 2v15a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-15a2 2 0 0 1 2 -2z"
+     id="path1"
+     style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-opacity:1;stroke-width:1.68;stroke-dasharray:none" />
   <!-- Bandeau de commande -->
-  <circle cx="7.3" cy="5.5" r="0.7" fill="#000000" />
-  <circle cx="9.7" cy="5.5" r="0.7" fill="#000000" />
-  <path d="M13 5.5h4" />
+  <circle
+     cx="7.3"
+     cy="5.5"
+     r="0.7"
+     fill="#000000"
+     id="circle1" />
+  <circle
+     cx="9.7"
+     cy="5.5"
+     r="0.7"
+     fill="#000000"
+     id="circle2" />
+  <path
+     d="M13 5.5h4"
+     id="path2"
+     style="stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:0;stroke-width:1.68;stroke-dasharray:none" />
   <!-- Hublot -->
-  <circle cx="12" cy="14" r="5" />
+  <circle
+     cx="12"
+     cy="14"
+     r="5"
+     id="circle3"
+     style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-opacity:1;stroke-width:1.68;stroke-dasharray:none" />
   <!-- Eau -->
-  <path d="M8.3 15c1.23 -1 2.47 -1 3.7 0s2.47 1 3.7 0" />
+  <path
+     d="M8.3 15c1.23 -1 2.47 -1 3.7 0s2.47 1 3.7 0"
+     id="path3"
+     style="stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:0" />
 </svg>

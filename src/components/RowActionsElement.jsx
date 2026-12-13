@@ -17,9 +17,11 @@
  */
 
 import "../css/row.css";
+import { useContext } from "react";
 import rowDownIcon from "../assets/arrow-down.svg";
 import rowUpIcon from "../assets/arrow-up.svg";
 import rowDeleteIcon from "../assets/trash.svg";
+import AlertContext from "../providers/AlertContext";
 import LazyImage from "./LazyImage";
 
 function RowActionsElement({
@@ -31,7 +33,11 @@ function RowActionsElement({
 	onRowMoveDown,
 	isFirstRow,
 	isLastRow,
+	rowName = "",
+	onRowRename = null,
 }) {
+	const alertContext = useContext(AlertContext);
+
 	return (
 		<div className="row_title" data-row={rowIndex}>
 			<LazyImage
@@ -72,7 +78,22 @@ function RowActionsElement({
 						onRowDelete(rowIndex);
 				}}
 			/>
-			<span>Rangée {rowPosition}</span>
+			{/*<span>Rangée {rowPosition}</span>*/}
+			<span
+				style={{ cursor: onRowRename ? "pointer" : "default" }}
+				title="Cliquer pour nommer cette rangée"
+				onClick={() => {
+					if (!onRowRename) return;
+					//alertContext.show("Erreur", "mon message");
+					const v = prompt(
+						`Nom de la rangée ${rowPosition} (vide = aucun nom) :`,
+						rowName ?? "",
+					);
+					if (v !== null) onRowRename(rowIndex, v.trim());
+				}}
+			>
+				{rowName || `Rangée ${rowPosition}`}
+			</span>
 		</div>
 	);
 }

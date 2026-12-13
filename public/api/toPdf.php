@@ -1224,7 +1224,14 @@ class TiquettesPDF extends FPDF
 
                 $this->SetTextColor(170, 170, 170);
                 $this->SetFont('Arial', '', 10);
-                $this->Cell(0, 7, str(sprintf(_("Rangée %d"), $i + 1)), 0, 0, 'L');
+
+                // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                // par Ordiris
+                // nomination des rangées
+                // $this->Cell(0, 7, str(sprintf(_("Rangée %d"), $i + 1)), 0, 0, 'L');
+                $rowName = trim((string) (($switchboard->rowNames ?? [])[$i] ?? ''));
+                $this->Cell(0, 7, str($rowName !== '' ? $rowName : sprintf(_("Rangée %d"), $i + 1)), 0, 0, 'L');
+
                 $this->Ln(7);
 
                 $x = $this->pageMargin;
@@ -1257,6 +1264,10 @@ class TiquettesPDF extends FPDF
                                 "wire" => "",
                                 "line" => "",
                                 "grp" => "",
+                                // PR 118 - https://github.com/pantaflex44/Tiquettes/pull/118
+                                // par Ordiris
+                                // 2ème icône
+                                "icon2" => null
                             ];
                         }
                     } else {

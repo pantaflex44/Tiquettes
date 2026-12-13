@@ -3,8 +3,8 @@
 	"prjid": "a2fd39c4-666c-4110-812c-e77653ac9921",
 	"prjname": "Nouveau projet",
 	"prjcreated": "2026-05-02T12:46:29.401Z",
-	"prjupdated": "2026-12-10T20:52:22.938Z",
-	"prjversion": 13,
+	"prjupdated": "2026-12-12T05:32:06.493Z",
+	"prjversion": 15,
 	"projectType": "R",
 	"theme": {
 		"title": "Pictogramme et descriptif seulement",
@@ -13,7 +13,7 @@
 		"group": "Simple",
 		"data": {
 			"id": {
-				"shown": false,
+				"shown": true,
 				"position": "top",
 				"fullHeight": false,
 				"lineCount": 1,
@@ -84,7 +84,9 @@
 				"half": "none",
 				"kcOrder": "after",
 				"vref": "230V",
-				"srcId": ""
+				"srcId": "",
+				"icon2": "swb_ecl_rgb.svg",
+				"associateId": ""
 			},
 			{
 				"id": "Q2",
@@ -432,7 +434,9 @@
 				"half": "none",
 				"kcOrder": "after",
 				"vref": "230V",
-				"srcId": ""
+				"srcId": "",
+				"associateId": "",
+				"icon2": null
 			}
 		],
 		[
@@ -3118,6 +3122,7 @@
 		"Eoliennes",
 		"Groupe électrogène"
 	],
+	"autoAddRps": true,
 	"withGroundLine": false,
 	"schemaMonitor": false,
 	"switchboardMonitor": false,
@@ -3144,7 +3149,7 @@
 		"firstPage": false,
 		"labels": true,
 		"summary": false,
-		"schema": true,
+		"schema": false,
 		"modulelist": false,
 		"freeModules": false,
 		"pdfOptions": {
@@ -3200,6 +3205,5 @@
 	"firstPageSiret": null,
 	"firstPagePostalAddress": null,
 	"firstPageContacts": null,
-	"firstPagePhones": null,
-	"autoAddRps": true
+	"firstPagePhones": null
 }

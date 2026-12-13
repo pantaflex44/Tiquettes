@@ -60,6 +60,8 @@ function Row({
 	rowDeleteAllowed = null,
 	printFreeModuleAllowed = null,
 	hasClipboard = false,
+	rowName = "",
+	onRowRename = null,
 }) {
 	return (
 		<div
@@ -85,6 +87,8 @@ function Row({
 				rowDeleteAllowed={rowDeleteAllowed}
 				isLastRow={isLastRow}
 				isFirstRow={isFirstRow}
+				rowName={rowName}
+				onRowRename={onRowRename}
 			/>
 
 			<div className="row" style={style}>

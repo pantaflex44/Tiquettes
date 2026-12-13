@@ -34,6 +34,7 @@ export default function Popup({
 	style = {},
 	popupStyle = {},
 	className = null,
+	popupClassName = null,
 	width = 440,
 	maxHeight = "95vh",
 	noPadding = false,
@@ -42,6 +43,7 @@ export default function Popup({
 	showOkButton = true,
 	showPrevButton = false,
 	showNextButton = false,
+	showTitleBox = true,
 	buttonsDisabled = false,
 	okButtonDisabled = false,
 	cancelButtonDisabled = false,
@@ -137,7 +139,7 @@ export default function Popup({
 			className={`popup-overflow ${withOverflow ? "" : "transparent"}`.trim()}
 		>
 			<div
-				className={`popup ${loading ? "loading" : ""}`.trim()}
+				className={`popup ${loading ? "loading" : ""} ${popupClassName ?? ""}`.trim()}
 				tabIndex={0}
 				style={{
 					...popupStyle,
@@ -146,28 +148,30 @@ export default function Popup({
 					maxHeight: `${maxHeight}`,
 				}}
 			>
-				<div
-					className="popup_title-box"
-					style={{
-						position: "sticky",
-						top: 0,
-						background: "#FFF",
-						paddingBottom: "0.1rem",
-						marginBottom: noPadding ? 0 : "1rem",
-					}}
-				>
-					<div className="popup_title">{title}</div>
-					{buttons.close && (
-						<div className="popup_cancel" onClick={onCancel}>
-							<LazyImage
-								src={cancelIcon}
-								alt="Annuler"
-								width={24}
-								height={24}
-							/>
-						</div>
-					)}
-				</div>
+				{showTitleBox && (
+					<div
+						className="popup_title-box"
+						style={{
+							position: "sticky",
+							top: 0,
+							background: "#FFF",
+							paddingBottom: "0.1rem",
+							marginBottom: noPadding ? 0 : "1rem",
+						}}
+					>
+						<div className="popup_title">{title}</div>
+						{buttons.close && (
+							<div className="popup_cancel" onClick={onCancel}>
+								<LazyImage
+									src={cancelIcon}
+									alt="Annuler"
+									width={24}
+									height={24}
+								/>
+							</div>
+						)}
+					</div>
+				)}
 
 				<div
 					className={`popup_content ${className}`}

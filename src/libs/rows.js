@@ -21,6 +21,17 @@ import * as modules from "./modules";
 import * as projects from "./projects";
 
 /**
+ * Retourne le nom de la rangée en fonction de sa position
+ * @param {int} count Nombre de rangées à retourner
+ * @returns Le nom de la rangée
+ */
+export const rowNamesFor = (swb, count) => {
+	const names = [...(swb.rowNames ?? [])];
+	while (names.length < count) names.push("");
+	return names.slice(0, count);
+};
+
+/**
  * Retourne s'il est possible d'ajouter une rangée
  * @param {object} swb Données du projet
  * @returns True, il est possible d'ajouter une rangée, sinon, False
@@ -42,7 +53,22 @@ export const add = (swb, rowIndex) => {
 	const newRow = projects.createNewRows(swb.stepsPerRows, 1);
 	rows.splice(rowIndex, 0, ...newRow);
 
-	return modules.autoCorrect({ ...swb, rows });
+	const rowNames = rowNamesFor(swb, rows.length - 1);
+	rowNames.splice(rowIndex, 0, "");
+
+	return modules.autoCorrect({ ...swb, rows, rowNames });
+};
+
+/**
+ * Renomme une rangée
+ * @param {int} rowIndex Index de la rangée
+ * @param {string} name Nom de la rangée
+ */
+export const rename = (swb, rowIndex, name) => {
+	const names = [...(swb.rowNames ?? [])];
+	while (names.length < swb.rows.length) names.push("");
+	names[rowIndex] = name;
+	return { ...swb, rowNames: names.slice(0, swb.rows.length) };
 };
 
 /**
@@ -62,9 +88,10 @@ export const removeAllowed = (swb) => {
  */
 export const remove = (swb, rowIndex) => {
 	const rows = swb.rows;
+	const rowNames = rowNamesFor(swb, rows.length);
 	rows.splice(rowIndex, 1);
 
-	return modules.autoCorrect({ ...swb, rows });
+	return modules.autoCorrect({ ...swb, rows, rowNames });
 };
 
 /**
@@ -90,5 +117,10 @@ export const switchAction = (swb, rowIndex, toRowIndex) => {
 	rows[rowIndex] = rows[toRowIndex];
 	rows[toRowIndex] = r;
 
-	return modules.autoCorrect({ ...swb, rows });
+	const rowNames = rowNamesFor(swb, rows.length);
+	const n = rowNames[rowIndex];
+	rowNames[rowIndex] = rowNames[toRowIndex];
+	rowNames[toRowIndex] = n;
+
+	return modules.autoCorrect({ ...swb, rows, rowNames });
 };

@@ -143,6 +143,7 @@ export const defaultModule = {
 	span: 1,
 	half: "none",
 	associateId: "",
+	icon2: null, // pictogramme secondaire (facultatif)
 };
 
 /**
@@ -484,6 +485,9 @@ export const load = (data) => {
 			if (!nm.kcOrder) nm = { ...nm, kcOrder: "after" };
 			if (!nm.vref) nm = { ...nm, vref: VITE_VREF_230V };
 			if (!nm.srcId) nm = { ...nm, srcId: "" };
+
+			// <=2.2.9.3 : second pictogram (icon2)
+			if (!nm.icon2) nm = { ...nm, icon2: null };
 
 			return nm;
 		});

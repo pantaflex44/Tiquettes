@@ -373,7 +373,7 @@ export default function Editor({
 						<div
 							key={i}
 							className="popup_row"
-							style={{ "--left_column_size": "120px" }}
+							style={{ "--left_column_size": "140px" }}
 						>
 							<div>&nbsp;</div>
 							<div className="popup_error">{error}</div>
@@ -384,7 +384,7 @@ export default function Editor({
 						<>
 							<div
 								className="popup_row"
-								style={{ "--left_column_size": "120px" }}
+								style={{ "--left_column_size": "140px" }}
 							>
 								<label htmlFor={`editor_func_${ed.currentModule.id.trim()}`}>
 									Fonction
@@ -422,7 +422,7 @@ export default function Editor({
 							</div>
 							<div
 								className="popup_row"
-								style={{ "--left_column_size": "120px" }}
+								style={{ "--left_column_size": "140px" }}
 							>
 								<label htmlFor={`editor_id_${ed.currentModule.id.trim()}`}>
 									Identifiant
@@ -497,7 +497,7 @@ export default function Editor({
 							</div>
 							<div
 								className="popup_row"
-								style={{ "--left_column_size": "120px" }}
+								style={{ "--left_column_size": "140px" }}
 							>
 								<div></div>
 								<span style={{ fontSize: "small", color: "#777" }}>
@@ -508,7 +508,7 @@ export default function Editor({
 
 							<div
 								className="popup_row"
-								style={{ "--left_column_size": "120px" }}
+								style={{ "--left_column_size": "140px" }}
 							>
 								<label htmlFor={`editor_text_${ed.currentModule.id.trim()}`}>
 									Libellé
@@ -531,14 +531,14 @@ export default function Editor({
 								className="popup_row"
 								style={{
 									alignItems: "center",
-									"--left_column_size": "120px",
+									"--left_column_size": "140px",
 									gridTemplateColumns:
 										"var(--left_column_size) calc(100% - 100px)",
 									maxWidth: "100%",
 								}}
 							>
 								<label htmlFor={`editor_grp_${ed.currentModule.id.trim()}`}>
-									Couleur
+									Groupe
 								</label>
 								<div
 									className="popup_row-flex"
@@ -571,7 +571,7 @@ export default function Editor({
 								className="popup_row"
 								style={{
 									alignItems: "center",
-									"--left_column_size": "120px",
+									"--left_column_size": "140px",
 									borderTop: "1px solid lightgray",
 									paddingTop: "1em",
 								}}
@@ -579,64 +579,97 @@ export default function Editor({
 								<label htmlFor={`editor_icon_${ed.currentModule.id.trim()}`}>
 									Pictogramme
 								</label>
+								<div
+									className="popup_row-flex"
+									style={{ alignItems: "center" }}
+								>
+									<Suspense
+										fallback={<div style={{ lineHeight: "40px" }}>...</div>}
+									>
+										<IconSelector
+											id={`editor_icon_${ed.currentModule.id.trim()}`}
+											value={ed.currentModule.icon}
+											onChange={(selectedIcon, selected) => {
+												if (
+													!ed.currentModule.icon ||
+													(selectedIcon &&
+														ed.currentModule.icon !== selectedIcon)
+												) {
+													onUpdateModuleEditor({
+														icon: selectedIcon,
+														coef: selected?.coef ?? 0.5,
+													});
+
+													if (selected?.func && ed.currentModule.func === "") {
+														onUpdateModuleEditor({ func: selected?.func });
+													}
+
+													if (selected?.crb && ed.currentModule.crb === "")
+														onUpdateModuleEditor({ crb: selected?.crb });
+
+													if (
+														selected?.current &&
+														ed.currentModule.current === ""
+													)
+														onUpdateModuleEditor({
+															current: selected?.current,
+														});
+
+													if (selected?.wire && ed.currentModule.wire === "") {
+														let w = 0;
+														if (ed.currentModule.current !== "") {
+															const c = parseInt(
+																(ed.currentModule.current ?? "").replace(
+																	/\D/g,
+																	"",
+																),
+																10,
+															);
+															w = rulesCurrentWires[c] ?? 0;
+														}
+														onUpdateModuleEditor({
+															wire: w > 0 ? `${w}` : selected?.wire,
+														});
+													}
+
+													if (selected?.modtype && !isCustomFunction)
+														onUpdateModuleEditor({
+															modtype: selected?.modtype,
+														});
+												}
+												if (!selected || !selectedIcon) {
+													onUpdateModuleEditor({ icon: null, modtype: "" });
+												}
+											}}
+											autoFocus={ed?.focusedInputName === "icon"}
+										/>
+									</Suspense>
+								</div>
+							</div>
+							<div
+								className="popup_row"
+								style={{
+									alignItems: "center",
+									"--left_column_size": "140px",
+								}}
+							>
+								<label
+									htmlFor={`editor_icon2_${ed.currentModule.id.trim()}`}
+									title="Pictogramme affiché à côté du premier (facultatif)"
+								>
+									Second pictogramme
+								</label>
 								<Suspense
 									fallback={<div style={{ lineHeight: "40px" }}>...</div>}
 								>
 									<IconSelector
-										id={`editor_icon_${ed.currentModule.id.trim()}`}
-										value={ed.currentModule.icon}
-										onChange={(selectedIcon, selected) => {
-											if (
-												!ed.currentModule.icon ||
-												(selectedIcon && ed.currentModule.icon !== selectedIcon)
-											) {
-												onUpdateModuleEditor({
-													icon: selectedIcon,
-													coef: selected?.coef ?? 0.5,
-												});
-
-												if (selected?.func && ed.currentModule.func === "") {
-													onUpdateModuleEditor({ func: selected?.func });
-												}
-
-												if (selected?.crb && ed.currentModule.crb === "")
-													onUpdateModuleEditor({ crb: selected?.crb });
-
-												if (
-													selected?.current &&
-													ed.currentModule.current === ""
-												)
-													onUpdateModuleEditor({
-														current: selected?.current,
-													});
-
-												if (selected?.wire && ed.currentModule.wire === "") {
-													let w = 0;
-													if (ed.currentModule.current !== "") {
-														const c = parseInt(
-															(ed.currentModule.current ?? "").replace(
-																/\D/g,
-																"",
-															),
-															10,
-														);
-														w = rulesCurrentWires[c] ?? 0;
-													}
-													onUpdateModuleEditor({
-														wire: w > 0 ? `${w}` : selected?.wire,
-													});
-												}
-
-												if (selected?.modtype && !isCustomFunction)
-													onUpdateModuleEditor({
-														modtype: selected?.modtype,
-													});
-											}
-											if (!selected || !selectedIcon) {
-												onUpdateModuleEditor({ icon: null, modtype: "" });
-											}
+										id={`editor_icon2_${ed.currentModule.id.trim()}`}
+										value={ed.currentModule.icon2 ?? null}
+										onChange={(selectedIcon) => {
+											const v = selectedIcon || null;
+											if ((ed.currentModule.icon2 ?? null) !== v)
+												onUpdateModuleEditor({ icon2: v });
 										}}
-										autoFocus={ed?.focusedInputName === "icon"}
 									/>
 								</Suspense>
 							</div>
@@ -644,7 +677,7 @@ export default function Editor({
 							<div
 								className="popup_row"
 								style={{
-									"--left_column_size": "120px",
+									"--left_column_size": "140px",
 									borderBottom: "1px solid lightgray",
 									paddingBottom: "1em",
 								}}
@@ -675,7 +708,7 @@ export default function Editor({
 
 							<div
 								className="popup_row"
-								style={{ "--left_column_size": "120px" }}
+								style={{ "--left_column_size": "140px" }}
 							>
 								<label htmlFor={`editor_desc_${ed.currentModule.id.trim()}`}>
 									Annotations
@@ -691,7 +724,7 @@ export default function Editor({
 									onChange={(e) =>
 										onUpdateModuleEditor({ desc: e.target.value })
 									}
-									rows={5}
+									rows={4}
 									autoFocus={ed?.focusedInputName === "desc"}
 									onFocus={() => setNoEnterKeyPressAllowed(true)}
 									onBlur={() => setNoEnterKeyPressAllowed(false)}
@@ -760,7 +793,7 @@ export default function Editor({
 								<>
 									<div
 										className="popup_row"
-										style={{ "--left_column_size": "120px" }}
+										style={{ "--left_column_size": "140px" }}
 									>
 										<label
 											htmlFor={`editor_schparent_${ed.currentModule.id.trim()}`}
@@ -794,7 +827,7 @@ export default function Editor({
 									<div
 										className="popup_row"
 										style={{
-											"--left_column_size": "120px",
+											"--left_column_size": "140px",
 											borderBottom:
 												schemaFunctions[ed.currentModule.func]
 													?.supportContacts === true
@@ -815,7 +848,7 @@ export default function Editor({
 									</div>
 									<div
 										className="popup_row"
-										style={{ "--left_column_size": "120px" }}
+										style={{ "--left_column_size": "140px" }}
 									>
 										<label
 											htmlFor={`editor_func_${ed.currentModule.id.trim()}`}
@@ -843,7 +876,7 @@ export default function Editor({
 									<div
 										className="popup_row"
 										style={{
-											"--left_column_size": "120px",
+											"--left_column_size": "140px",
 											alignItems: "center",
 										}}
 									>
@@ -884,7 +917,7 @@ export default function Editor({
 							).length > 0 && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label htmlFor={`editor_crb_${ed.currentModule.id.trim()}`}>
 										Accouplé à
@@ -904,7 +937,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasCrb && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label htmlFor={`editor_crb_${ed.currentModule.id.trim()}`}>
 										Courbe
@@ -920,7 +953,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasCurrent && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label
 										htmlFor={`editor_current_${ed.currentModule.id.trim()}`}
@@ -940,7 +973,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasType && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label htmlFor={`editor_type_${ed.currentModule.id.trim()}`}>
 										Type
@@ -956,7 +989,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasType && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label
 										htmlFor={`editor_sensibility_${ed.currentModule.id.trim()}`}
@@ -981,7 +1014,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasNONCChoice && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label
 										htmlFor={`editor_current_${ed.currentModule.id.trim()}`}
@@ -1001,7 +1034,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasWire && (
 								<div
 									className="popup_row"
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label htmlFor={`editor_wire_${ed.currentModule.id.trim()}`}>
 										Section
@@ -1022,7 +1055,7 @@ export default function Editor({
 							{schemaFunctions[ed.currentModule.func]?.hasPole && (
 								<div
 									className={`popup_row ${hasLine ? "three" : ""}`.trim()}
-									style={{ "--left_column_size": "120px" }}
+									style={{ "--left_column_size": "140px" }}
 								>
 									<label htmlFor={`editor_pole_${ed.currentModule.id.trim()}`}>
 										Pôles
