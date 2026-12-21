@@ -2934,6 +2934,10 @@ function App() {
 						setNewProjectPopup(true);
 						setWelcome(false);
 					}}
+					onNewQuickProject={() => {
+						resetProject();
+						setWelcome(false);
+					}}
 					onImportProject={() => {
 						importProjectChooseFile();
 						setWelcome(false);

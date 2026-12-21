@@ -35,7 +35,7 @@
 	],
 	"changelog": {
 		"2.3.0": {
-			"date": "2026-12-20",
+			"date": "2026-12-21",
 			"actions": {
 				"patches": [
 					{
@@ -74,6 +74,13 @@
 					}
 				],
 				"updates": [
+					{
+						"text": "Modification de la boite de dialogue 'Nouveau projet' pour ajouter un bouton création rapide sans assistant.",
+						"from": {
+							"name": "Issue #87",
+							"link": "https://github.com/pantaflex44/Tiquettes/issues/87"
+						}
+					},
 					{
 						"text": "Modification de la documentation."
 					},

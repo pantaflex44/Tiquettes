@@ -1,6 +1,6 @@
 # ChangeLog
 
-## [2.3.0] - 2026-12-20
+## [2.3.0] - 2026-12-21
 
 ### Corrections
 
@@ -13,6 +13,7 @@
 
 ### Modifications
 
+- [[Issue #87](https://github.com/pantaflex44/Tiquettes/issues/87)] Modification de la boite de dialogue 'Nouveau projet' pour ajouter un bouton création rapide sans assistant.
 - Modification de la documentation.
 - Modification des boites de dialogues de type alert, confirm et prompt.
 - Modification globale de l'interface utilisateur pour améliorer l'expérience utilisateur et l'ergonomie de l'application.

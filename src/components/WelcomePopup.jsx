@@ -21,6 +21,7 @@ import "../css/welcomePopup.css";
 import * as pkg from "../../package.json" with { type: "json" };
 
 import projectIcon from "../assets/project.svg";
+import quickProjectIcon from "../assets/quickproject.svg";
 import importIcon from "../assets/upload.svg";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
@@ -28,6 +29,7 @@ import Popup from "./Popup.jsx";
 export default function WelcomePopup({
 	onCancel,
 	onNewProject,
+	onNewQuickProject,
 	onImportProject,
 }) {
 	return (
@@ -40,17 +42,38 @@ export default function WelcomePopup({
 			<ul className="bigList">
 				<li
 					onClick={() => {
+						onNewQuickProject();
+					}}
+				>
+					<LazyImage
+						src={quickProjectIcon}
+						width={64}
+						height={64}
+						alt="Nouveau projet rapide"
+					/>
+					<div className="bigList-content">
+						<div className="bigList-content_title">Nouveau projet rapide</div>
+						<div className="bigList-content_description">
+							Démarrez rapidement un nouveau projet avec les configurations par
+							défaut.
+						</div>
+					</div>
+				</li>
+				<li
+					onClick={() => {
 						onNewProject();
 					}}
 				>
 					<LazyImage
 						src={projectIcon}
-						width={48}
-						height={48}
-						alt="Nouveau projet"
+						width={64}
+						height={64}
+						alt="Assistant de création d'un nouveau projet"
 					/>
 					<div className="bigList-content">
-						<div className="bigList-content_title">Nouveau projet libre</div>
+						<div className="bigList-content_title">
+							Assistant nouveau projet
+						</div>
 						<div className="bigList-content_description">
 							Démarrez librement votre nouveau projet. C&#39;est à vous de
 							renseigner toutes les informations requises.
@@ -64,8 +87,8 @@ export default function WelcomePopup({
 				>
 					<LazyImage
 						src={importIcon}
-						width={48}
-						height={48}
+						width={64}
+						height={64}
 						alt="Importer un projet"
 					/>
 					<div className="bigList-content">
