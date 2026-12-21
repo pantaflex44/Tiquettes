@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 
 import "../css/sourcesPopup.css";
 
@@ -24,6 +24,7 @@ import editIcon from "../assets/edit.svg";
 import plusIcon from "../assets/plus.svg";
 import trashIcon from "../assets/trash.svg";
 import useDropdownToolbarMenuPlacing from "../hooks/useDropdownToolbarMenuPlacing.jsx";
+import ConfirmContext from "../providers/ConfirmContext.jsx";
 import schemaSources from "../schema_sources.json" with { type: "json" };
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
@@ -36,43 +37,10 @@ export default function SourcesPopup({
 	onCancel,
 	onDelete = null,
 }) {
-	/*const listRef = useRef();
-
-	const [sources, setSources] = useState(
-		[
-			...(switchboard.sources ??
-				VITE_SOURCES.split("|")
-					.map((v) => v.trim())
-					.filter((v) => v !== "")),
-		].sort((a, b) => a.localeCompare(b)),
-	);
-	const [current, setCurrent] = useState([]);
-	const [edit, setEdit] = useState([]);
-	const isNew = useMemo(() => {
-		const results = sources.filter((s) => s === edit);
-		return edit === "" || (edit !== "" && results.length === 0);
-	}, [sources, edit]);
-	
-	const countFromSource = (srcId) => {
-		const l = switchboard.rows
-			.map((r) => r.map((m) => m.srcId === srcId).filter((m) => m !== false))
-			.filter((r) => r.length > 0).length;
-		return l;
-	};*/
-
-	/*const ensureVisible = (srcId) => {
-		setTimeout(() => {
-			Array.from(listRef.current.options).forEach((o) => {
-				console.log(o.value, srcId);
-				if (o.value === srcId) {
-					o.scrollIntoView();
-				}
-			});
-		}, 500);
-	};*/
-
 	const navRef = useRef();
 	const newMenuRef = useRef();
+
+	const confirmContext = useContext(ConfirmContext);
 
 	const newDropdownMenuPlacement = useDropdownToolbarMenuPlacing(
 		navRef,
@@ -128,13 +96,24 @@ export default function SourcesPopup({
 	};
 
 	const remove = (sourceIds) => {
-		if (
-			confirm(
+		if (Array.isArray(sourceIds) && sourceIds.length > 0) {
+			confirmContext.show(
+				"Important",
 				"Êtes-vous certain de vouloir supprimer les sources sélectionnées?",
-			)
-		) {
-			setSources((old) => old.filter((o) => !sourceIds.includes(o.id)));
-			if (onDelete) onDelete(sourceIds);
+				[
+					{ text: "Non", callback: null, highlight: true },
+					{
+						text: "Oui",
+						callback: () => {
+							setSources((old) => old.filter((o) => !sourceIds.includes(o.id)));
+							setSelected([]);
+							if (onDelete) onDelete(sourceIds);
+						},
+					},
+				],
+				false,
+				false,
+			);
 		}
 	};
 

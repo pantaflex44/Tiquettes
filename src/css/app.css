@@ -1014,6 +1014,7 @@ option[disabled] {
 	height: 34px;
 	min-height: 34px;
 	max-height: 34px;
+	max-width: 100%;
 }
 
 .tabPageBandSeparator {
@@ -1077,6 +1078,13 @@ option[disabled] {
 .tabPageBandCol > input[type="checkbox"]:checked + label > img {
 	filter: invert(94%) sepia(100%) saturate(22%) hue-rotate(48deg)
 		brightness(107%) contrast(106%);
+}
+
+.tabPageBandCol > select {
+	flex: 1;
+	overflow-x: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }
 
 .contentEditable {

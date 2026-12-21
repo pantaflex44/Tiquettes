@@ -21,7 +21,8 @@ import { useContext } from "react";
 import rowDownIcon from "../assets/arrow-down.svg";
 import rowUpIcon from "../assets/arrow-up.svg";
 import rowDeleteIcon from "../assets/trash.svg";
-import AlertContext from "../providers/AlertContext";
+import ConfirmContext from "../providers/ConfirmContext";
+import PromptContext from "../providers/PromptContext";
 import LazyImage from "./LazyImage";
 
 function RowActionsElement({
@@ -36,7 +37,8 @@ function RowActionsElement({
 	rowName = "",
 	onRowRename = null,
 }) {
-	const alertContext = useContext(AlertContext);
+	const confirmContext = useContext(ConfirmContext);
+	const promptContext = useContext(PromptContext);
 
 	return (
 		<div className="row_title" data-row={rowIndex}>
@@ -70,26 +72,42 @@ function RowActionsElement({
 				alt="Supprimer cette rangée"
 				title="Supprimer cette rangée"
 				onClick={() => {
-					if (
-						confirm(
-							`Supprimer la rangée ${rowPosition} et tout ce qu'elle contient?`,
-						)
-					)
-						onRowDelete(rowIndex);
+					confirmContext.show(
+						"Important",
+						`Voulez-vous supprimer la rangée ${rowPosition} et tout ce qu'elle contient?`,
+						[
+							{ text: "Non", callback: null, highlight: true },
+							{ text: "Oui", callback: () => onRowDelete(rowIndex) },
+						],
+						false,
+						true,
+					);
 				}}
 			/>
-			{/*<span>Rangée {rowPosition}</span>*/}
 			<span
 				style={{ cursor: onRowRename ? "pointer" : "default" }}
 				title="Cliquer pour nommer cette rangée"
 				onClick={() => {
 					if (!onRowRename) return;
-					//alertContext.show("Erreur", "mon message");
-					const v = prompt(
+
+					promptContext.show(
+						"Action sur la rangée",
 						`Nom de la rangée ${rowPosition} (vide = aucun nom) :`,
+						[
+							{ text: "Non", callback: null, highlight: true },
+							{
+								text: "Oui",
+								callback: () => {
+									const value = promptContext.getValue();
+									if (typeof value === "string")
+										onRowRename(rowIndex, value.trim());
+								},
+							},
+						],
+						false,
+						false,
 						rowName ?? "",
 					);
-					if (v !== null) onRowRename(rowIndex, v.trim());
 				}}
 			>
 				{rowName || `Rangée ${rowPosition}`}

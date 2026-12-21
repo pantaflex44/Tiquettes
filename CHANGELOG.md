@@ -1,9 +1,10 @@
 # ChangeLog
 
-## [2.2.9.3] - 2026-11-16
+## [2.3.0] - 2026-12-20
 
 ### Corrections
 
+- Améliorations graphiques sur mobiles et tablettes.
 - Modification du coefficient de la règle de calcul de l'aval dans le cas d'un projet tertiaire et correction d'un bug dans la définition d'un répartiteur auto après remarques de Marc K.
 - [[PR #115](https://github.com/pantaflex44/Tiquettes/pull/115)] Correctif dans la gestion du copier/coller des  modules. Un bug, soit, empêchait le collage dans le dernier module disponible, soir permettait de coller un module plus loin que la place disponible!
 - [[Issue #116](https://github.com/pantaflex44/Tiquettes/issues/116)] Correction du bug empêchant la saisie multiligne des adresses postales dans les données utilisateurs.
@@ -20,7 +21,7 @@
 
 - [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Intégration d'un 2ème pictogramme facultatif à coté du 1er.
 - [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Possibilité de nommer ses rangées en cliquant dessus.
-- [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Ajout de nouveaux pictogrammes.
+- [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Ajout de nouveaux pictogrammes: chauffe-eau instantané, hotte (cheminée), délesteur, CET, sous-comptage, prise extérieure, arrosage, batterie de stockage, box internet, visiophone, ascenseur, vitrine, chambre froide, clôture électrique, groupe électrogène, antenne satellite, bobine de contacteur 2A ; lave-linge et sèche-linge redessinés
 - Ajout du pictogramme 'Fil pilote' suite à la demande d'Eric M.
 - Ajout des modules 'Bobine MN' et 'Bobine MX'.
 

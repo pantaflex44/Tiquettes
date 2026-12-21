@@ -44,7 +44,7 @@ body:has(.popup-overflow) {
 	transform: translate(-50%, -50%);
 	width: 440px;
 	max-width: 99%;
-	max-height: 97dvh;
+	max-height: 97svh;
 	overflow-y: auto;
 	background: linear-gradient(to bottom, white, #f0f0f0);
 	border-radius: 7px;
@@ -149,6 +149,7 @@ body:has(.popup-overflow) {
 	justify-content: end;
 	align-items: center;
 	gap: 0.5em;
+	width: 100%;
 }
 
 .popup_buttons_box .additional_buttons_text {
@@ -335,6 +336,7 @@ body:has(.popup-overflow) {
 	margin-inline: 1.5rem;
 	overflow-x: hidden;
 	overflow-y: hidden;
+	line-height: 1.3;
 }
 
 .popup_loading_box {

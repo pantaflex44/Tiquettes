@@ -21,42 +21,60 @@ import Popup from "../components/Popup";
 import AlertContext from "./AlertContext";
 
 export default function AlertProvider({ children }) {
-	const [details, setDetails] = useState("");
-	const [visible, setVisible] = useState(false);
+	const [opened, setOpened] = useState(false);
+	const [details, setDetails] = useState(null);
 
-	const show = (newTitle, newMessage) => {
-		const m = newMessage.trim();
+	const show = (title, message, important = false, withOverflow = true) => {
+		setOpened(false);
+
+		const m = message.trim();
 		if (m === "") {
-			setVisible(false);
+			setDetails(null);
 			return;
 		}
-		setDetails({ title: newTitle ? newTitle.trim() : undefined, message: m });
-		setVisible(true);
+
+		setDetails({
+			important: important === true,
+			title: title ? title.trim() : null,
+			message: m,
+			withOverflow: withOverflow === true,
+		});
+
+		setOpened(true);
 	};
 
 	return (
-		<AlertContext.Provider value={{ isVisible: visible, show }}>
+		<AlertContext.Provider
+			value={{
+				show,
+				opened,
+			}}
+		>
 			{children}
-			{visible && (
+			{opened && (
 				<Popup
 					popupClassName={"alert"}
 					style={{
-						marginTop: details.title !== undefined ? null : "2rem",
-						marginBottom: details.title !== undefined ? null : "2rem",
+						marginTop: !details?.title ? null : "2rem",
+						marginBottom: !details?.title ? null : "2rem",
 					}}
 					title={details?.title ?? ""}
 					showOkButton={true}
 					onOk={() => {
-						setVisible(false);
+						setOpened(false);
+						setDetails(null);
 					}}
 					showCloseButton={true}
 					showCancelButton={false}
 					onCancel={() => {
-						setVisible(false);
+						setOpened(false);
+						setDetails(null);
 					}}
-					showTitleBox={details.title !== undefined}
+					showTitleBox={details?.title}
+					important={details?.important ?? false}
+					withOverflow={details?.withOverflow ?? true}
 				>
-					{details.message}
+					{details?.message ?? ""}
 				</Popup>
 			)}
 		</AlertContext.Provider>

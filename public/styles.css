@@ -872,7 +872,7 @@ input[type="range"]:focus {
 	--icon-size: 28px;
 	--icon-mini-size: 24px;
 	position: fixed;
-	bottom: 5%;
+	bottom: 3%;
 	right: 3%;
 	width: var(--icon-container-size);
 	height: var(--icon-container-size);
@@ -881,7 +881,7 @@ input[type="range"]:focus {
 	box-shadow:
 		rgba(0, 0, 0, 0.16) 0px 3px 6px,
 		rgba(0, 0, 0, 0.23) 0px 3px 6px;
-	z-index: 99999;
+	z-index: 1000;
 	display: flex;
 	flex-direction: column;
 	transition: all 200ms ease;

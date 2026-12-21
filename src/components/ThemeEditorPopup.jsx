@@ -33,6 +33,7 @@ import VerticalRule from "./VerticalRule.jsx";
 import "../css/themeEditorPopup.css";
 import { VITE_HEIGHT_MIN } from "../libs/config.js";
 import AlertContext from "../providers/AlertContext.jsx";
+import ConfirmContext from "../providers/ConfirmContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 
 export default function ThemeEditorPopup({
@@ -120,6 +121,7 @@ export default function ThemeEditorPopup({
 	const importRef = useRef();
 
 	const alertContext = useContext(AlertContext);
+	const confirmContext = useContext(ConfirmContext);
 
 	const setPosition = (actualId, actualPosition, newId, newPosition) => {
 		setEditedTheme((old) => ({
@@ -366,6 +368,7 @@ export default function ThemeEditorPopup({
 											console.error(err);
 											//alert("Impossible d'importer ce thème.");
 											alertContext.show(
+												"alert",
 												"Erreur",
 												"Impossible d'importer ce thème.",
 											);
@@ -376,7 +379,11 @@ export default function ThemeEditorPopup({
 								} else {
 									importRef.current.value = null;
 									//alert("Aucun thème à importer.");
-									alertContext.show("Erreur", "Aucun thème à importer.");
+									alertContext.show(
+										"alert",
+										"Erreur",
+										"Aucun thème à importer.",
+									);
 								}
 							};
 							el.click();
@@ -428,7 +435,11 @@ export default function ThemeEditorPopup({
 						} catch (err) {
 							console.error(err);
 							//alert("Impossible d'exporter ce thème.");
-							alertContext.show("Erreur", "Impossible d'exporter ce thème.");
+							alertContext.show(
+								"alert",
+								"Erreur",
+								"Impossible d'exporter ce thème.",
+							);
 						}
 					},
 				},
@@ -449,17 +460,24 @@ export default function ThemeEditorPopup({
 								width={18}
 								height={18}
 							/>
-							<span className={"additional_buttons_text"}>
-								Thème par défaut
-							</span>
+							<span className={"additional_buttons_text"}>Thème initial</span>
 						</div>
 					),
-					title: "Thème par défaut",
+					title: "Revenir au thème initial",
 					callback: () => {
-						if (
-							confirm("Êtes-vous certain de vouloir annuler vos modifications?")
-						)
-							setEditedTheme({ ...initialTheme });
+						confirmContext.show(
+							"Important",
+							"Êtes-vous certain de vouloir annuler vos modifications?",
+							[
+								{ text: "Non", callback: null, highlight: true },
+								{
+									text: "Oui",
+									callback: () => setEditedTheme({ ...initialTheme }),
+								},
+							],
+							false,
+							false,
+						);
 					},
 				},
 			]}

@@ -35,6 +35,7 @@ export default function Popup({
 	popupStyle = {},
 	className = null,
 	popupClassName = null,
+	important = false,
 	width = 440,
 	maxHeight = "95vh",
 	noPadding = false,
@@ -52,6 +53,7 @@ export default function Popup({
 	loading = false,
 	withOverflow = true,
 	additionalButtons = [],
+	additionalButtonsPosition = "start",
 	onCancel = null,
 	onOk = null,
 	onPrev = null,
@@ -159,7 +161,12 @@ export default function Popup({
 							marginBottom: noPadding ? 0 : "1rem",
 						}}
 					>
-						<div className="popup_title">{title}</div>
+						<div
+							className="popup_title"
+							style={{ color: important ? "red" : null }}
+						>
+							{title}
+						</div>
 						{buttons.close && (
 							<div className="popup_cancel" onClick={onCancel}>
 								<LazyImage
@@ -200,7 +207,10 @@ export default function Popup({
 					className="popup_buttons"
 					style={{ marginTop: noPadding ? 0 : "1rem" }}
 				>
-					<div className="popup_buttons_box">
+					<div
+						className="popup_buttons_box "
+						style={{ justifyContent: additionalButtonsPosition }}
+					>
 						{Array.isArray(additionalButtons) &&
 							additionalButtons.map((b, i) => {
 								if (!b.text || !b.callback) return null;
@@ -215,7 +225,12 @@ export default function Popup({
 								}
 
 								return (
-									<button key={i} {...p} onClick={callback} title={b.title}>
+									<button
+										key={i}
+										{...p}
+										onClick={() => callback()}
+										title={b.title}
+									>
 										{text}
 									</button>
 								);

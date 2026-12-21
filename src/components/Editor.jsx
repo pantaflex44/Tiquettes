@@ -280,9 +280,8 @@ export default function Editor({
 	const [fidc, setFidc] = useState(false);
 
 	const deleteModule = () => {
-		if (onHandleModuleClear(ed.rowIndex, ed.moduleIndex, ed.currentModule)) {
-			onSetEditor(null);
-		}
+		onHandleModuleClear(ed.rowIndex, ed.moduleIndex, ed.currentModule);
+		onSetEditor(null);
 	};
 
 	//useKeyPress("Delete", deleteModule, true);

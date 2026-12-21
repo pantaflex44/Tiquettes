@@ -88,6 +88,7 @@ import * as sources from "./libs/sources.js";
 import * as stats from "./libs/stats.js";
 import * as themes from "./libs/themes.js";
 import AlertContext from "./providers/AlertContext.jsx";
+import ConfirmContext from "./providers/ConfirmContext.jsx";
 import schemaFunctions from "./schema_functions.json" with { type: "json" };
 import themesList from "./themes.json" with { type: "json" };
 
@@ -116,6 +117,7 @@ function App() {
 	);
 
 	const alertContext = useContext(AlertContext);
+	const confirmContext = useContext(ConfirmContext);
 
 	const [tab, setTab] = useState(1);
 	const [editor, setEditor] = useState(null);
@@ -262,13 +264,21 @@ function App() {
 	};
 
 	const reassignModules = () => {
-		if (
-			switchboard &&
-			confirm(
+		if (switchboard) {
+			confirmContext.show(
+				"Important",
 				"Êtes-vous certain de vouloir ré-assigner automatiquement les identifiants de l'ensemble des modules définis? Cette action est irreversible.",
-			)
-		) {
-			setSwitchboard((old) => modules.autoReassign(old));
+				[
+					{ text: "Non", callback: null },
+					{
+						text: "Oui",
+						callback: () => {
+							setSwitchboard((old) => modules.autoReassign(old));
+						},
+						highlight: true,
+					},
+				],
+			);
 		}
 	};
 
@@ -404,7 +414,7 @@ function App() {
 		} catch (_err) {
 			importRef.current.value = "";
 			//alert("Impossible d'importer ce projet.");
-			alertContext.show("Erreur", "Impossible d'importer ce projet.");
+			alertContext.show("alert", "Erreur", "Impossible d'importer ce projet.");
 
 			return false;
 		}
@@ -421,7 +431,7 @@ function App() {
 			_importProject(data);
 		} else {
 			//alert("Aucun projet à importer!");
-			alertContext.show("Erreur", "Aucun projet à importer!");
+			alertContext.show("alert", "Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -433,7 +443,7 @@ function App() {
 		} else {
 			importRef.current.value = "";
 			//alert("Aucun projet à importer!");
-			alertContext.show("Erreur", "Aucun projet à importer!");
+			alertContext.show("alert", "Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -461,6 +471,7 @@ function App() {
 				if (err?.name === "AbortError") return; // annulé : pas de nouvelle révision
 				//alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
 				alertContext.show(
+					"alert",
 					"Erreur",
 					`Impossible d'enregistrer le projet.\n${err?.message ?? err}`,
 				);
@@ -576,15 +587,8 @@ function App() {
 	};
 
 	const toPdf = (withConfirm = true, printOptionsEx = null) => {
-		const po = printOptionsEx ?? printOptions;
-
-		if (
-			!withConfirm ||
-			(withConfirm &&
-				confirm(
-					"ATTENTION: Veuillez imprimer en 'Taille réelle' ou 'Echelle 100%'. Ne pas 'ajuster à la page' dans les paramètres d'impression sous peine de déformer vos étiquettes.",
-				))
-		) {
+		const callback = () => {
+			const po = printOptionsEx ?? printOptions;
 			const printData = projects.print(switchboard, printOptionsEx);
 
 			let form = document.createElement("form");
@@ -666,6 +670,20 @@ function App() {
 				false,
 				uniqueChoices,
 				setUniqueChoices,
+			);
+		};
+
+		if (!withConfirm) {
+			callback();
+		} else {
+			confirmContext.show(
+				"ATTENTION",
+				"Veuillez imprimer en 'Taille réelle' ou 'Echelle 100%'. Ne pas 'ajuster à la page' dans les paramètres d'impression sous peine de déformer vos étiquettes.",
+				[
+					{ text: "Annuler", callback: null, highlight: true },
+					{ text: "J'ai compris", callback },
+				],
+				true,
 			);
 		}
 	};
@@ -776,7 +794,7 @@ function App() {
 			});
 		} else {
 			//alert("Aucun projet valide à imprimer!");
-			alertContext.show("Erreur", "Aucun projet valide à imprimer!");
+			alertContext.show("alert", "Erreur", "Aucun projet valide à imprimer!");
 		}
 	};
 
@@ -1071,18 +1089,29 @@ function App() {
 		moduleFocus(rowIndex + 1, moduleIndex + 1);
 	};
 
-	const handleModuleClear = (rowIndex, moduleIndex, noConfirm = false) => {
-		if (
-			noConfirm === true ||
-			confirm("Êtes-vous certain de vouloir libérer ce module?")
-		) {
+	const handleModuleClear = (
+		rowIndex,
+		moduleIndex,
+		_module,
+		noConfirm = false,
+	) => {
+		const callback = () => {
 			setSwitchboard((old) => modules.clear(old, rowIndex, moduleIndex));
 			moduleFocus(rowIndex + 1, moduleIndex + 1);
+		};
 
-			return true;
+		if (noConfirm) {
+			callback();
+		} else {
+			confirmContext.show(
+				"Important",
+				"Êtes-vous certain de vouloir libérer ce module?",
+				[
+					{ text: "Non", callback: null, highlight: true },
+					{ text: "Oui", callback },
+				],
+			);
 		}
-
-		return false;
 	};
 
 	const handleModuleEdit = (rowIndex, moduleIndex) => {
@@ -1213,6 +1242,7 @@ function App() {
 					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
 				);*/
 				alertContext.show(
+					"alert",
 					"Erreur",
 					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
 				);
@@ -2239,10 +2269,14 @@ function App() {
 					type="button"
 					className="button_group-clear_project"
 					onClick={() => {
-						if (
-							confirm("Êtes-vous certain de vouloir réinitialiser le projet?")
-						)
-							resetProject();
+						confirmContext.show(
+							"Important",
+							"Êtes-vous certain de vouloir réinitialiser le projet?",
+							[
+								{ text: "Non", callback: null, highlight: true },
+								{ text: "Oui", callback: () => resetProject() },
+							],
+						);
 					}}
 					title="Réinitialiser le projet"
 				>
@@ -2444,13 +2478,6 @@ function App() {
 								onChange={(e) => {
 									updateTheme(e.target.value);
 								}}
-								style={{
-									maxWidth: "100%",
-									width: "280px",
-									overflowX: "hidden",
-									whiteSpace: "nowrap",
-									textOverflow: "ellipsis",
-								}}
 								disabled={UIFrozen}
 							>
 								{/*Object.entries(
@@ -2505,9 +2532,7 @@ function App() {
 									);
 								})}
 							</select>
-						</div>
-						{(theme?.name ?? "").startsWith("custom") && theme?.data && (
-							<div className="tabPageBandCol">
+							{(theme?.name ?? "").startsWith("custom") && theme?.data && (
 								<button
 									id="switchboardThemeEdit"
 									type="button"
@@ -2525,8 +2550,8 @@ function App() {
 										height={22}
 									/>
 								</button>
-							</div>
-						)}
+							)}
+						</div>
 					</div>
 
 					<div className="tabPageBandGroup">

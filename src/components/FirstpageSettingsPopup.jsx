@@ -41,6 +41,7 @@ import {
 	sanitizeFileName,
 } from "../others/files.js";
 import AlertContext from "../providers/AlertContext.jsx";
+import ConfirmContext from "../providers/ConfirmContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
 
@@ -59,6 +60,7 @@ export default function FirstpageSettingsPopup({
 	const importLogoRef = useRef();
 
 	const alertContext = useContext(AlertContext);
+	const confirmContext = useContext(ConfirmContext);
 
 	const [tab, setTab] = useState(1);
 	const [zoom, setZoom] = useState(100);
@@ -128,7 +130,11 @@ export default function FirstpageSettingsPopup({
 		} catch (_err) {
 			importRef.current.value = "";
 			//alert("Impossible d'importer ces données.");
-			alertContext.show("Erreur", "Impossible d'importer ces données.");
+			alertContext.show(
+				"alert",
+				"Erreur",
+				"Impossible d'importer ces données.",
+			);
 			return false;
 		}
 	};
@@ -141,7 +147,7 @@ export default function FirstpageSettingsPopup({
 		} else {
 			importRef.current.value = "";
 			//alert("Aucunes données à importer!");
-			alertContext.show("Erreur", "Aucunes données à importer!");
+			alertContext.show("alert", "Erreur", "Aucunes données à importer!");
 		}
 	};
 
@@ -159,6 +165,7 @@ export default function FirstpageSettingsPopup({
 							".",
 					);*/
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"Votre logo ne doit pas dépasser le poids de " +
 							humanFileSize(maxFileSize) +
@@ -187,13 +194,13 @@ export default function FirstpageSettingsPopup({
 			} else {
 				importLogoRef.current.value = "";
 				//alert("Aucun logo à importer!");
-				alertContext.show("Erreur", "Aucun logo à importer!");
+				alertContext.show("alert", "Erreur", "Aucun logo à importer!");
 			}
 		} catch (err) {
 			console.log(err);
 			importLogoRef.current.value = "";
 			//alert("Impossible d'importer le logo.");
-			alertContext.show("Erreur", "Impossible d'importer le logo.");
+			alertContext.show("alert", "Erreur", "Impossible d'importer le logo.");
 			return false;
 		}
 	};
@@ -203,7 +210,7 @@ export default function FirstpageSettingsPopup({
 		const fromLogo = (options.infos.from.logo ?? "").trim();
 		if (fromLogo === "") {
 			//alert("Aucun logo à exporter!");
-			alertContext.show("Erreur", "Aucun logo à exporter!");
+			alertContext.show("alert", "Erreur", "Aucun logo à exporter!");
 			return;
 		}
 
@@ -394,7 +401,11 @@ export default function FirstpageSettingsPopup({
 			if (fromName !== "") {
 				if (!name_validation(fromName)) {
 					//alert("Nom de l'installateur incorrect.");
-					alertContext.show("Erreur", "Nom de l'installateur incorrect.");
+					alertContext.show(
+						"alert",
+						"Erreur",
+						"Nom de l'installateur incorrect.",
+					);
 					return;
 				}
 			}
@@ -419,6 +430,7 @@ export default function FirstpageSettingsPopup({
 				if (!fromSiretValidation.isSiren() && !fromSiretValidation.isSiret()) {
 					//alert("Le numéro de SIRET / SIREN est incorrect.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"Le numéro de SIRET / SIREN est incorrect.",
 					);
@@ -433,6 +445,7 @@ export default function FirstpageSettingsPopup({
 				if (!postalAddress_validation(fromPostalAddress)) {
 					//alert("Adresse postale de l'installateur incorrecte.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"Adresse postale de l'installateur incorrecte.",
 					);
@@ -445,6 +458,7 @@ export default function FirstpageSettingsPopup({
 				if (!email_validation(fromEmail)) {
 					//alert("L'adresse email de l'installateur est incorrecte.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"L'adresse email de l'installateur est incorrecte.",
 					);
@@ -457,6 +471,7 @@ export default function FirstpageSettingsPopup({
 				if (!phone_validation(fromPhone)) {
 					//alert("Le numéro de téléphone de l'installateur est incorrect.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"Le numéro de téléphone de l'installateur est incorrect.",
 					);
@@ -468,7 +483,7 @@ export default function FirstpageSettingsPopup({
 			if (toName !== "") {
 				if (!name_validation(toName)) {
 					//alert("Nom du client incorrect.");
-					alertContext.show("Erreur", "Nom du client incorrect.");
+					alertContext.show("alert", "Erreur", "Nom du client incorrect.");
 					return;
 				}
 			}
@@ -479,7 +494,11 @@ export default function FirstpageSettingsPopup({
 			if (toPostalAddress !== "") {
 				if (!postalAddress_validation(toPostalAddress)) {
 					//alert("Adresse postale du client incorrecte.");
-					alertContext.show("Erreur", "Adresse postale du client incorrecte.");
+					alertContext.show(
+						"alert",
+						"Erreur",
+						"Adresse postale du client incorrecte.",
+					);
 					return;
 				}
 			}
@@ -489,6 +508,7 @@ export default function FirstpageSettingsPopup({
 				if (!email_validation(toEmail)) {
 					//alert("L'adresse email du client est incorrecte.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"L'adresse email du client est incorrecte.",
 					);
@@ -501,6 +521,7 @@ export default function FirstpageSettingsPopup({
 				if (!phone_validation(toPhone)) {
 					//alert("Le numéro de téléphone du client est incorrect.");
 					alertContext.show(
+						"alert",
 						"Erreur",
 						"Le numéro de téléphone du client est incorrect.",
 					);
@@ -619,13 +640,16 @@ export default function FirstpageSettingsPopup({
 								style={{ height: "34px" }}
 								title="Réinitialiser"
 								onClick={() => {
-									if (
-										confirm(
-											"Êtes-vous certain de vouloir remettre les paramètres par défaut ? Vous ne pourrez pas revenir en arrière.",
-										)
-									) {
-										resetOptions();
-									}
+									confirmContext.show(
+										"Important",
+										"Êtes-vous certain de vouloir remettre les paramètres par défaut ? Vous ne pourrez pas revenir en arrière.",
+										[
+											{ text: "Non", callback: null, highlight: true },
+											{ text: "Oui", callback: () => resetOptions() },
+										],
+										false,
+										false,
+									);
 								}}
 							>
 								<LazyImage
@@ -779,22 +803,34 @@ export default function FirstpageSettingsPopup({
 														}}
 														title="Supprimer le logo"
 														onClick={() => {
-															if (
-																confirm(
-																	"Êtes-vous certain de vouloir supprimer ce logo ?",
-																)
-															) {
-																setOptions((old) => ({
-																	...old,
-																	infos: {
-																		...(old.infos ?? {}),
-																		from: {
-																			...(old.infos?.from ?? {}),
-																			logo: null,
+															confirmContext.show(
+																"Important",
+																"Êtes-vous certain de vouloir supprimer ce logo ?",
+																[
+																	{
+																		text: "Non",
+																		callback: null,
+																		highlight: true,
+																	},
+																	{
+																		text: "Oui",
+																		callback: () => {
+																			setOptions((old) => ({
+																				...old,
+																				infos: {
+																					...(old.infos ?? {}),
+																					from: {
+																						...(old.infos?.from ?? {}),
+																						logo: null,
+																					},
+																				},
+																			}));
 																		},
 																	},
-																}));
-															}
+																],
+																false,
+																false,
+															);
 														}}
 													>
 														<LazyImage

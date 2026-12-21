@@ -31,6 +31,8 @@ import { statsPush } from "../public/api/stats.js";
 import NewVersionPopup from "./components/NewVersionPopup.jsx";
 import { VITE_APP_MODE, VITE_SERVER_PORT } from "./libs/config.js";
 import AlertProvider from "./providers/AlertProvider.jsx";
+import ConfirmProvider from "./providers/ConfirmProvider.jsx";
+import PromptProvider from "./providers/PromptProvider.jsx";
 
 function Footer() {
 	return (
@@ -166,7 +168,11 @@ export default function Main() {
 	return (
 		<>
 			<AlertProvider>
-				<MainApp />
+				<ConfirmProvider>
+					<PromptProvider>
+						<MainApp />
+					</PromptProvider>
+				</ConfirmProvider>
 			</AlertProvider>
 
 			{newVersionAvaillable && (

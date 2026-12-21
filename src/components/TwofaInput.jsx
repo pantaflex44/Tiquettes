@@ -204,6 +204,7 @@ export default function TwofaInput({
 											.catch(() => {
 												//alert("Impossible de coller ces données.");
 												alertContext.show(
+													"alert",
 													"Erreur",
 													"Impossible de coller ces données.",
 												);

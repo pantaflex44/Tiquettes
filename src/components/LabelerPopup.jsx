@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 import "../css/labelerPopup.css";
 import * as pkg from "../../package.json" with { type: "json" };
@@ -42,35 +42,16 @@ import trimAllIcon from "../assets/trim-all.svg";
 import trimExtIcon from "../assets/trim-ext.svg";
 import trimNoneIcon from "../assets/trim-none.svg";
 import labelersOptions from "../labelers_options.json" with { type: "json" };
+import ConfirmContext from "../providers/ConfirmContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
 
 export default function LabelerPopup({ switchboard, onApply, onCancel }) {
-	/*const getSavedLabelersOptions = () => {
-		if (sessionStorage.getItem(pkg.name + "_labelersOptions")) {
-			const merge = (a, b) =>
-				[a, b].reduce(
-					(r, o) =>
-						Object.entries(o).reduce(
-							(q, [k, v]) => ({
-								...q,
-								[k]: v && typeof v === "object" ? merge(q[k] || {}, v) : v,
-							}),
-							r,
-						),
-					{},
-				);
-			return merge(
-				labelersOptions,
-				JSON.parse(sessionStorage.getItem(pkg.name + "_labelersOptions")),
-			);
-		}
-		return { ...labelersOptions };
-	};*/
-
 	const [model, setModel] = useState("");
 	const [options, setOptions] = useState(null);
 	const [labelersList, setLabelersList] = useState({});
+
+	const confirmContext = useContext(ConfirmContext);
 
 	useEffect(() => {
 		const $groups = {};
@@ -240,16 +221,24 @@ export default function LabelerPopup({ switchboard, onApply, onCancel }) {
 							name={`labeler_init`}
 							className="link"
 							onClick={() => {
-								if (
-									confirm(
-										"Voulez-vous remplacer les paramètres locaux par les paramètres originaux pour cette étiqueteuse ?",
-									)
-								) {
-									sessionStorage.removeItem(
-										`${pkg.name}_labelersOptions_${model}`,
-									);
-									setOptions(labelersOptions[model] ?? {});
-								}
+								confirmContext.show(
+									"Important",
+									"Voulez-vous remplacer les paramètres locaux par les paramètres originaux pour cette étiqueteuse ?",
+									[
+										{ text: "Non", callback: null, highlight: true },
+										{
+											text: "Oui",
+											callback: () => {
+												sessionStorage.removeItem(
+													`${pkg.name}_labelersOptions_${model}`,
+												);
+												setOptions(labelersOptions[model] ?? {});
+											},
+										},
+									],
+									false,
+									false,
+								);
 							}}
 						>
 							Réinitialiser

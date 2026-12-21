@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import "../css/newProjectPopup.css";
 import fpSettingsIcon from "../assets/fp-settings.svg";
 import wizardPicture2 from "../assets/swb.png";
@@ -36,6 +36,7 @@ import {
 	VITE_ROWS_MAX,
 	VITE_ROWS_MIN,
 } from "../libs/config.js";
+import ConfirmContext from "../providers/ConfirmContext.jsx";
 import FirstpageOptionsPopup from "./FirstpageSettingsPopup.jsx";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
@@ -87,6 +88,8 @@ export default function NewProjectPopup({
 	const [tooltipBox, setTooltipBox] = useState("");
 	const [firstpageOptionsPopup, setFirstpageOptionsPopup] = useState(false);
 
+	const confirmContext = useContext(ConfirmContext);
+
 	const cancel = () => {
 		onCancel();
 	};
@@ -107,13 +110,16 @@ export default function NewProjectPopup({
 				width={710}
 				onOk={apply}
 				onCancel={() => {
-					if (
-						confirm(
-							"Voulez-vous abandonner la création de votre nouveau projet ?",
-						)
-					) {
-						cancel();
-					}
+					confirmContext.show(
+						"Important",
+						"Voulez-vous abandonner la création de votre nouveau projet ?",
+						[
+							{ text: "Non", callback: null, highlight: true },
+							{ text: "Oui", callback: () => cancel() },
+						],
+						false,
+						false,
+					);
 				}}
 				onPrev={() => {
 					setStep((old) => (old > 1 ? old - 1 : old));

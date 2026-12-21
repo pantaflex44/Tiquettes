@@ -34,10 +34,13 @@
 		}
 	],
 	"changelog": {
-		"2.2.9.3": {
-			"date": "2026-11-16",
+		"2.3.0": {
+			"date": "2026-12-20",
 			"actions": {
 				"patches": [
+					{
+						"text": "Améliorations graphiques sur mobiles et tablettes."
+					},
 					{
 						"text": "Modification du coefficient de la règle de calcul de l'aval dans le cas d'un projet tertiaire et correction d'un bug dans la définition d'un répartiteur auto après remarques de Marc K."
 					},
@@ -97,7 +100,7 @@
 						}
 					},
 					{
-						"text": "Ajout de nouveaux pictogrammes.",
+						"text": "Ajout de nouveaux pictogrammes: chauffe-eau instantané, hotte (cheminée), délesteur, CET, sous-comptage, prise extérieure, arrosage, batterie de stockage, box internet, visiophone, ascenseur, vitrine, chambre froide, clôture électrique, groupe électrogène, antenne satellite, bobine de contacteur 2A ; lave-linge et sèche-linge redessinés",
 						"from": {
 							"name": "PR #118",
 							"link": "https://github.com/pantaflex44/Tiquettes/pull/118"

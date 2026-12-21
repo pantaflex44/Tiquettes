@@ -20,7 +20,7 @@ import { createContext } from "react";
 
 const AlertContext = createContext({
 	show: null,
-	isVisible: false,
+	opened: false,
 });
 
 export default AlertContext;
