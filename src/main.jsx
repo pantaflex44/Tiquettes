@@ -29,6 +29,7 @@ import "./css/main.css";
 import * as pkg from "../package.json" with { type: "json" };
 import { statsPush } from "../public/api/stats.js";
 import NewVersionPopup from "./components/NewVersionPopup.jsx";
+import useWindowSize from "./hooks/useWindowSize.jsx";
 import { VITE_APP_MODE, VITE_SERVER_PORT } from "./libs/config.js";
 import AlertProvider from "./providers/AlertProvider.jsx";
 import ConfirmProvider from "./providers/ConfirmProvider.jsx";
@@ -90,6 +91,12 @@ export function MainApp() {
 export default function Main() {
 	const [newVersionAvaillable, setNewVersionAvaillable] = useState(null);
 	const [statsSended, setStatsSended] = useState(false);
+
+	const windowSize = useWindowSize();
+	useEffect(() => {
+		const vh = window.innerHeight * 0.01;
+		document.documentElement.style.setProperty("--vh", `${vh}px`);
+	}, [windowSize]);
 
 	useEffect(() => {
 		console.log("Mode:", VITE_APP_MODE);

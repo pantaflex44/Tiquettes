@@ -17,9 +17,8 @@
  */
 
 import schemaFunctions from "../schema_functions.json" with { type: "json" };
-import { VITE_ALLOWED_MODULES, VITE_DEFAULT_ID } from "./config.js";
+import { VITE_DEFAULT_ID } from "./config.js";
 import * as projects from "./projects.js";
-import * as rows from "./rows.js";
 
 /**
  * Retourne la liste des modules par leurs fonction schématiques
