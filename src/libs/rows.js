@@ -16,7 +16,7 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { VITE_ROWS_MAX } from "./config";
+import { VITE_ALLOWED_MODULES, VITE_DEFAULT_ID, VITE_ROWS_MAX } from "./config";
 import * as modules from "./modules";
 import * as projects from "./projects";
 
@@ -123,4 +123,135 @@ export const switchAction = (swb, rowIndex, toRowIndex) => {
 	rowNames[toRowIndex] = n;
 
 	return modules.autoCorrect({ ...swb, rows, rowNames });
+};
+
+/**
+ * Retourne le nombre d'emplacements utilisés pour la rangée désirée
+ * @param {object} swb Données du projet
+ * @param {int} rowIndex Index de la rangée à déplacer
+ * @returns Nombre d'emplacements utilisés
+ */
+export const getOccupedSpaceCount = (swb, rowIndex) => {
+	const rows = swb.rows;
+	const row = rows[rowIndex];
+	const length = row
+		.map((m) => (m.free ? 0 : m.span))
+		.reduce((ps, a) => ps + a, 0);
+	return length;
+};
+
+/**
+ * Retourne le nombre d'emplacements utilisés pour la rangée désirée
+ * @param {object} swb Données du projet
+ * @param {int} rowIndex Index de la rangée à déplacer
+ * @returns Nombre d'emplacements utilisés
+ */
+export const getRowOccupedSpaceCount = (row) => {
+	const length = row
+		.map((m) => (m.free ? 0 : m.span))
+		.reduce((ps, a) => ps + a, 0);
+	return length;
+};
+
+/**
+ * Indique les tailles d'enveloppes adaptées au projet en cours
+ * @param {object} swb Données du projet
+ * @returns Informations par rangées
+ */
+export const sizeInfos = (swb) => {
+	const allowedModules = VITE_ALLOWED_MODULES.sort((a, b) => a - b);
+	let minimumRequiredSizeGlobal = allowedModules[0];
+
+	const rs = swb.rows.map((_row, i) => {
+		const length = rows.getOccupedSpaceCount(swb, i);
+		const lastUsedPlaceIndex = getLastUsedSpaceIndex(swb, i);
+		const minimumRequiredSize =
+			VITE_ALLOWED_MODULES.map((s) => [s, s >= lastUsedPlaceIndex + 1])
+				.filter((a) => a[1] === true)
+				.map((a) => a[0])
+				.sort((a, b) => a - b)
+				.shift() ?? VITE_ALLOWED_MODULES[0];
+		if (minimumRequiredSize > minimumRequiredSizeGlobal)
+			minimumRequiredSizeGlobal = minimumRequiredSize;
+
+		return {
+			length,
+			lastUsedPlaceIndex,
+			minimumRequiredSize,
+		};
+	});
+
+	const allowedSizes = allowedModules.filter(
+		(s) => s >= minimumRequiredSizeGlobal,
+	);
+
+	return {
+		rows: rs,
+		minimumRequiredSize: minimumRequiredSizeGlobal,
+		allowedModules,
+		allowedSizes,
+	};
+};
+
+/**
+ * Vérifie si une taille d'enveloppe est adaptée au projet en cours
+ * @param {object} swb Données du projet
+ * @param {int} wantedSize Taille désirée
+ * @returns True, la taille souhaitée est adaptée, sinon, False
+ */
+export const sizeAllowed = (swb, wantedSize) => {
+	const allowedModules = VITE_ALLOWED_MODULES.sort((a, b) => a - b);
+	let minimumRequiredSizeGlobal = allowedModules[0];
+
+	swb.rows.forEach((_row, i) => {
+		const lastUsedPlaceIndex = modules.getLastUsedSpaceIndex(swb, i);
+		const minimumRequiredSize =
+			VITE_ALLOWED_MODULES.map((s) => [s, s >= lastUsedPlaceIndex + 1])
+				.filter((a) => a[1] === true)
+				.map((a) => a[0])
+				.sort((a, b) => a - b)
+				.shift() ?? VITE_ALLOWED_MODULES[0];
+		if (minimumRequiredSize > minimumRequiredSizeGlobal)
+			minimumRequiredSizeGlobal = minimumRequiredSize;
+	});
+
+	const allowedSizes = allowedModules.filter(
+		(s) => s >= minimumRequiredSizeGlobal,
+	);
+
+	return allowedSizes.includes(wantedSize);
+};
+
+export const resize = (swb, wantedSize) => {
+	if (!sizeAllowed(swb, wantedSize)) return swb;
+
+	let error = false;
+	const rs = [...swb.rows];
+
+	for (let i = 0; i < rs.length; i++) {
+		const lastUsedPlaceIndex = modules.getLastUsedSpaceIndex(swb, i);
+		if (wantedSize < lastUsedPlaceIndex) {
+			error = true;
+			break;
+		}
+
+		if (wantedSize > swb.stepsPerRows) {
+			rs[i].push(
+				...Array(wantedSize - swb.stepsPerRows)
+					.fill({ ...projects.defaultModule })
+					.map((q, j) => ({
+						...q,
+						id: `+${VITE_DEFAULT_ID}${j + 1}`,
+					})),
+			);
+		}
+
+		if (wantedSize < swb.stepsPerRows) {
+			rs[i] = rs[i].slice(0, rs[i].length - (swb.stepsPerRows - wantedSize));
+		}
+	}
+
+	if (error) return swb;
+
+	return { ...swb, stepsPerRows: wantedSize, rows: rs };
 };

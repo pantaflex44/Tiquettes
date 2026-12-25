@@ -17,8 +17,9 @@
  */
 
 import schemaFunctions from "../schema_functions.json" with { type: "json" };
-import { VITE_DEFAULT_ID } from "./config.js";
+import { VITE_ALLOWED_MODULES, VITE_DEFAULT_ID } from "./config.js";
 import * as projects from "./projects.js";
+import * as rows from "./rows.js";
 
 /**
  * Retourne la liste des modules par leurs fonction schématiques
@@ -104,7 +105,7 @@ export const getByKcId = (swb, kcId) => {
  */
 export const autoCorrect = (swb) => {
 	const reIndentedSwb = swb;
-	let rows = reIndentedSwb.rows ?? [];
+	let rs = reIndentedSwb.rows ?? [];
 	const ids = [];
 	(swb.rows ?? []).forEach((row) => {
 		row.forEach((module) => {
@@ -114,7 +115,7 @@ export const autoCorrect = (swb) => {
 		});
 	});
 
-	rows = rows.map((row) => {
+	rs = rs.map((row) => {
 		return row.map((module) => {
 			if (module.free) {
 				return {
@@ -138,7 +139,7 @@ export const autoCorrect = (swb) => {
 		});
 	});
 
-	return { ...reIndentedSwb, rows };
+	return { ...reIndentedSwb, rows: rs };
 };
 
 // APP.jsx - reassignAllModules
@@ -151,7 +152,7 @@ export const autoCorrect = (swb) => {
  */
 export const replaceAllIDs = (swb, originalId, newId) => {
 	if (originalId && originalId !== newId) {
-		const rows = swb.rows.map((row) => {
+		const rs = swb.rows.map((row) => {
 			return row.map((module) => {
 				let mm = { ...module };
 
@@ -175,7 +176,7 @@ export const replaceAllIDs = (swb, originalId, newId) => {
 			});
 		});
 
-		return autoCorrect({ ...swb, rows });
+		return autoCorrect({ ...swb, rows: rs });
 	}
 	return swb;
 };
@@ -204,7 +205,7 @@ export const autoReassign = (swb) => {
 		.filter((kt) => kt !== null);
 
 	// re-assign modules id
-	let rows = correctedSwb.rows.map((row) => {
+	let rs = correctedSwb.rows.map((row) => {
 		return row.map((module) => {
 			if (module.free) {
 				return {
@@ -233,7 +234,7 @@ export const autoReassign = (swb) => {
 	});
 
 	// re-assign parents, associates and key contacts
-	rows = rows.map((row) => {
+	rs = rs.map((row) => {
 		return row.map((module) => {
 			let mm = { ...module };
 
@@ -267,7 +268,7 @@ export const autoReassign = (swb) => {
 		});
 	});
 
-	return { ...swb, rows };
+	return { ...swb, rows: rs };
 };
 
 /**
@@ -376,8 +377,8 @@ export const getNextModule = (swb, rowIndex, moduleIndex) => {
  * @returns Module trouvé ou null le cas échéant
  */
 export const getPrevModule = (swb, rowIndex, moduleIndex) => {
-	const rows = swb.rows;
-	const row = rows[rowIndex];
+	const rs = swb.rows;
+	const row = rs[rowIndex];
 	return moduleIndex - 1 >= 0 ? row[moduleIndex - 1] : null;
 };
 
@@ -405,7 +406,7 @@ export const growAllowed = (swb, rowIndex, moduleIndex) => {
 export const grow = (swb, rowIndex, moduleIndex) => {
 	if (growAllowed(swb, rowIndex, moduleIndex)) {
 		const nextModuleIndex = moduleIndex + 1;
-		const rows = swb.rows.map((row, i) => {
+		const rs = swb.rows.map((row, i) => {
 			if (i !== rowIndex) return row;
 
 			let deleted = false;
@@ -423,7 +424,7 @@ export const grow = (swb, rowIndex, moduleIndex) => {
 			return r.filter((rr) => rr !== null);
 		});
 
-		return autoCorrect({ ...swb, rows });
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
@@ -453,7 +454,7 @@ export const shrinkAllowed = (swb, rowIndex, moduleIndex) => {
  */
 export const shrink = (swb, rowIndex, moduleIndex) => {
 	if (shrinkAllowed(swb, rowIndex, moduleIndex)) {
-		const rows = swb.rows.map((row, i) => {
+		const rs = swb.rows.map((row, i) => {
 			if (i !== rowIndex) return row;
 
 			const r = row.map((module, j) => {
@@ -469,7 +470,7 @@ export const shrink = (swb, rowIndex, moduleIndex) => {
 			return r;
 		});
 
-		return autoCorrect({ ...swb, rows });
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
@@ -486,7 +487,7 @@ export const clear = (swb, rowIndex, moduleIndex) => {
 	const currentModule = swb.rows[rowIndex][moduleIndex];
 
 	if (!currentModule.free) {
-		const rows = swb.rows.map((row, i) => {
+		const rs = swb.rows.map((row, i) => {
 			if (i !== rowIndex) return row;
 
 			const r = row.map((module, j) => {
@@ -502,7 +503,7 @@ export const clear = (swb, rowIndex, moduleIndex) => {
 			return r;
 		});
 
-		return autoCorrect({ ...swb, rows });
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
@@ -535,8 +536,8 @@ export const moveLeftAllowed = (swb, rowIndex, moduleIndex) => {
  * @returns Données du tableau électrique modifiées
  */
 export const moveOnLeft = (swb, rowIndex, moduleIndex) => {
-	const rows = swb.rows;
-	const row = rows[rowIndex];
+	const rs = swb.rows;
+	const row = rs[rowIndex];
 	const currentModule = row[moduleIndex];
 	const prevModule = getPrevModule(swb, rowIndex, moduleIndex);
 
@@ -547,8 +548,8 @@ export const moveOnLeft = (swb, rowIndex, moduleIndex) => {
 	) {
 		row[moduleIndex - 1] = currentModule;
 		row[moduleIndex] = prevModule;
-		rows[rowIndex] = row;
-		return autoCorrect({ ...swb, rows });
+		rs[rowIndex] = row;
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
@@ -582,8 +583,8 @@ export const moveRightAllowed = (swb, rowIndex, moduleIndex) => {
  * @returns Données du tableau électrique modifiées
  */
 export const moveOnRight = (swb, rowIndex, moduleIndex) => {
-	const rows = swb.rows;
-	const row = rows[rowIndex];
+	const rs = swb.rows;
+	const row = rs[rowIndex];
 	const currentModule = row[moduleIndex];
 
 	const nextModule = getNextModule(swb, rowIndex, moduleIndex);
@@ -595,8 +596,8 @@ export const moveOnRight = (swb, rowIndex, moduleIndex) => {
 	) {
 		row[moduleIndex + 1] = currentModule;
 		row[moduleIndex] = nextModule;
-		rows[rowIndex] = row;
-		return autoCorrect({ ...swb, rows });
+		rs[rowIndex] = row;
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
@@ -611,9 +612,9 @@ export const moveOnRight = (swb, rowIndex, moduleIndex) => {
  * @returns True, il est possible de coller le module dans l'emplacement cible, sinon, False
  */
 export const pasteAllowed = (swb, fromModule, toRowIndex, toModuleIndex) => {
-	const rows = swb.rows;
+	const rs = swb.rows;
 
-	const toRow = rows[toRowIndex];
+	const toRow = rs[toRowIndex];
 	const toModule = toRow[toModuleIndex];
 
 	if (toModule.span >= fromModule.span) return true;
@@ -657,7 +658,7 @@ export const copyTo = (
 
 	let deleteLength = 0;
 	let addLength = 0;
-	const rows = swb.rows.map((row, i) => {
+	const rs = swb.rows.map((row, i) => {
 		let r = row.map((module, j) => {
 			if (
 				move &&
@@ -728,7 +729,7 @@ export const copyTo = (
 		return r;
 	});
 
-	return autoCorrect({ ...swb, rows });
+	return autoCorrect({ ...swb, rows: rs });
 };
 
 /**
@@ -786,7 +787,7 @@ export const switchAction = (swb, fromModule, toRowIndex, toModuleIndex) => {
 		return false;
 	}
 
-	const rows = swb.rows.map((row, i) => {
+	const rs = swb.rows.map((row, i) => {
 		let r = row.map((module, j) => {
 			if (i === toRowIndex && j === toModuleIndex) {
 				return prems;
@@ -807,7 +808,7 @@ export const switchAction = (swb, fromModule, toRowIndex, toModuleIndex) => {
 		return r;
 	});
 
-	return autoCorrect({ ...swb, rows });
+	return autoCorrect({ ...swb, rows: rs });
 };
 
 /**
@@ -819,8 +820,8 @@ export const switchAction = (swb, fromModule, toRowIndex, toModuleIndex) => {
  * @returns Données du tableau électrique modifiées
  */
 export const halve = (swb, rowIndex, moduleIndex, mode) => {
-	const rows = swb.rows;
-	const row = rows[rowIndex];
+	const rs = swb.rows;
+	const row = rs[rowIndex];
 	const currentModule = row[moduleIndex];
 
 	if (
@@ -831,10 +832,33 @@ export const halve = (swb, rowIndex, moduleIndex, mode) => {
 			...currentModule,
 			half: mode,
 		};
-		rows[rowIndex] = row;
+		rs[rowIndex] = row;
 
-		return autoCorrect({ ...swb, rows });
+		return autoCorrect({ ...swb, rows: rs });
 	}
 
 	return swb;
+};
+
+export const getLastUsedSpaceIndex = (swb, rowIndex) => {
+	const rs = swb.rows;
+	const row = rs[rowIndex];
+
+	return (
+		Math.max(
+			...row.map((m) => {
+				if (m.free) return 0;
+				const position = getPositionById(swb, m.id);
+				const truePosition =
+					getTrueModulePosition(
+						swb,
+						position.rowIndex + 1,
+						position.moduleIndex + 1,
+					) +
+					(m.span - 1);
+
+				return truePosition;
+			}),
+		) - 1
+	);
 };

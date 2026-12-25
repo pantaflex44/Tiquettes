@@ -93,6 +93,13 @@
 				],
 				"adds": [
 					{
+						"text": "Ajout d'un sélecteur dans la barre à outils pour modifier le nombre de modules par rangée en cours de projet.",
+						"from": {
+							"name": "Issue #122",
+							"link": "https://github.com/pantaflex44/Tiquettes/issues/122"
+						}
+					},
+					{
 						"text": "Intégration d'un 2ème pictogramme facultatif à coté du 1er.",
 						"from": {
 							"name": "PR #118",

@@ -71,9 +71,7 @@ export default function WelcomePopup({
 						alt="Assistant de création d'un nouveau projet"
 					/>
 					<div className="bigList-content">
-						<div className="bigList-content_title">
-							Assistant nouveau projet
-						</div>
+						<div className="bigList-content_title">Assistant de création</div>
 						<div className="bigList-content_description">
 							Démarrez librement votre nouveau projet. C&#39;est à vous de
 							renseigner toutes les informations requises.

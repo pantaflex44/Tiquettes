@@ -68,6 +68,7 @@ import WelcomePopup from "./components/WelcomePopup.jsx";
 import useDropdownToolbarMenuPlacing from "./hooks/useDropdownToolbarMenuPlacing.jsx";
 import labelersOptions from "./labelers_options.json" with { type: "json" };
 import {
+	VITE_ALLOWED_MODULES,
 	VITE_APP_API_URL,
 	VITE_APP_MODE,
 	VITE_DEFAULT_PROJECT_NAME,
@@ -2551,6 +2552,59 @@ function App() {
 									/>
 								</button>
 							)}
+						</div>
+					</div>
+
+					<div className="tabPageBandGroup">
+						<div className="tabPageBandCol">
+							<span
+								style={{
+									fontSize: "smaller",
+									lineHeight: 1.2,
+								}}
+							>
+								Modules
+								<br />
+								par rangée:
+							</span>
+						</div>
+						<div className="tabPageBandCol">
+							<select
+								id="switchboardPerRowsChoice"
+								value={
+									switchboard.stepsPerRows ?? VITE_DEFAULT_STEPSPERROW ?? ""
+								}
+								onChange={(e) => {
+									const v = parseInt(e.target.value, 10);
+									if (!VITE_ALLOWED_MODULES.includes(v)) return;
+									if (v === switchboard.stepsPerRows) return;
+
+									setSwitchboard((old) => ({
+										...old,
+										...rows.resize(switchboard, v),
+									}));
+								}}
+								style={{
+									maxWidth: "100%",
+									width: "max-content",
+									overflowX: "hidden",
+									whiteSpace: "nowrap",
+									textOverflow: "ellipsis",
+								}}
+								disabled={UIFrozen}
+								title={
+									"Tailles disponibles et adaptées pour la configuration actuelle de votre projet."
+								}
+							>
+								{VITE_ALLOWED_MODULES.sort((a, b) => a - b).map((am, i) => (
+									<option
+										key={`am_${i}`}
+										disabled={!rows.sizeAllowed(switchboard, am)}
+									>
+										{am}
+									</option>
+								))}
+							</select>
 						</div>
 					</div>
 
