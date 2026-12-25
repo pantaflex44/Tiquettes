@@ -38,12 +38,14 @@ body:has(.popup-overflow) {
 
 .popup {
 	position: fixed;
-	top: 45%;
+	top: 47%;
 	left: 50%;
 	margin-right: -50%;
 	transform: translate(-50%, -50%);
 	width: 440px;
 	max-width: 99%;
+	max-height: 100vh; /* fallback */
+	max-height: 100dvh; /* modern browsers */
 	max-height: calc(var(--vh, 1dvh) * 100);
 	overflow-y: auto;
 	background: linear-gradient(to bottom, white, #f0f0f0);
