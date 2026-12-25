@@ -38,7 +38,7 @@ body:has(.popup-overflow) {
 
 .popup {
 	position: fixed;
-	top: 47%;
+	top: 48%;
 	left: 50%;
 	margin-right: -50%;
 	transform: translate(-50%, -50%);
