@@ -315,7 +315,7 @@ export default function Editor({
 					onApplyModuleEditor({ ...ed });
 				}}
 				width={500}
-				maxHeight={"97dvh"}
+				/*maxHeight={"97dvh"}*/
 				className={`popup_flex`.trim()}
 				popupStyle={{ overflow: internalPopupOpened ? "hidden" : null }}
 				additionalButtons={[

@@ -37,7 +37,7 @@ export default function Popup({
 	popupClassName = null,
 	important = false,
 	width = 440,
-	maxHeight = "95vh",
+	maxHeight = null,
 	noPadding = false,
 	showCloseButton = true,
 	showCancelButton = true,
@@ -147,7 +147,7 @@ export default function Popup({
 					...popupStyle,
 					width: `${width}px`,
 					position: "relative",
-					maxHeight: `${maxHeight}`,
+					maxHeight: maxHeight ? `${maxHeight}` : null,
 				}}
 			>
 				{showTitleBox && (

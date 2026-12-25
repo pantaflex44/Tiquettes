@@ -94,7 +94,7 @@ export default function Main() {
 
 	const windowSize = useWindowSize();
 	useEffect(() => {
-		const vh = window.innerHeight * 0.01;
+		const vh = (windowSize[1] - 16) * 0.01;
 		document.documentElement.style.setProperty("--vh", `${vh}px`);
 	}, [windowSize]);
 

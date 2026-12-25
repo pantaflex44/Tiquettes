@@ -38,7 +38,7 @@ body:has(.popup-overflow) {
 
 .popup {
 	position: fixed;
-	top: 48%;
+	top: 50%;
 	left: 50%;
 	margin-right: -50%;
 	transform: translate(-50%, -50%);
@@ -57,6 +57,14 @@ body:has(.popup-overflow) {
 	padding-bottom: 0;
 	box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.7);
 	font-size: initial;
+}
+.popup::after {
+	position: absolute;
+	content: var(--vh, 1dvh);
+	top: 0;
+	left: 0;
+	background-color: red;
+	color: white;
 }
 
 .popup.loading,
