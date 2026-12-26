@@ -38,10 +38,10 @@ body:has(.popup-overflow) {
 
 .popup {
 	position: fixed;
-	top: 49%;
+	top: calc(var(--vh, 1dvh) / 2);
 	left: 50%;
 	margin-right: -50%;
-	transform: translate(-50%, -50%);
+	transform: translate(-50%, calc(-1 * (var(--vh, 1dvh) / 2)));
 	width: 440px;
 	max-width: 99%;
 	max-height: 100vh; /* fallback */
