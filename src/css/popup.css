@@ -54,12 +54,12 @@ body:has(.popup-overflow) {
 	transform: translateX(-50%);
 	width: 440px;
 	max-width: 99dvw;
-	max-height: 100vh; /* fallback */
-	max-height: 100dvh; /* modern browsers */
-	max-height: calc(var(--vh, 1dvh) * 100);
+	max-height: calc(100vh - 2px); /* fallback */
+	max-height: calc(100dvh - 2px); /* modern browsers */
+	max-height: calc((var(--vh, 1dvh) * 100) - 2px);
 	overflow-y: auto;
 	background: linear-gradient(to bottom, white, #f0f0f0);
-	border-radius: 7px;
+	/*border-radius: 7px;*/
 	border: 1px solid black;
 	z-index: 9000;
 	padding: 0;
@@ -67,14 +67,7 @@ body:has(.popup-overflow) {
 	padding-bottom: 0;
 	box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.7);
 	font-size: initial;
-}
-.popup::after {
-	position: absolute;
-	content: var(--vh, 1dvh);
-	top: 0;
-	left: 0;
-	background-color: red;
-	color: white;
+	box-sizing: border-box;
 }
 
 .popup.loading,
@@ -375,5 +368,11 @@ body:has(.popup-overflow) {
 @media screen and (min-width: 640px) {
 	.popup_buttons_box .additional_buttons_text {
 		display: block;
+	}
+}
+
+@media screen and (max-width: 640px) {
+	.popup_content {
+		margin-inline: 1rem;
 	}
 }
