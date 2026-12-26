@@ -21,13 +21,20 @@ body:has(.popup-overflow) {
 }
 
 .popup-overflow {
-	display: block;
+	display: grid;
 	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
-	height: calc(100% - 30px);
-	min-height: 100vh;
+	height: 100vh; /* fallback */
+	height: 100dvh; /* modern browsers */
+	height: calc(var(--vh, 1dvh) * 100);
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh; /* modern browsers */
+	min-height: calc(var(--vh, 1dvh) * 100);
+	max-height: 100vh; /* fallback */
+	max-height: 100dvh; /* modern browsers */
+	max-height: calc(var(--vh, 1dvh) * 100);
 	background-color: rgba(0, 0, 0, 0.75);
 	z-index: 8000;
 }
@@ -37,11 +44,12 @@ body:has(.popup-overflow) {
 }
 
 .popup {
-	position: fixed;
-	top: calc(var(--vh, 1dvh) / 2);
+	position: relative;
+	/*top: calc(var(--vh, 1dvh) / 2);*/
 	left: 50%;
 	margin-right: -50%;
-	transform: translate(-50%, calc(-1 * (var(--vh, 1dvh) / 2)));
+	margin-block: auto;
+	transform: translateX(-50%);
 	width: 440px;
 	max-width: 99%;
 	max-height: 100vh; /* fallback */

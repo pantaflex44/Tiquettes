@@ -146,7 +146,6 @@ export default function Popup({
 				style={{
 					...popupStyle,
 					width: `${width}px`,
-					position: "relative",
 					maxHeight: maxHeight ? `${maxHeight}` : null,
 				}}
 			>
