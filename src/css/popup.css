@@ -25,7 +25,9 @@ body:has(.popup-overflow) {
 	position: fixed;
 	top: 0;
 	left: 0;
-	width: 100%;
+	width: 100dvw;
+	min-width: 100dvw;
+	max-width: 100dvw;
 	height: 100vh; /* fallback */
 	height: 100dvh; /* modern browsers */
 	height: calc(var(--vh, 1dvh) * 100);
@@ -51,7 +53,7 @@ body:has(.popup-overflow) {
 	margin-block: auto;
 	transform: translateX(-50%);
 	width: 440px;
-	max-width: 99%;
+	max-width: 99dvw;
 	max-height: 100vh; /* fallback */
 	max-height: 100dvh; /* modern browsers */
 	max-height: calc(var(--vh, 1dvh) * 100);
