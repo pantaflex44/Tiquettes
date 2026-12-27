@@ -20,7 +20,7 @@ import "./twofaInput.css";
 
 import { createRef, useContext, useEffect, useMemo, useState } from "react";
 import { VITE_APP_API_URL } from "../libs/config";
-import AlertContext from "../providers/AlertContext";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
 import useLocalDebounce from "./useLocalDebounce";
 
 export default function TwofaInput({
@@ -61,7 +61,7 @@ export default function TwofaInput({
 	}, [twofaCodeLength]);
 	const boxRef = createRef();
 
-	const alertContext = useContext(AlertContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	useEffect(() => {
 		if (onLoading) onLoading(loading);
@@ -202,9 +202,7 @@ export default function TwofaInput({
 												setValue(entryToCleanExploded(t).join(""));
 											})
 											.catch(() => {
-												//alert("Impossible de coller ces données.");
-												alertContext.show(
-													"alert",
+												messageBox.show(
 													"Erreur",
 													"Impossible de coller ces données.",
 												);

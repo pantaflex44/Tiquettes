@@ -17,10 +17,12 @@
  */
 
 import { useRef, useState } from "react";
+import clearIcon from "../assets/x.svg";
+import LazyImage from "../components/LazyImage";
 import Popup from "../components/Popup";
-import PromptContext from "./PromptContext";
+import PromptBoxContext from "./PromptBoxContext";
 
-export default function PromptProvider({ children }) {
+export default function PromptBoxProvider({ children }) {
 	const [opened, setOpened] = useState(false);
 	const [details, setDetails] = useState(null);
 
@@ -106,7 +108,7 @@ export default function PromptProvider({ children }) {
 	const getValue = () => inputRef.current?.value;
 
 	return (
-		<PromptContext.Provider
+		<PromptBoxContext.Provider
 			value={{
 				show,
 				opened,
@@ -141,10 +143,10 @@ export default function PromptProvider({ children }) {
 				>
 					{details?.message ?? ""}
 					<div
-						className="popup_row"
+						className="popup_row prompt"
 						style={{
 							"--left_column_size": "100%",
-							marginTop: "1rem",
+							marginTop: "0.5rem",
 						}}
 					>
 						<input
@@ -158,11 +160,18 @@ export default function PromptProvider({ children }) {
 							autoFocus={true}
 							style={{
 								flex: 1,
+								fontSize: "110%",
 							}}
 						/>
+						<button
+							type={"button"}
+							onClick={() => setDetails((old) => ({ ...old, value: "" }))}
+						>
+							<LazyImage src={clearIcon} />
+						</button>
 					</div>
 				</Popup>
 			)}
-		</PromptContext.Provider>
+		</PromptBoxContext.Provider>
 	);
 }

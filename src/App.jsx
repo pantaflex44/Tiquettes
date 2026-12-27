@@ -88,8 +88,7 @@ import * as rows from "./libs/rows.js";
 import * as sources from "./libs/sources.js";
 import * as stats from "./libs/stats.js";
 import * as themes from "./libs/themes.js";
-import AlertContext from "./providers/AlertContext.jsx";
-import ConfirmContext from "./providers/ConfirmContext.jsx";
+import MessageBoxContext from "./providers/MessageBoxContext.jsx";
 import schemaFunctions from "./schema_functions.json" with { type: "json" };
 import themesList from "./themes.json" with { type: "json" };
 
@@ -117,8 +116,7 @@ function App() {
 		50,
 	);
 
-	const alertContext = useContext(AlertContext);
-	const confirmContext = useContext(ConfirmContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	const [tab, setTab] = useState(1);
 	const [editor, setEditor] = useState(null);
@@ -266,7 +264,7 @@ function App() {
 
 	const reassignModules = () => {
 		if (switchboard) {
-			confirmContext.show(
+			messageBox.show(
 				"Important",
 				"Êtes-vous certain de vouloir ré-assigner automatiquement les identifiants de l'ensemble des modules définis? Cette action est irreversible.",
 				[
@@ -415,7 +413,7 @@ function App() {
 		} catch (_err) {
 			importRef.current.value = "";
 			//alert("Impossible d'importer ce projet.");
-			alertContext.show("alert", "Erreur", "Impossible d'importer ce projet.");
+			messageBox.show("Erreur", "Impossible d'importer ce projet.");
 
 			return false;
 		}
@@ -431,8 +429,7 @@ function App() {
 			data = atob(data);
 			_importProject(data);
 		} else {
-			//alert("Aucun projet à importer!");
-			alertContext.show("alert", "Erreur", "Aucun projet à importer!");
+			messageBox.show("Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -443,8 +440,7 @@ function App() {
 			fileReader.onload = (e) => _importProject(e.target.result);
 		} else {
 			importRef.current.value = "";
-			//alert("Aucun projet à importer!");
-			alertContext.show("alert", "Erreur", "Aucun projet à importer!");
+			messageBox.show("Erreur", "Aucun projet à importer!");
 		}
 	};
 
@@ -470,9 +466,7 @@ function App() {
 				await writable.close();
 			} catch (err) {
 				if (err?.name === "AbortError") return; // annulé : pas de nouvelle révision
-				//alert(`Impossible d'enregistrer le projet.\n${err?.message ?? err}`);
-				alertContext.show(
-					"alert",
+				messageBox.show(
 					"Erreur",
 					`Impossible d'enregistrer le projet.\n${err?.message ?? err}`,
 				);
@@ -677,7 +671,7 @@ function App() {
 		if (!withConfirm) {
 			callback();
 		} else {
-			confirmContext.show(
+			messageBox.show(
 				"ATTENTION",
 				"Veuillez imprimer en 'Taille réelle' ou 'Echelle 100%'. Ne pas 'ajuster à la page' dans les paramètres d'impression sous peine de déformer vos étiquettes.",
 				[
@@ -794,8 +788,7 @@ function App() {
 				},
 			});
 		} else {
-			//alert("Aucun projet valide à imprimer!");
-			alertContext.show("alert", "Erreur", "Aucun projet valide à imprimer!");
+			messageBox.show("Erreur", "Aucun projet valide à imprimer!");
 		}
 	};
 
@@ -1104,7 +1097,7 @@ function App() {
 		if (noConfirm) {
 			callback();
 		} else {
-			confirmContext.show(
+			messageBox.show(
 				"Important",
 				"Êtes-vous certain de vouloir libérer ce module?",
 				[
@@ -1239,11 +1232,7 @@ function App() {
 		setSwitchboard((old) => {
 			const result = rows.add(switchboard, rowIndex);
 			if (result === false) {
-				/*alert(
-					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
-				);*/
-				alertContext.show(
-					"alert",
+				messageBox.show(
 					"Erreur",
 					`Impossible d'ajouter une nouvelle rangée.\nTaille maximum atteinte: ${VITE_ROWS_MAX} rangées`,
 				);
@@ -2270,7 +2259,7 @@ function App() {
 					type="button"
 					className="button_group-clear_project"
 					onClick={() => {
-						confirmContext.show(
+						messageBox.show(
 							"Important",
 							"Êtes-vous certain de vouloir réinitialiser le projet?",
 							[

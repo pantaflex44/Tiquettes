@@ -24,7 +24,7 @@ import editIcon from "../assets/edit.svg";
 import plusIcon from "../assets/plus.svg";
 import trashIcon from "../assets/trash.svg";
 import useDropdownToolbarMenuPlacing from "../hooks/useDropdownToolbarMenuPlacing.jsx";
-import ConfirmContext from "../providers/ConfirmContext.jsx";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
 import schemaSources from "../schema_sources.json" with { type: "json" };
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
@@ -40,7 +40,7 @@ export default function SourcesPopup({
 	const navRef = useRef();
 	const newMenuRef = useRef();
 
-	const confirmContext = useContext(ConfirmContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	const newDropdownMenuPlacement = useDropdownToolbarMenuPlacing(
 		navRef,
@@ -97,7 +97,7 @@ export default function SourcesPopup({
 
 	const remove = (sourceIds) => {
 		if (Array.isArray(sourceIds) && sourceIds.length > 0) {
-			confirmContext.show(
+			messageBox.show(
 				"Important",
 				"Êtes-vous certain de vouloir supprimer les sources sélectionnées?",
 				[

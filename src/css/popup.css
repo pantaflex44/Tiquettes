@@ -87,6 +87,8 @@ body:has(.popup-overflow) {
 	box-shadow:
 		rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
 		rgba(14, 30, 37, 0.32) 0px 2px 12px 0px;
+	cursor: default;
+	user-select: none;
 }
 
 .popup.alert .popup_title-box {
@@ -232,6 +234,11 @@ body:has(.popup-overflow) {
 	justify-content: start;
 	text-align: left;
 	column-gap: 0.25em;
+}
+
+.popup_row.prompt {
+	grid-template-columns: 1fr auto;
+	align-items: center;
 }
 
 .popup_row.three {

@@ -32,8 +32,7 @@ import VerticalRule from "./VerticalRule.jsx";
 
 import "../css/themeEditorPopup.css";
 import { VITE_HEIGHT_MIN } from "../libs/config.js";
-import AlertContext from "../providers/AlertContext.jsx";
-import ConfirmContext from "../providers/ConfirmContext.jsx";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 
 export default function ThemeEditorPopup({
@@ -120,8 +119,7 @@ export default function ThemeEditorPopup({
 
 	const importRef = useRef();
 
-	const alertContext = useContext(AlertContext);
-	const confirmContext = useContext(ConfirmContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	const setPosition = (actualId, actualPosition, newId, newPosition) => {
 		setEditedTheme((old) => ({
@@ -366,9 +364,7 @@ export default function ThemeEditorPopup({
 											setEditedTheme(et);
 										} catch (err) {
 											console.error(err);
-											//alert("Impossible d'importer ce thème.");
-											alertContext.show(
-												"alert",
+											messageBox.show(
 												"Erreur",
 												"Impossible d'importer ce thème.",
 											);
@@ -378,12 +374,7 @@ export default function ThemeEditorPopup({
 									};
 								} else {
 									importRef.current.value = null;
-									//alert("Aucun thème à importer.");
-									alertContext.show(
-										"alert",
-										"Erreur",
-										"Aucun thème à importer.",
-									);
+									messageBox.show("Erreur", "Aucun thème à importer.");
 								}
 							};
 							el.click();
@@ -434,12 +425,7 @@ export default function ThemeEditorPopup({
 							});
 						} catch (err) {
 							console.error(err);
-							//alert("Impossible d'exporter ce thème.");
-							alertContext.show(
-								"alert",
-								"Erreur",
-								"Impossible d'exporter ce thème.",
-							);
+							messageBox.show("Erreur", "Impossible d'exporter ce thème.");
 						}
 					},
 				},
@@ -465,7 +451,7 @@ export default function ThemeEditorPopup({
 					),
 					title: "Revenir au thème initial",
 					callback: () => {
-						confirmContext.show(
+						messageBox.show(
 							"Important",
 							"Êtes-vous certain de vouloir annuler vos modifications?",
 							[

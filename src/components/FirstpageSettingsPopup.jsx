@@ -40,8 +40,7 @@ import {
 	mimeTypeToExtension,
 	sanitizeFileName,
 } from "../others/files.js";
-import AlertContext from "../providers/AlertContext.jsx";
-import ConfirmContext from "../providers/ConfirmContext.jsx";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
 
@@ -59,8 +58,7 @@ export default function FirstpageSettingsPopup({
 }) {
 	const importLogoRef = useRef();
 
-	const alertContext = useContext(AlertContext);
-	const confirmContext = useContext(ConfirmContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	const [tab, setTab] = useState(1);
 	const [zoom, setZoom] = useState(100);
@@ -129,12 +127,7 @@ export default function FirstpageSettingsPopup({
 			return true;
 		} catch (_err) {
 			importRef.current.value = "";
-			//alert("Impossible d'importer ces données.");
-			alertContext.show(
-				"alert",
-				"Erreur",
-				"Impossible d'importer ces données.",
-			);
+			messageBox.show("Erreur", "Impossible d'importer ces données.");
 			return false;
 		}
 	};
@@ -146,8 +139,7 @@ export default function FirstpageSettingsPopup({
 			fileReader.onload = (e) => _importData(e.target.result);
 		} else {
 			importRef.current.value = "";
-			//alert("Aucunes données à importer!");
-			alertContext.show("alert", "Erreur", "Aucunes données à importer!");
+			messageBox.show("Erreur", "Aucunes données à importer!");
 		}
 	};
 
@@ -157,15 +149,7 @@ export default function FirstpageSettingsPopup({
 				const maxFileSize = 1 * 1024 * 1024;
 				if (file.size > maxFileSize) {
 					// 1Mo
-					/*alert(
-						"Votre logo ne doit pas dépasser le poids de " +
-							humanFileSize(maxFileSize) +
-							". Poids retenu pour ce fichier: " +
-							humanFileSize(file.size) +
-							".",
-					);*/
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"Votre logo ne doit pas dépasser le poids de " +
 							humanFileSize(maxFileSize) +
@@ -193,14 +177,12 @@ export default function FirstpageSettingsPopup({
 				fileReader.readAsDataURL(file);
 			} else {
 				importLogoRef.current.value = "";
-				//alert("Aucun logo à importer!");
-				alertContext.show("alert", "Erreur", "Aucun logo à importer!");
+				messageBox.show("Erreur", "Aucun logo à importer!");
 			}
 		} catch (err) {
 			console.log(err);
 			importLogoRef.current.value = "";
-			//alert("Impossible d'importer le logo.");
-			alertContext.show("alert", "Erreur", "Impossible d'importer le logo.");
+			messageBox.show("Erreur", "Impossible d'importer le logo.");
 			return false;
 		}
 	};
@@ -209,8 +191,7 @@ export default function FirstpageSettingsPopup({
 		const fromName = (options.infos.from.name ?? "logo").trim();
 		const fromLogo = (options.infos.from.logo ?? "").trim();
 		if (fromLogo === "") {
-			//alert("Aucun logo à exporter!");
-			alertContext.show("alert", "Erreur", "Aucun logo à exporter!");
+			messageBox.show("Erreur", "Aucun logo à exporter!");
 			return;
 		}
 
@@ -400,12 +381,7 @@ export default function FirstpageSettingsPopup({
 			const fromName = (finalOptions.infos.from.name ?? "").trim();
 			if (fromName !== "") {
 				if (!name_validation(fromName)) {
-					//alert("Nom de l'installateur incorrect.");
-					alertContext.show(
-						"alert",
-						"Erreur",
-						"Nom de l'installateur incorrect.",
-					);
+					messageBox.show("Erreur", "Nom de l'installateur incorrect.");
 					return;
 				}
 			}
@@ -428,9 +404,7 @@ export default function FirstpageSettingsPopup({
 			if (fromSiret !== "") {
 				const fromSiretValidation = siret_validation(fromSiret);
 				if (!fromSiretValidation.isSiren() && !fromSiretValidation.isSiret()) {
-					//alert("Le numéro de SIRET / SIREN est incorrect.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"Le numéro de SIRET / SIREN est incorrect.",
 					);
@@ -443,9 +417,7 @@ export default function FirstpageSettingsPopup({
 			).trim();
 			if (fromPostalAddress !== "") {
 				if (!postalAddress_validation(fromPostalAddress)) {
-					//alert("Adresse postale de l'installateur incorrecte.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"Adresse postale de l'installateur incorrecte.",
 					);
@@ -456,9 +428,7 @@ export default function FirstpageSettingsPopup({
 			const fromEmail = (finalOptions.infos.from.email ?? "").trim();
 			if (fromEmail !== "") {
 				if (!email_validation(fromEmail)) {
-					//alert("L'adresse email de l'installateur est incorrecte.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"L'adresse email de l'installateur est incorrecte.",
 					);
@@ -469,9 +439,7 @@ export default function FirstpageSettingsPopup({
 			const fromPhone = (finalOptions.infos.from.phone ?? "").trim();
 			if (fromPhone !== "") {
 				if (!phone_validation(fromPhone)) {
-					//alert("Le numéro de téléphone de l'installateur est incorrect.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"Le numéro de téléphone de l'installateur est incorrect.",
 					);
@@ -482,8 +450,7 @@ export default function FirstpageSettingsPopup({
 			const toName = (finalOptions.infos.to.name ?? "").trim();
 			if (toName !== "") {
 				if (!name_validation(toName)) {
-					//alert("Nom du client incorrect.");
-					alertContext.show("alert", "Erreur", "Nom du client incorrect.");
+					messageBox.show("Erreur", "Nom du client incorrect.");
 					return;
 				}
 			}
@@ -493,12 +460,7 @@ export default function FirstpageSettingsPopup({
 			).trim();
 			if (toPostalAddress !== "") {
 				if (!postalAddress_validation(toPostalAddress)) {
-					//alert("Adresse postale du client incorrecte.");
-					alertContext.show(
-						"alert",
-						"Erreur",
-						"Adresse postale du client incorrecte.",
-					);
+					messageBox.show("Erreur", "Adresse postale du client incorrecte.");
 					return;
 				}
 			}
@@ -506,9 +468,7 @@ export default function FirstpageSettingsPopup({
 			const toEmail = (finalOptions.infos.to.email ?? "").trim();
 			if (toEmail !== "") {
 				if (!email_validation(toEmail)) {
-					//alert("L'adresse email du client est incorrecte.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"L'adresse email du client est incorrecte.",
 					);
@@ -518,10 +478,9 @@ export default function FirstpageSettingsPopup({
 
 			const toPhone = (finalOptions.infos.to.phone ?? "").trim();
 			if (toPhone !== "") {
+				console.log(phone_validation(toPhone));
 				if (!phone_validation(toPhone)) {
-					//alert("Le numéro de téléphone du client est incorrect.");
-					alertContext.show(
-						"alert",
+					messageBox.show(
 						"Erreur",
 						"Le numéro de téléphone du client est incorrect.",
 					);
@@ -640,7 +599,7 @@ export default function FirstpageSettingsPopup({
 								style={{ height: "34px" }}
 								title="Réinitialiser"
 								onClick={() => {
-									confirmContext.show(
+									messageBox.show(
 										"Important",
 										"Êtes-vous certain de vouloir remettre les paramètres par défaut ? Vous ne pourrez pas revenir en arrière.",
 										[
@@ -803,7 +762,7 @@ export default function FirstpageSettingsPopup({
 														}}
 														title="Supprimer le logo"
 														onClick={() => {
-															confirmContext.show(
+															messageBox.show(
 																"Important",
 																"Êtes-vous certain de vouloir supprimer ce logo ?",
 																[

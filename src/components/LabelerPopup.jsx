@@ -42,7 +42,7 @@ import trimAllIcon from "../assets/trim-all.svg";
 import trimExtIcon from "../assets/trim-ext.svg";
 import trimNoneIcon from "../assets/trim-none.svg";
 import labelersOptions from "../labelers_options.json" with { type: "json" };
-import ConfirmContext from "../providers/ConfirmContext.jsx";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
 import LazyImage from "./LazyImage.jsx";
 import Popup from "./Popup.jsx";
 
@@ -51,7 +51,7 @@ export default function LabelerPopup({ switchboard, onApply, onCancel }) {
 	const [options, setOptions] = useState(null);
 	const [labelersList, setLabelersList] = useState({});
 
-	const confirmContext = useContext(ConfirmContext);
+	const messageBox = useContext(MessageBoxContext);
 
 	useEffect(() => {
 		const $groups = {};
@@ -221,7 +221,7 @@ export default function LabelerPopup({ switchboard, onApply, onCancel }) {
 							name={`labeler_init`}
 							className="link"
 							onClick={() => {
-								confirmContext.show(
+								messageBox.show(
 									"Important",
 									"Voulez-vous remplacer les paramètres locaux par les paramètres originaux pour cette étiqueteuse ?",
 									[

@@ -18,10 +18,10 @@
 
 import { createContext } from "react";
 
-const PromptContext = createContext({
+const PromptBoxContext = createContext({
 	show: null,
 	opened: false,
 	getValue: null,
 });
 
-export default PromptContext;
+export default PromptBoxContext;

@@ -18,9 +18,9 @@
 
 import { useState } from "react";
 import Popup from "../components/Popup";
-import ConfirmContext from "./ConfirmContext";
+import MessageBoxContext from "./MessageBoxContext";
 
-export default function ConfirmProvider({ children }) {
+export default function MessageBoxProvider({ children }) {
 	const [opened, setOpened] = useState(false);
 	const [details, setDetails] = useState(null);
 
@@ -101,7 +101,7 @@ export default function ConfirmProvider({ children }) {
 	};
 
 	return (
-		<ConfirmContext.Provider
+		<MessageBoxContext.Provider
 			value={{
 				show,
 				opened,
@@ -116,7 +116,10 @@ export default function ConfirmProvider({ children }) {
 						marginBottom: !details?.title ? null : "2rem",
 					}}
 					title={details?.title ?? ""}
-					showOkButton={false}
+					showOkButton={
+						!Array.isArray(details?.actions) ||
+						(details?.actions ?? []).length === 0
+					}
 					onOk={() => {
 						setOpened(false);
 						setDetails(null);
@@ -130,12 +133,12 @@ export default function ConfirmProvider({ children }) {
 					showTitleBox={details?.title}
 					important={details?.important ?? false}
 					withOverflow={details?.withOverflow ?? true}
-					additionalButtons={details?.actions?.map((a) => a.button)}
+					additionalButtons={(details?.actions ?? []).map((a) => a.button)}
 					additionalButtonsPosition="end"
 				>
 					{details?.message ?? ""}
 				</Popup>
 			)}
-		</ConfirmContext.Provider>
+		</MessageBoxContext.Provider>
 	);
 }

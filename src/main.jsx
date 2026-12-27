@@ -31,9 +31,8 @@ import { statsPush } from "../public/api/stats.js";
 import NewVersionPopup from "./components/NewVersionPopup.jsx";
 import useWindowSize from "./hooks/useWindowSize.jsx";
 import { VITE_APP_MODE, VITE_SERVER_PORT } from "./libs/config.js";
-import AlertProvider from "./providers/AlertProvider.jsx";
-import ConfirmProvider from "./providers/ConfirmProvider.jsx";
-import PromptProvider from "./providers/PromptProvider.jsx";
+import MessageBoxProvider from "./providers/MessageBoxProvider.jsx";
+import PromptBoxProvider from "./providers/PromptBoxProvider.jsx";
 
 function Footer() {
 	return (
@@ -174,13 +173,11 @@ export default function Main() {
 
 	return (
 		<>
-			<AlertProvider>
-				<ConfirmProvider>
-					<PromptProvider>
-						<MainApp />
-					</PromptProvider>
-				</ConfirmProvider>
-			</AlertProvider>
+			<MessageBoxProvider>
+				<PromptBoxProvider>
+					<MainApp />
+				</PromptBoxProvider>
+			</MessageBoxProvider>
 
 			{newVersionAvaillable && (
 				<NewVersionPopup

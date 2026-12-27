@@ -18,9 +18,9 @@
 
 import { createContext } from "react";
 
-const ConfirmContext = createContext({
+const MessageBoxContext = createContext({
 	show: null,
 	opened: false,
 });
 
-export default ConfirmContext;
+export default MessageBoxContext;

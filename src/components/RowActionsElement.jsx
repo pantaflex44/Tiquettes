@@ -21,8 +21,8 @@ import { useContext } from "react";
 import rowDownIcon from "../assets/arrow-down.svg";
 import rowUpIcon from "../assets/arrow-up.svg";
 import rowDeleteIcon from "../assets/trash.svg";
-import ConfirmContext from "../providers/ConfirmContext";
-import PromptContext from "../providers/PromptContext";
+import MessageBoxContext from "../providers/MessageBoxContext.jsx";
+import PromptBoxContext from "../providers/PromptBoxContext.jsx";
 import LazyImage from "./LazyImage";
 
 function RowActionsElement({
@@ -37,8 +37,8 @@ function RowActionsElement({
 	rowName = "",
 	onRowRename = null,
 }) {
-	const confirmContext = useContext(ConfirmContext);
-	const promptContext = useContext(PromptContext);
+	const messageBox = useContext(MessageBoxContext);
+	const promptBox = useContext(PromptBoxContext);
 
 	return (
 		<div className="row_title" data-row={rowIndex}>
@@ -72,7 +72,7 @@ function RowActionsElement({
 				alt="Supprimer cette rangée"
 				title="Supprimer cette rangée"
 				onClick={() => {
-					confirmContext.show(
+					messageBox.show(
 						"Important",
 						`Voulez-vous supprimer la rangée ${rowPosition} et tout ce qu'elle contient?`,
 						[
@@ -90,7 +90,7 @@ function RowActionsElement({
 				onClick={() => {
 					if (!onRowRename) return;
 
-					promptContext.show(
+					promptBox.show(
 						"Action sur la rangée",
 						`Nom de la rangée ${rowPosition} (vide = aucun nom) :`,
 						[
@@ -98,7 +98,7 @@ function RowActionsElement({
 							{
 								text: "Oui",
 								callback: () => {
-									const value = promptContext.getValue();
+									const value = promptBox.getValue();
 									if (typeof value === "string")
 										onRowRename(rowIndex, value.trim());
 								},
