@@ -20,6 +20,7 @@
 
 ### Ajouts
 
+- Ajout d'une page imprimée, à la suite de la nomenclature, listant les circuits regroupés par sections. Utile pour les demandes Consuel.
 - [[Issue #122](https://github.com/pantaflex44/Tiquettes/issues/122)] Ajout d'un sélecteur dans la barre à outils pour modifier le nombre de modules par rangée en cours de projet.
 - [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Intégration d'un 2ème pictogramme facultatif à coté du 1er.
 - [[PR #118](https://github.com/pantaflex44/Tiquettes/pull/118)] Possibilité de nommer ses rangées en cliquant dessus.

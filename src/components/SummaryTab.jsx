@@ -195,7 +195,7 @@ export default function SummaryTab({
 							htmlFor="summaryColumnDescriptionChoice"
 							title="Colone 'Annotations'"
 						>
-							Annotations
+							Section / Annotations
 						</label>
 					</div>
 				</div>
@@ -232,7 +232,9 @@ export default function SummaryTab({
 						{switchboard.summaryColumnLabel && (
 							<th style={{ width: "210px", paddingRight: "1em" }}>Libellé</th>
 						)}
-						{switchboard.summaryColumnDescription && <th>Annotations</th>}
+						{switchboard.summaryColumnDescription && (
+							<th>Section / Annotations</th>
+						)}
 					</tr>
 				</thead>
 				<tbody>
@@ -348,6 +350,17 @@ export default function SummaryTab({
 													onClick={() => handleEdit(module, "main", "desc")}
 													title={"Cliquer pour éditer"}
 												>
+													{module.wire && (
+														<div
+															style={{
+																fontSize: "smaller",
+																color: "#333",
+																marginBottom: module.desc ? "0.5rem" : null,
+															}}
+														>
+															| {`${module.wire}mm²`}
+														</div>
+													)}
 													<div>{module.desc}</div>
 												</td>
 											)}

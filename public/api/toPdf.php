@@ -1844,6 +1844,69 @@ class TiquettesPDF extends FPDF
         }
     }
 
+    function AddWiresPage()
+    {
+        global $switchboard, $flattenModules, $summaryPrintFormat;
+
+        $wires = [];
+        for ($i = 0; $i < count($switchboard->rows); $i++) {
+            for ($j = 0; $j < count($switchboard->rows[$i]); $j++) {
+                $module = $switchboard->rows[$i][$j];
+
+                $childsCount = count(array_values(array_filter($flattenModules, fn($m) => $m->parentId === $module->id)));
+                if ($childsCount === 0) {
+                    $wire = trim((string)($module->wire ?? ''));
+                    if ($wire !== '') {
+                        if (!array_key_exists($wire, $wires)) {
+                            $wires[$wire] = [];
+                        }
+                        $wires[$wire][] = $module->text;
+                    }
+                }
+            }
+        }
+        ksort($wires);
+
+        if (count($wires) === 0) return;
+
+        $this->grid = false;
+        $this->subTitle = _("Nombre de circuits par sections");
+        $this->StartPageGroup();
+        $this->AddPage('L', $summaryPrintFormat, 0);
+        $this->SetVisibility('all');
+
+        $this->SetY($this->pageMargin + 3);
+        $this->SetFont('Arial', 'B', 11);
+        $this->SetTextColor(0, 0, 0);
+
+        $this->Ln(6);
+
+        $this->SetX($this->pageMargin);
+        $this->SetFont('Arial', '', 10);
+        $this->SetTextColor(0, 0, 0);
+
+        foreach ($wires as $wire => $list) {
+            $this->SetFont('Arial', 'B', 10);
+            $this->Cell(40, 8, str(sprintf(_("Section %smm² :"), $wire)), 0, 0, 'L');
+
+            $count = count($list);
+            $this->Cell(40, 8, str(sprintf(_("%d circuit%s"), $count, $count > 1 ? 's' : '')), 0, 0, 'L');
+
+            $this->SetFont('Arial', '', 10);
+
+            for ($i = 0; $i < $count; $i++) {
+                $list[$i] = "- " . str_replace(["\r", "\n", "\t"], ["", " ", " "], $list[$i]);
+            }
+            $this->MultiCell($this->GetPageWidth() - $this->GetX() - (2 * $this->pageMargin), 8, str(trim(implode("\r\n", $list))), 0, 'L', false, 0);
+
+            $this->SetDrawColor(220, 220, 220);
+            $this->Line($this->pageMargin, $this->GetY() + 4, $this->GetPageWidth() - $this->pageMargin, $this->GetY() + 4);
+
+            $this->SetX($this->pageMargin);
+            $this->Ln(8);
+        }
+    }
+
     function AddSummaryPage()
     {
         global $switchboard, $printOptions, $summaryPrintFormat, $schemaFunctions;
@@ -1865,7 +1928,7 @@ class TiquettesPDF extends FPDF
             ['id' => 'identifiant', 'text' => _('Id'), 'w' => 20, 'align' => 'L'],
             ['id' => 'function', 'text' => _('Fonction'), 'w' => 53, 'align' => 'L'],
             ['id' => 'label', 'text' => _('Libellé'), 'w' => 70, 'align' => 'L'],
-            ['id' => 'description', 'text' => _('Annotations'), 'w' => 74, 'align' => 'L'],
+            ['id' => 'description', 'text' => _('Section / Annotations'), 'w' => 74, 'align' => 'L'],
         ];
         foreach ($columns as $column) {
             $this->SetX($oldPosX);
@@ -1969,10 +2032,16 @@ class TiquettesPDF extends FPDF
                     if ($this->GetY() > $maxheight)
                         $maxheight = $this->GetY();
 
-                    $this->SetFont('Arial', '', 10);
+                    $this->SetFont('Arial', '', 9);
                     $this->SetY($oldPosY);
                     $this->SetX($oldPosX);
-                    $this->MultiCell($columns[6]['w'], 4, str(trim($module->desc ?? '')), 0, $columns[6]['align'], false, 0);
+                    $dw = trim($module->desc ?? '');
+                    $wi = trim($module->wire ?? '');
+                    if ($wi !== '') {
+                        $wi = "Section: " . $wi . "mm²";
+                        $dw = $wi . ($dw !== "" ? "\r\n-\r\n" : "") . $dw;
+                    }
+                    $this->MultiCell($columns[6]['w'], 4, str($dw), 0, $columns[6]['align'], false, 0);
                     $oldPosX += $columns[6]['w'];
 
                     if ($this->GetY() > $maxheight)
@@ -2351,19 +2420,30 @@ $pdf->AliasNbPages();
 $pdf->SetGridColor($schemaGridColor);
 $pdf->SetShowCutLines($labelsCutLines);
 
-if ($printOptions->firstPage === true)
+if ($printOptions->firstPage === true) {
     $pdf->AddFirstPage();
-if ($printOptions->schema === true)
-    $pdf->AddSchemaPage();
-if ($printOptions->summary === true)
-    $pdf->AddSummaryPage();
-if ($printOptions->modulelist === true)
-    $pdf->AddModuleListPage();
-if ($printOptions->labels === true)
-    $pdf->AddLabelsPage();
+}
 
-if ($auto)
+if ($printOptions->schema === true) {
+    $pdf->AddSchemaPage();
+}
+
+if ($printOptions->summary === true) {
+    $pdf->AddSummaryPage();
+    $pdf->AddWiresPage();
+}
+
+if ($printOptions->modulelist === true) {
+    $pdf->AddModuleListPage();
+}
+
+if ($printOptions->labels === true) {
+    $pdf->AddLabelsPage();
+}
+
+if ($auto) {
     $pdf->AutoPrint(true);
+}
 
 headers_no_cache();
 echo $pdf->Output('I', sprintf(_("Projet %s - Tiquettes %s.pdf"), $switchboard->prjname, $tv), true);

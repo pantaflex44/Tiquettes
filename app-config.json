@@ -93,6 +93,9 @@
 				],
 				"adds": [
 					{
+						"text": "Ajout d'une page imprimée, à la suite de la nomenclature, listant les circuits regroupés par sections. Utile pour les demandes Consuel."
+					},
+					{
 						"text": "Ajout d'un sélecteur dans la barre à outils pour modifier le nombre de modules par rangée en cours de projet.",
 						"from": {
 							"name": "Issue #122",
