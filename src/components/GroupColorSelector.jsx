@@ -192,6 +192,7 @@ export default function GroupColorSelector({
 
 			{paletteOpened && (
 				<Popup
+					id="group_color_selector"
 					title={"Nouvelle couleur de groupe"}
 					showCloseButton={false}
 					showCancelButton={false}

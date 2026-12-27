@@ -211,6 +211,70 @@ nav.header ul li a.dons span.love {
 	font-size: 130%;
 }
 
+@media screen and (max-width: 1050px) {
+	nav.header
+		ul
+		li:not(#documentation):not(#changelog):not(#sources):not(#dons):not(
+			#license
+		)
+		span {
+		display: none;
+	}
+
+	nav.header ul li:has(a.dons) {
+		margin-inline: 0 !important;
+	}
+}
+
+@media screen and (max-width: 850px) {
+	nav.header
+		ul
+		li:not(#documentation):not(#sources):not(#dons):not(#license)
+		span {
+		display: none;
+	}
+
+	nav.header ul li:has(a.dons) {
+		margin-inline: 0 !important;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	nav.header ul li:not(#documentation):not(#dons) span {
+		display: none;
+	}
+
+	nav.header ul li:has(a.dons) {
+		margin-inline: 0 !important;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	nav.header ul li a.dons span:not(.love),
+	nav.header ul li:not(#documentation):not(#dons) span {
+		display: none;
+	}
+
+	nav.header ul li:has(a.dons) {
+		margin-inline: 0 !important;
+	}
+}
+
+@media screen and (max-width: 450px) {
+	nav.header ul li a {
+		padding-inline: 0.75rem;
+	}
+
+	nav.header ul li a:not(.dons) span,
+	nav.header ul li a.dons span:not(.love) {
+		display: none;
+	}
+
+	nav.header ul li:has(a.dons) {
+		margin-inline: 0 !important;
+	}
+}
+
 .box {
 	width: calc(100% - 2em);
 	padding: 1em;

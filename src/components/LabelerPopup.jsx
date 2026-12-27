@@ -136,6 +136,7 @@ export default function LabelerPopup({ switchboard, onApply, onCancel }) {
 
 	return (
 		<Popup
+			id="labeller_popup"
 			title={"Paramètres d'exportation (βeta)"}
 			showCloseButton={true}
 			showOkButton={true}

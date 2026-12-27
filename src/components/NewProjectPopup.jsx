@@ -101,6 +101,7 @@ export default function NewProjectPopup({
 	return (
 		<>
 			<Popup
+				id="new_project_popup"
 				title={`Créer un nouveau projet (${step}/${maxSteps})`}
 				showCloseButton={true}
 				showOkButton={step === maxSteps}

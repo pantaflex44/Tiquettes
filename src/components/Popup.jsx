@@ -26,9 +26,11 @@ import okIcon from "../assets/check.svg";
 import loadingIcon from "../assets/loading_mini.gif";
 import cancelIcon from "../assets/x.svg";
 import useKeyPress from "../hooks/useKeyPress";
+import DragMove from "./DragMove";
 import LazyImage from "./LazyImage";
 
 export default function Popup({
+	id,
 	title,
 	children,
 	style = {},
@@ -141,6 +143,7 @@ export default function Popup({
 			className={`popup-overflow ${withOverflow ? "" : "transparent"}`.trim()}
 		>
 			<div
+				id={id}
 				className={`popup ${loading ? "loading" : ""} ${popupClassName ?? ""}`.trim()}
 				tabIndex={0}
 				style={{
@@ -150,33 +153,35 @@ export default function Popup({
 				}}
 			>
 				{showTitleBox && (
-					<div
-						className="popup_title-box"
-						style={{
-							position: "sticky",
-							top: 0,
-							background: "#FFF",
-							paddingBottom: "0.1rem",
-							marginBottom: noPadding ? 0 : "1rem",
-						}}
-					>
+					<DragMove element={id}>
 						<div
-							className="popup_title"
-							style={{ color: important ? "red" : null }}
+							className="popup_title-box"
+							style={{
+								position: "sticky",
+								top: 0,
+								background: "#FFF",
+								paddingBottom: "0.1rem",
+								marginBottom: noPadding ? 0 : "1rem",
+							}}
 						>
-							{title}
-						</div>
-						{buttons.close && (
-							<div className="popup_cancel" onClick={onCancel}>
-								<LazyImage
-									src={cancelIcon}
-									alt="Annuler"
-									width={24}
-									height={24}
-								/>
+							<div
+								className="popup_title"
+								style={{ color: important ? "red" : null }}
+							>
+								{title}
 							</div>
-						)}
-					</div>
+							{buttons.close && (
+								<div className="popup_cancel" onClick={onCancel}>
+									<LazyImage
+										src={cancelIcon}
+										alt="Annuler"
+										width={24}
+										height={24}
+									/>
+								</div>
+							)}
+						</div>
+					</DragMove>
 				)}
 
 				<div

@@ -52,6 +52,7 @@ function GroupColorChooser({
 			></button>
 			{opened && (
 				<Popup
+					id="group_color_chooser_popup"
 					title={title}
 					showCloseButton={true}
 					showCancelButton={true}

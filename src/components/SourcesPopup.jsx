@@ -120,6 +120,7 @@ export default function SourcesPopup({
 	return (
 		<>
 			<Popup
+				id="sources_popup"
 				title={"Gestion des sources"}
 				showCloseButton={true}
 				showOkButton={true}

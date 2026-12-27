@@ -494,6 +494,7 @@ export default function FirstpageSettingsPopup({
 
 	return (
 		<Popup
+			id="firstpage_settings_popup"
 			title={"Renseigner les données du projet"}
 			showCloseButton={true}
 			showOkButton={true}

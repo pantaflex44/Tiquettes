@@ -100,6 +100,7 @@ export default function SourceEditorPopup({
 
 	return (
 		<Popup
+			id="source_editor_popup"
 			title={editedSource.name}
 			showCloseButton={true}
 			showOkButton={true}

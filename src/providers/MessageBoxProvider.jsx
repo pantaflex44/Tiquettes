@@ -110,6 +110,7 @@ export default function MessageBoxProvider({ children }) {
 			{children}
 			{opened && (
 				<Popup
+					id="messagebox_popup"
 					popupClassName={"alert"}
 					style={{
 						marginTop: !details?.title ? null : "2rem",

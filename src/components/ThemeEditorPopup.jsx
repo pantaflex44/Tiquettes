@@ -293,6 +293,7 @@ export default function ThemeEditorPopup({
 
 	return (
 		<Popup
+			id="theme_editor_popup"
 			title={theme?.title ?? "Créer mon thème"}
 			showCloseButton={true}
 			onCancel={() => onCancel()}

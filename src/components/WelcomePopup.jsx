@@ -34,6 +34,7 @@ export default function WelcomePopup({
 }) {
 	return (
 		<Popup
+			id="welcome_popup"
 			title={`Bienvenue sur Tiquettes v${pkg.version}`}
 			showCloseButton={false}
 			onCancel={() => onCancel()}

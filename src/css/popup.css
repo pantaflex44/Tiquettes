@@ -29,6 +29,7 @@ body:has(.popup-overflow) {
 	min-width: 100dvw;
 	max-width: 100dvw;
 	height: 100vh; /* fallback */
+	/* biome-ignore lint/suspicious/noDuplicateProperties: Fallback for old browser */
 	height: 100dvh; /* modern browsers */
 	height: calc(var(--vh, 1dvh) * 100);
 	min-height: 100vh; /* fallback */
@@ -55,6 +56,7 @@ body:has(.popup-overflow) {
 	width: 440px;
 	max-width: 99dvw;
 	max-height: calc(100vh - 2px); /* fallback */
+	/* biome-ignore lint/suspicious/noDuplicateProperties: Fallback for old browser */
 	max-height: calc(100dvh - 2px); /* modern browsers */
 	max-height: calc((var(--vh, 1dvh) * 100) - 2px);
 	overflow-y: auto;
@@ -89,6 +91,14 @@ body:has(.popup-overflow) {
 		rgba(14, 30, 37, 0.32) 0px 2px 12px 0px;
 	cursor: default;
 	user-select: none;
+}
+
+.popup_title-box.notdragging {
+	cursor: grab;
+}
+
+.popup_title-box.dragging {
+	cursor: grabbing;
 }
 
 .popup.alert .popup_title-box {

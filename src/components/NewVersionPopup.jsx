@@ -25,6 +25,7 @@ import Popup from "./Popup.jsx";
 export default function NewVersionPopup({ newVersion, onOk }) {
 	return (
 		<Popup
+			id="new_version_popup"
 			title={"Oyé Oyé cher utilisateur !"}
 			showCloseButton={false}
 			showOkButton={true}

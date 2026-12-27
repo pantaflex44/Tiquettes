@@ -289,6 +289,7 @@ export default function Editor({
 	return (
 		ed && (
 			<Popup
+				id="editor_popup"
 				title={
 					<div className="popup_title_content">
 						<LazyImage

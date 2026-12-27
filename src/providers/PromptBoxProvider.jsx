@@ -118,6 +118,7 @@ export default function PromptBoxProvider({ children }) {
 			{children}
 			{opened && (
 				<Popup
+					id="promptbox_popup"
 					popupClassName={"alert"}
 					style={{
 						marginTop: !details?.title ? null : "2rem",
