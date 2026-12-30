@@ -172,6 +172,14 @@ option[disabled] {
 	color: #aaa;
 }
 
+.inline-link {
+	display: inline-block;
+	color: var(--primary-color);
+	cursor: pointer;
+	font-weight: 500;
+	font-size: 95%;
+}
+
 .buttons_box {
 	display: inline-flex;
 	flex-direction: row;

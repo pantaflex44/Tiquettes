@@ -348,6 +348,24 @@ export default function NewProjectPopup({
 											{VITE_HEIGHT_MAX}mm
 										</span>
 									</div>
+									<div
+										class="wizard-form-tooltip"
+										style={{ flexDirection: "column" }}
+									>
+										<span>
+											<b>quelques exemples :</b>
+										</span>
+										<span>
+											Schneider Resi9: <b>29mm</b> | PrismaSeT: <b>24mm</b>
+										</span>
+										<span>
+											Legrand Drivia: <b>30mm</b> | Plexo²: <b>25mm</b>
+										</span>
+										<span>
+											Hager gamma+, vegaD, vector: <b>30mm</b> | volta2:{" "}
+											<b>35mm</b>
+										</span>
+									</div>
 								</div>
 							</div>
 						</div>
